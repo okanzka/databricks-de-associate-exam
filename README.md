@@ -29,5 +29,16 @@ Open `index.html` in a browser (no build step), or `npx serve .`
 node tests/validate.js
 ```
 
+## Question sources
+Every question shows a source label and a source line (exam guide section + docs link):
+
+| Label | Meaning | `source` field |
+|---|---|---|
+| ✎ Generated · Aug 2026 | Original question written against the official guide (all 170 today) | omitted, or `{ type: "generated" }` |
+| ★ Past exam · Month Year | Question verified to have appeared on the exam that month | `{ type: "past", month: "YYYY-MM" }` |
+| ◆ Official sample | Sample question published by Databricks in the exam guide | `{ type: "official-sample", month: "YYYY-MM" }` |
+
+The **Exam & Sources** page covers exam facts, how sources are labelled, exam tips and official resources.
+
 ## Add questions
-Append objects to `questions/sN.js` — schema documented at the top of any section file's first item (`id`, `section`, `topic`, `difficulty`, `q`, `code?`, `options`, `answer`, `explanation`, `ref`; every text field has `en` and `tr`).
+Append objects to `questions/sN.js` — schema documented at the top of any section file's first item (`id`, `section`, `topic`, `difficulty`, `q`, `code?`, `options`, `answer`, `explanation`, `ref`, optional `source`; every text field has `en` and `tr`).

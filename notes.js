@@ -310,5 +310,112 @@ ALTER TABLE sales SET ROW FILTER region_f ON (region);</pre><ul>
     { secs: [5, 6], title: { tr: "Gün 8 — CI/CD + Optimizasyon (%20)", en: "Day 8 — CI/CD + Optimization (20%)" }, body: { tr: "databricks.yml yapısı, targets/variables/mode, CLI komut sırası. Spark UI'da skew/spill okuma, Liquid Clustering, predictive optimization, OOM teşhisi.", en: "databricks.yml structure, targets/variables/mode, CLI command order. Reading skew/spill in Spark UI, Liquid Clustering, predictive optimization, OOM diagnosis." } },
     { secs: [], exam: true, title: { tr: "Gün 9 — 2 tam deneme", en: "Day 9 — 2 full mocks" }, body: { tr: "Sabah 1, öğleden sonra 1 tam deneme (gerçek koşullarda: telefon yok, ara yok). Her denemeden sonra tüm yanlışların açıklamalarını oku. Hedef: ikisinde de %80+.", en: "One mock in the morning, one in the afternoon (real conditions: no phone, no breaks). Read every wrong-answer explanation. Target: 80%+ on both." } },
     { secs: [], title: { tr: "Gün 10 — Son tekrar", en: "Day 10 — Final review" }, body: { tr: "Sadece Hatalarım listesini sıfırla ve özet notları baştan sona oku. Yeni konu çalışma. Sınav öncesi: kimlik, sessiz oda, webcam, sistem kontrolü (online proctored).", en: "Clear your My Mistakes list and reread the cheat sheet. No new topics. Before the exam: ID, quiet room, webcam, system check (online proctored)." } }
-  ]
+  ],
+  about: {
+    sections: [
+      {
+        title: { tr: "Sınav hakkında", en: "About the exam" },
+        body: {
+          tr: `<p>Bilgiler resmi sınav rehberinden alınmıştır: <a href="https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Data-Engineer-Associate-Exam-Guide-August-2026.pdf" target="_blank" rel="noopener">rehber 6 Ağustos 2026'da güncellendi</a>, sınav sürümü <b>4 Mayıs 2026</b>'da yayına girdi.</p>
+<table>
+<tr><td>Puanlanan soru</td><td><b>45</b> çoktan seçmeli soru</td></tr>
+<tr><td>Puanlanmayan soru</td><td>En fazla <b>10</b> deneme sorusu eklenebilir. Hangileri olduğu belli değildir ve skoru etkilemez.</td></tr>
+<tr><td>Süre</td><td><b>90 dakika</b> (puanlanmayan sorular için gereken ek süre dahil)</td></tr>
+<tr><td>Ücret</td><td>200 USD + vergiler</td></tr>
+<tr><td>Yöntem</td><td>Online gözetimli (online proctored) veya test merkezi</td></tr>
+<tr><td>Diller</td><td>İngilizce, Japonca, Brezilya Portekizcesi, Korece. <b>Türkçe yok</b>, sınava İngilizce gireceksin.</td></tr>
+<tr><td>Yardımcı materyal</td><td>Hiçbiri yok (doküman, not, ikinci ekran yasak)</td></tr>
+<tr><td>Geçerlilik</td><td>2 yıl. Yenilemek için Renewal sınavı (25 soru / 60 dk) ya da güncel tam sınav.</td></tr>
+<tr><td>Geçme notu</td><td>Rehberde açıklanmıyor. Bu sitede hedef <b>%70+</b>; güvenli olmak için denemelerde <b>%80+</b> hedefle.</td></tr>
+</table>
+<h3>Bölümler ve ağırlıklar</h3>
+<ul><li>1. Databricks Intelligence Platform: %6</li><li>2. Data Ingestion and Loading: %21</li><li>3. Data Transformation and Modeling: %22</li><li>4. Working with Lakeflow Jobs: %16</li><li>5. Implementing CI/CD: %10</li><li>6. Troubleshooting, Monitoring, and Optimization: %10</li><li>7. Governance and Security: %15</li></ul>`,
+          en: `<p>Facts are taken from the official exam guide: <a href="https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Data-Engineer-Associate-Exam-Guide-August-2026.pdf" target="_blank" rel="noopener">guide updated August 6, 2026</a>; the exam version went live <b>May 4, 2026</b>.</p>
+<table>
+<tr><td>Scored items</td><td><b>45</b> multiple-choice questions</td></tr>
+<tr><td>Unscored items</td><td>Up to <b>10</b> trial items may be added. You can't tell which ones they are, and they don't affect your score.</td></tr>
+<tr><td>Time</td><td><b>90 minutes</b> (extra time for unscored items already included)</td></tr>
+<tr><td>Fee</td><td>USD 200 + taxes</td></tr>
+<tr><td>Delivery</td><td>Online proctored or test center</td></tr>
+<tr><td>Languages</td><td>English, Japanese, Brazilian Portuguese, Korean</td></tr>
+<tr><td>Test aids</td><td>None allowed (no docs, notes or second screen)</td></tr>
+<tr><td>Validity</td><td>2 years. To renew, take the Renewal exam (25 Qs / 60 min) or the current full exam.</td></tr>
+<tr><td>Passing score</td><td>Not published in the guide. This site targets <b>70%+</b>; aim for <b>80%+</b> on mocks to be safe.</td></tr>
+</table>
+<h3>Sections and weights</h3>
+<ul><li>1. Databricks Intelligence Platform: 6%</li><li>2. Data Ingestion and Loading: 21%</li><li>3. Data Transformation and Modeling: 22%</li><li>4. Working with Lakeflow Jobs: 16%</li><li>5. Implementing CI/CD: 10%</li><li>6. Troubleshooting, Monitoring, and Optimization: 10%</li><li>7. Governance and Security: 15%</li></ul>`
+        }
+      },
+      {
+        stats: true,
+        title: { tr: "Soruların kaynağı", en: "Where the questions come from" },
+        body: {
+          tr: `<p>Her sorunun üstünde kaynağını gösteren bir etiket, açıklamanın altında da ayrıntılı bir kaynak satırı var:</p>
+<ul>
+<li><span class="pill src gen">✎ Üretilmiş soru · Ağustos 2026</span>: Orijinal soru. Claude, Ağustos 2026 rehberindeki o bölümün hedeflerine göre yazdı. Açıklamanın altında rehber bölümü ve konuyla ilgili Databricks dokümanının linki var.</li>
+<li><span class="pill src past">★ Çıkmış soru · Ay Yıl</span>: Belirli bir ayda sınavda çıktığı doğrulanmış soru. <b>Şu an bankada böyle soru yok.</b></li>
+<li><span class="pill src sample">◆ Resmi örnek soru</span>: Databricks'in sınav rehberinde yayımladığı örnek sorular için ayrılmış etiket. Bu sorular kopyalanmadı; rehber PDF'inin sonunda cevaplarıyla birlikte ücretsiz olarak bulunuyor. Mutlaka çöz.</li>
+</ul>
+<div class="tip"><b>Neden gerçek "çıkmış sorular" yok?</b> Gerçek sınav soruları gizlidir. İnternetteki "dump" siteleri Databricks sertifika sözleşmesine aykırı olarak sızdırılmış içerik yayınlıyor. Bu içeriği kullanmak sertifikanın iptal edilmesine ve sınav yasağına yol açabilir. Ayrıca bu sorular çoğunlukla 4 Mayıs 2026 öncesi eski sınav sürümüne ait: DLT, Workflows, Repos gibi eski adlar ve hatalı cevaplar içeriyorlar. Buradaki sorular güncel sürümün hedeflerine birebir eşlendi.</div>`,
+          en: `<p>Each question has a label above it showing its source, and a detailed source line under the explanation:</p>
+<ul>
+<li><span class="pill src gen">✎ Generated · August 2026</span>: Original question written by Claude against that section's objectives in the August 2026 guide. The line under the explanation links the guide section and the relevant Databricks docs page.</li>
+<li><span class="pill src past">★ Past exam · Month Year</span>: A question verified to have appeared on the exam in a given month. <b>The bank currently has none.</b></li>
+<li><span class="pill src sample">◆ Official sample</span>: Label reserved for the sample questions Databricks publishes in the exam guide. They are not copied here; they're free, with answers, at the end of the guide PDF. Do them.</li>
+</ul>
+<div class="tip"><b>Why no real "past questions"?</b> Real exam items are confidential. "Dump" sites publish content leaked in breach of the Databricks certification agreement, and using it can get your certification revoked and you banned from testing. Dumps also mostly target the version before May 4, 2026: old names like DLT, Workflows and Repos, plus wrong answers. The questions here map directly to the current version's objectives.</div>`
+        }
+      },
+      {
+        title: { tr: "Dikkat edilmesi gerekenler", en: "Things to watch out for" },
+        body: {
+          tr: `<h3>Soru okurken</h3><ul>
+<li><b>Anahtar kelimeleri yakala:</b> "en az operasyonel yük", "en düşük maliyet", "en az kod", "artımlı (incremental)", "yönetişim (governance)", "çok kullanıcılı". Doğru şık genelde bu kısıta en iyi uyan <b>yönetilen (managed) / serverless</b> özelliktir.</li>
+<li><b>Eski yöntem şıklarına dikkat:</b> DBFS root, mount noktaları, Hive metastore, elle dosya kopyalama, ZORDER + partitioning, kişisel PAT ile CI. Bunlar genelde çeldiricidir.</li>
+<li><b>Yeni ve eski adları birlikte bil:</b> DLT → Lakeflow (Spark) Declarative Pipelines; Workflows → Lakeflow Jobs; Repos → Git folders; Databricks Asset Bundles → Declarative Automation Bundles.</li>
+<li><b>Kod sorularında</b> sözdizimini kontrol et: <code>cloudFiles.schemaLocation</code>, <code>trigger(availableNow=True)</code>, <code>ON VIOLATION DROP ROW</code>, <code>SET ROW FILTER … ON (col)</code>, <code>databricks bundle deploy -t prod</code>.</li>
+<li>İki şık doğru görünüyorsa sorunun <b>son cümlesini</b> tekrar oku: "ilk adım" mı, "en iyi çözüm" mü soruluyor?</li></ul>
+<h3>Zaman yönetimi</h3><ul>
+<li>45 puanlı soruya ek olarak en fazla 10 deneme sorusu olabilir. 90 dakikada 55 soru, soru başına yaklaşık 1,6 dakika eder.</li>
+<li>Emin olmadığın soruyu işaretle ve geç. Boş bırakma, yanlış cevap eksi puan götürmez.</li>
+<li>Son 10 dakikayı işaretli soruları gözden geçirmeye ayır.</li></ul>
+<h3>Sınav günü (online proctored)</h3><ul>
+<li>Geçerli bir kimlik, sessiz ve boş bir oda, temiz bir masa. Kamera ve mikrofon açık olacak, ikinci monitörü çıkar.</li>
+<li>Sistem kontrolünü bir gün önceden yap ve sınava 15 dakika erken giriş yap.</li>
+<li>Rehber, sınav sürümünün değişip değişmediğini görmek için <b>sınavdan 2 hafta önce</b> güncel rehbere bakmanı öneriyor.</li></ul>`,
+          en: `<h3>Reading the question</h3><ul>
+<li><b>Spot the keywords:</b> "least operational overhead", "most cost-effective", "least code", "incremental", "governance", "many concurrent users". The right option is usually the <b>managed / serverless</b> feature that best fits that constraint.</li>
+<li><b>Watch for legacy options:</b> DBFS root, mounts, Hive metastore, manual file copies, ZORDER + partitioning, CI using a personal PAT. These are usually distractors.</li>
+<li><b>Know new and old names:</b> DLT → Lakeflow (Spark) Declarative Pipelines; Workflows → Lakeflow Jobs; Repos → Git folders; Databricks Asset Bundles → Declarative Automation Bundles.</li>
+<li><b>In code questions</b> check the syntax: <code>cloudFiles.schemaLocation</code>, <code>trigger(availableNow=True)</code>, <code>ON VIOLATION DROP ROW</code>, <code>SET ROW FILTER … ON (col)</code>, <code>databricks bundle deploy -t prod</code>.</li>
+<li>If two options look right, reread the <b>last sentence</b>: is it asking for the "first step" or the "best solution"?</li></ul>
+<h3>Time management</h3><ul>
+<li>Up to 10 unscored items may come on top of the 45 scored ones. 55 questions in 90 minutes is about 1.6 minutes per question.</li>
+<li>Flag a question you're unsure of and move on. Never leave one blank: wrong answers aren't penalized.</li>
+<li>Save the last 10 minutes to review flagged questions.</li></ul>
+<h3>Exam day (online proctored)</h3><ul>
+<li>Valid ID, a quiet and empty room, a clear desk. Camera and microphone on; unplug any second monitor.</li>
+<li>Run the system check the day before and log in 15 minutes early.</li>
+<li>The guide recommends checking the current guide <b>2 weeks before your exam</b> to make sure the exam version hasn't changed.</li></ul>`
+        }
+      },
+      {
+        title: { tr: "Resmi kaynaklar", en: "Official resources" },
+        body: {
+          tr: `<ul>
+<li><a href="https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Data-Engineer-Associate-Exam-Guide-August-2026.pdf" target="_blank" rel="noopener">Resmi sınav rehberi (Ağustos 2026)</a>: tüm hedefler ve cevaplı resmi örnek sorular</li>
+<li><a href="https://www.databricks.com/learn/certification/data-engineer-associate" target="_blank" rel="noopener">Sertifika sayfası ve kayıt</a></li>
+<li><a href="https://www.databricks.com/learn/training" target="_blank" rel="noopener">Databricks Academy</a>: rehberin önerdiği kurslar: Data Ingestion with Lakeflow Connect, Deploy Workloads with Lakeflow Jobs, DevOps Essentials for Data Engineering, Build Data Pipelines with Apache Spark Declarative Pipelines, Getting started with Governance</li>
+<li><a href="https://www.databricks.com/learn/free-edition" target="_blank" rel="noopener">Databricks Free Edition</a>: uygulamalı pratik için ücretsiz ortam</li>
+<li><a href="https://docs.databricks.com/" target="_blank" rel="noopener">docs.databricks.com</a>: en güncel ve yetkili kaynak. Her sorunun altında ilgili sayfanın linki var.</li></ul>`,
+          en: `<ul>
+<li><a href="https://www.databricks.com/sites/default/files/2026-10/Databricks-Certified-Data-Engineer-Associate-Exam-Guide-August-2026.pdf" target="_blank" rel="noopener">Official exam guide (August 2026)</a>: all objectives plus official sample questions with answers</li>
+<li><a href="https://www.databricks.com/learn/certification/data-engineer-associate" target="_blank" rel="noopener">Certification page and registration</a></li>
+<li><a href="https://www.databricks.com/learn/training" target="_blank" rel="noopener">Databricks Academy</a>: courses the guide recommends: Data Ingestion with Lakeflow Connect, Deploy Workloads with Lakeflow Jobs, DevOps Essentials for Data Engineering, Build Data Pipelines with Apache Spark Declarative Pipelines, Getting started with Governance</li>
+<li><a href="https://www.databricks.com/learn/free-edition" target="_blank" rel="noopener">Databricks Free Edition</a>: free environment for hands-on practice</li>
+<li><a href="https://docs.databricks.com/" target="_blank" rel="noopener">docs.databricks.com</a>: the most current, authoritative source. Every question links the relevant page.</li></ul>`
+        }
+      }
+    ]
+  }
 };

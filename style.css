@@ -90,3 +90,6 @@ pre.code{background:#0b0f13;border:1px solid var(--line);border-radius:8px;paddi
 .hidden{display:none!important}
 .result-grid{grid-template-columns:minmax(260px,1fr) 1.6fr}
 @media(max-width:860px){.result-grid{grid-template-columns:1fr}}
+.pill.src.gen{color:#a5b4fc;border-color:#a5b4fc55}.pill.src.past{color:var(--warn);border-color:#d2992288}.pill.src.sample{color:var(--ok);border-color:#3fb95088}
+.src-line{margin-top:10px;padding-top:8px;border-top:1px dashed var(--line);font-size:13px;color:var(--muted)}
+.src-line a{word-break:break-all}
