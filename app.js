@@ -45,6 +45,59 @@
 
   let onKey = null;
 
+  let timer = null;
+
+  function twoOptions(c) {
+    const any = a => a[Math.floor(Math.random() * a.length)];
+    const wrong = c.options.filter((o, i) => !c.answer.includes(i) && !o.includes("[unreadable]")).sort((a, b) => a.length - b.length);
+    const short = wrong.filter(o => o.length <= 60);
+    return shuffle([{ text: c.options[any(c.answer)], ok: true }, { text: short.length ? any(short) : wrong[0], ok: false }]);
+  }
+
+  function viewGame() {
+    const ROUND = 10;
+    const all = filtered();
+    if (!all.length) return empty();
+    const left = all.filter(c => state.known[c.id] !== true);
+    const rank = c => (state.known[c.id] === false || wasWrong(c) ? 2 : 0) + (c.priority === 3 ? 1 : 0);
+    const queue = shuffle(left.length ? left : all).sort((a, b) => rank(b) - rank(a));
+    let n = 0, right = 0, combo = 0, opts, chosen, missed = [];
+
+    const deal = () => { chosen = null; opts = twoOptions(queue[0]); draw(); };
+    const pick = o => {
+      if (chosen || !o) return;
+      const c = queue.shift();
+      chosen = o; n++;
+      mark(c, o.ok);
+      if (o.ok) { right++; combo++; }
+      else { combo = 0; missed.push(c); queue.splice(Math.min(4, queue.length), 0, c); }
+      draw(c);
+      if (o.ok && !doubtful(c)) timer = setTimeout(next, 900);
+    };
+    const next = () => { clearTimeout(timer); if (n >= ROUND || !queue.length) summary(); else deal(); };
+    const start = () => { n = right = 0; missed = []; deal(); };
+    const summary = () => {
+      const more = queue.length;
+      app.innerHTML = `<div class="box game"><p class="hint">${right}/${n}</p><p class="meta">${more ? `${more} kart kaldı` : "Hepsi bitti"}</p>${[...new Set(missed)].map(c => `<p class="miss">${esc(c.key)}</p>`).join("")}<div class="actions"><button class="btn main" id="go">${more ? "Sonraki tur" : "Baştan oyna"}</button></div></div>`;
+      const go = more ? start : viewGame;
+      $("go").onclick = go;
+      onKey = k => { if (k === " " || k === "Enter") { go(); return true; } };
+    };
+    const draw = (c = queue[0]) => {
+      app.innerHTML = `<div class="dots">${Array.from({ length: ROUND }, (_, i) => `<i class="${i < n ? "on" : ""}"></i>`).join("")}</div>
+        <div class="box game"><p class="meta">${esc(c.topic)}${combo > 1 ? ` · <b class="star">🔥 ${combo}</b>` : ""}</p><p class="hint">${esc(c.short || c.q).replace(/\b(NOT|INCORRECT)\b/g, '<b class="neg">$1</b>')}</p>${opts.map((o, i) =>
+          `<button class="btn pick ${chosen ? o.ok ? "right" : o === chosen ? "wrong" : "" : ""}" data-i="${i}" ${chosen ? "disabled" : ""}>${esc(o.text)}</button>`).join("")}${chosen
+          ? `<div class="after">${chosen.ok ? "" : `<p>${esc(c.why)}</p>`}${doubtful(c) ? `<p class="warn">⚠ ${esc(c.check)}</p>` : ""}${chosen.ok && !doubtful(c) ? "" : '<button class="btn main" id="next">Devam</button>'}</div>` : ""}</div>`;
+      app.querySelectorAll("[data-i]").forEach(b => { b.onclick = () => pick(opts[+b.dataset.i]); });
+      if ($("next")) $("next").onclick = next;
+      onKey = k => {
+        if (chosen && (k === " " || k === "Enter")) { next(); return true; }
+        if (!chosen && (k === "1" || k === "2")) { pick(opts[k - 1]); return true; }
+      };
+    };
+    start();
+  }
+
   function viewKeys() {
     const list = filtered();
     if (!list.length) return empty();
@@ -140,11 +193,12 @@
     draw();
   }
 
-  const views = { "#keys": viewKeys, "#cards": viewCards, "#test": viewTest };
+  const views = { "#game": viewGame, "#keys": viewKeys, "#cards": viewCards, "#test": viewTest };
   function route() {
-    const hash = views[location.hash] ? location.hash : "#keys";
+    const hash = views[location.hash] ? location.hash : "#game";
     document.querySelectorAll("nav a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === hash));
     onKey = null;
+    clearTimeout(timer);
     document.activeElement.blur(); // a focused link or select would swallow the shortcuts
     progress();
     views[hash]();

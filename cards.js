@@ -76,7 +76,8 @@ window.CARDS = [
   "code": "max_concurrent_runs: 1\nqueue:\n  enabled: true",
   "priority": 2,
   "repeat": 1,
-  "check": null
+  "check": null,
+  "short": "Why do scheduled runs start late during peak hours?"
  },
  {
   "id": "in the lakehouse architecture what is located in the customer s cloud account",
@@ -151,7 +152,8 @@ window.CARDS = [
   "code": "df.dropDuplicates([\"user_id\", \"product_id\"])",
   "priority": 2,
   "repeat": 1,
-  "check": null
+  "check": null,
+  "short": "How do you keep one record per user per product?"
  },
  {
   "id": "which statement is not true about delta lake",
@@ -202,7 +204,8 @@ window.CARDS = [
   "code": null,
   "priority": 2,
   "repeat": 1,
-  "check": null
+  "check": null,
+  "short": "What does a cloudFiles stream with no transformation do?"
  },
  {
   "id": "deploy a bundle to prod in ci cd without confirmation prompts which command",
@@ -228,7 +231,8 @@ window.CARDS = [
   "code": "databricks bundle deploy --target prod --auto-approve",
   "priority": 3,
   "repeat": 1,
-  "check": null
+  "check": null,
+  "short": "Which command deploys a bundle to prod without confirmation prompts?"
  },
  {
   "id": "object to precompute business level aggregations so dashboards avoid recalculating",
@@ -279,7 +283,8 @@ window.CARDS = [
   "code": "CASE WHEN is_account_group_member('doctors') THEN diagnosis ELSE 'CONFIDENTIAL' END",
   "priority": 2,
   "repeat": 1,
-  "check": null
+  "check": null,
+  "short": "Which mask function lets only doctors see diagnosis?"
  },
  {
   "id": "convert external table to managed keeping name permissions and history",
@@ -381,7 +386,8 @@ window.CARDS = [
   "code": null,
   "priority": 1,
   "repeat": 1,
-  "check": null
+  "check": null,
+  "short": "How do you email the team when a job completes?"
  },
  {
   "id": "select was granted on the table but the group gets insufficient permissions two causes",
@@ -408,7 +414,8 @@ window.CARDS = [
   "code": "GRANT USE CATALOG ON CATALOG c TO g; GRANT USE SCHEMA ON SCHEMA c.s TO g;",
   "priority": 3,
   "repeat": 1,
-  "check": "unreadable: sorunun ilk cümlesi fotoğrafta kesik. GRANT satırı ve tüm şıklar okunuyor."
+  "check": "unreadable: sorunun ilk cümlesi fotoğrafta kesik. GRANT satırı ve tüm şıklar okunuyor.",
+  "short": "SELECT is granted but access still fails: what is missing?"
  },
  {
   "id": "benefit of the auto stop feature of sql warehouses",
@@ -686,7 +693,8 @@ window.CARDS = [
   "code": "REVOKE ALL PRIVILEGES ON SCHEMA c.s FROM grp;",
   "priority": 2,
   "repeat": 1,
-  "check": null
+  "check": null,
+  "short": "How do you remove all existing privileges of hr_group on a schema?"
  },
  {
   "id": "most tasks finish under 20 s a few with extremely large partitions take 25 min issue",
@@ -712,7 +720,8 @@ window.CARDS = [
   "code": null,
   "priority": 3,
   "repeat": 1,
-  "check": null
+  "check": null,
+  "short": "A few tasks with huge partitions are very slow: what is the issue?"
  },
  {
   "id": "b has run if all success c has run if all done both depend on a which is correct",
@@ -738,7 +747,8 @@ window.CARDS = [
   "code": "run_if: ALL_DONE",
   "priority": 2,
   "repeat": 1,
-  "check": null
+  "check": null,
+  "short": "When do B (ALL_SUCCESS) and C (ALL_DONE) run after A?"
  },
  {
   "id": "which best describes the silver layer tables",
@@ -789,7 +799,8 @@ window.CARDS = [
   "code": "databricks bundle deploy -t dev --var=\"schema_name=finance_schema\"",
   "priority": 3,
   "repeat": 1,
-  "check": "İşaretli cevap (marketing_schema) yanlış: değer deploy anında sabitlenir."
+  "check": "İşaretli cevap (marketing_schema) yanlış: değer deploy anında sabitlenir.",
+  "short": "Deploy sets finance_schema, run passes marketing_schema: which one is used?"
  },
  {
   "id": "output of df summary",
@@ -891,7 +902,8 @@ window.CARDS = [
   "code": null,
   "priority": 2,
   "repeat": 1,
-  "check": null
+  "check": null,
+  "short": "How do feature branch changes in a Git folder reach main?"
  },
  {
   "id": "define a dev environment with host url and root path in databricks yml",
@@ -968,7 +980,8 @@ window.CARDS = [
   "code": null,
   "priority": 2,
   "repeat": 1,
-  "check": "Tam emin değilim: \"broadcast the skewed keys\" ifadesi belirsiz, resmi anahtar farklı olabilir."
+  "check": "Tam emin değilim: \"broadcast the skewed keys\" ifadesi belirsiz, resmi anahtar farklı olabilir.",
+  "short": "Which does NOT fix join skew?"
  },
  {
   "id": "100 000 new files day low latency minimize directory scan api costs configuration",
@@ -994,7 +1007,8 @@ window.CARDS = [
   "code": ".option(\"cloudFiles.useNotifications\", \"true\")",
   "priority": 3,
   "repeat": 1,
-  "check": null
+  "check": null,
+  "short": "How does Auto Loader minimize API costs with 100,000 new files a day?"
  },
  {
   "id": "set a parameter once for the entire job changeable at runtime from the ui",
@@ -1046,7 +1060,8 @@ window.CARDS = [
   "code": "ON a.order_id <=> b.order_id",
   "priority": 3,
   "repeat": 1,
-  "check": "İşaretli cevap (=) yanlış: = operatörü NULL satırları eşleştirmez."
+  "check": "İşaretli cevap (=) yanlış: = operatörü NULL satırları eşleştirmez.",
+  "short": "Which join condition treats NULLs as equal?"
  },
  {
   "id": "configuration step to ingest saas data with lakeflow connect",
@@ -1125,7 +1140,8 @@ window.CARDS = [
   "code": null,
   "priority": 2,
   "repeat": 1,
-  "check": null
+  "check": null,
+  "short": "Which is a managed ingestion connector in Lakeflow Connect?"
  },
  {
   "id": "time travel fails because data files are no longer present which command was run",
@@ -1150,7 +1166,8 @@ window.CARDS = [
   "code": null,
   "priority": 3,
   "repeat": 1,
-  "check": null
+  "check": null,
+  "short": "Which command deleted the files that time travel needs?"
  },
  {
   "id": "executor lost and java heap space errors a larger instance fixed it most likely reason",
@@ -1176,7 +1193,8 @@ window.CARDS = [
   "code": null,
   "priority": 2,
   "repeat": 1,
-  "check": null
+  "check": null,
+  "short": "Heap space error, fixed by a larger instance: what was the cause?"
  },
  {
   "id": "grant full permissions on table employees to the hr team",
@@ -1253,7 +1271,8 @@ window.CARDS = [
   "code": null,
   "priority": 3,
   "repeat": 1,
-  "check": "İşaretli cevaplardan biri yanlış: storage forecasting yerine statistics şıkkı doğru."
+  "check": "İşaretli cevaplardan biri yanlış: storage forecasting yerine statistics şıkkı doğru.",
+  "short": "What is a benefit of predictive optimization on managed tables?"
  },
  {
   "id": "why does aqe speed up a join of a large fact and a small dimension table",
@@ -1330,7 +1349,8 @@ window.CARDS = [
   "code": "df.groupBy(\"customer_id\").agg(F.max(\"amt\"), F.min(\"amt\"))",
   "priority": 2,
   "repeat": 1,
-  "check": null
+  "check": null,
+  "short": "Which method goes before .agg() to aggregate per customer?"
  },
  {
   "id": "files arrive at unpredictable times run the job as soon as they land trigger",
@@ -1356,7 +1376,8 @@ window.CARDS = [
   "code": null,
   "priority": 3,
   "repeat": 1,
-  "check": null
+  "check": null,
+  "short": "Which trigger runs a job when files land at unpredictable times?"
  },
  {
   "id": "why does dropping a table delete only metadata and keep the data files",
@@ -1433,7 +1454,8 @@ window.CARDS = [
   "code": null,
   "priority": 2,
   "repeat": 1,
-  "check": null
+  "check": null,
+  "short": "Which compute fits a scheduled job reading an on-premises database?"
  },
  {
   "id": "row filters and masks for every column tagged confidential info across many tables",
@@ -1510,7 +1532,8 @@ window.CARDS = [
   "code": null,
   "priority": 2,
   "repeat": 1,
-  "check": null
+  "check": null,
+  "short": "What fits seasonal spikes with limited infrastructure staff?"
  },
  {
   "id": "which is not a valid task type in databricks jobs",
@@ -1587,7 +1610,8 @@ window.CARDS = [
   "code": "spark.read.jdbc(url=u, table=\"t\", properties=p).write.saveAsTable(\"c.s.t\")",
   "priority": 2,
   "repeat": 1,
-  "check": "unreadable: sorunun başı kesik. Şıkların tamamı okunuyor."
+  "check": "unreadable: sorunun başı kesik. Şıkların tamamı okunuyor.",
+  "short": "How do you load PostgreSQL into a managed Unity Catalog table?"
  },
  {
   "id": "dp expect or drop on silver sales reading bronze sales result",
@@ -1612,7 +1636,8 @@ window.CARDS = [
   "code": "@dp.expect_or_drop(\"valid_id\", \"id IS NOT NULL\")",
   "priority": 2,
   "repeat": 1,
-  "check": null
+  "check": null,
+  "short": "What does expect_or_drop do with invalid rows?"
  },
  {
   "id": "job cluster fixed at 15 workers usually needs fewer except at peak reduce cost",
@@ -1638,7 +1663,8 @@ window.CARDS = [
   "code": null,
   "priority": 3,
   "repeat": 1,
-  "check": null
+  "check": null,
+  "short": "How do you cut the cost of a fixed 15-worker cluster with variable load?"
  },
  {
   "id": "what does cloudfiles infercolumntypes true do",
@@ -1689,7 +1715,8 @@ window.CARDS = [
   "code": null,
   "priority": 2,
   "repeat": 1,
-  "check": null
+  "check": null,
+  "short": "How do you hide PII while the table stays queryable?"
  },
  {
   "id": "enforce that columns are never null on an existing delta table",
@@ -1793,7 +1820,8 @@ window.CARDS = [
   "code": null,
   "priority": 2,
   "repeat": 1,
-  "check": null
+  "check": null,
+  "short": "Most partitions are 100 MB, a few several GB: what is the bottleneck?"
  },
  {
   "id": "which claim about the silver layer is incorrect",
@@ -1895,7 +1923,8 @@ window.CARDS = [
   "code": "CONSTRAINT c EXPECT (id IS NOT NULL) ON VIOLATION DROP ROW",
   "priority": 3,
   "repeat": 1,
-  "check": null
+  "check": null,
+  "short": "Which clause drops violating records and reports them?"
  },
  {
   "id": "column mask policy to financial analysts except admins hastagvalue pii credit card meaning",
@@ -1920,7 +1949,8 @@ window.CARDS = [
   "code": "COLUMN MASK f TO g1 EXCEPT g2 FOR TABLES MATCH COLUMNS hasTagValue('k','v') AS c ON COLUMN c",
   "priority": 3,
   "repeat": 1,
-  "check": "İşaretli cevap yanlış: gruplar ters. unreadable: policy'nin ilk iki satırı kesik."
+  "check": "İşaretli cevap yanlış: gruplar ters. unreadable: policy'nin ilk iki satırı kesik.",
+  "short": "What does a column mask TO analysts EXCEPT admins do?"
  },
  {
   "id": "which two compute types support access to unity catalog data",
@@ -1947,7 +1977,8 @@ window.CARDS = [
   "code": null,
   "priority": 2,
   "repeat": 1,
-  "check": null
+  "check": null,
+  "short": "Which compute type supports access to Unity Catalog data?"
  },
  {
   "id": "where can a data engineer change the owner of a table",
@@ -2049,7 +2080,8 @@ window.CARDS = [
   "code": null,
   "priority": 2,
   "repeat": 1,
-  "check": null
+  "check": null,
+  "short": "Why does collect() on a large DataFrame crash the driver?"
  },
  {
   "id": "what does df dropna subset order id payment method do",
@@ -2126,7 +2158,8 @@ window.CARDS = [
   "code": null,
   "priority": 3,
   "repeat": 1,
-  "check": "İşaretli cevap (header dropdowns) en iyi seçenek değil: tüm kolonlar için tek ayar var."
+  "check": "İşaretli cevap (header dropdowns) en iyi seçenek değil: tüm kolonlar için tek ayar var.",
+  "short": "How do you load all CSV columns as STRING in the upload UI?"
  },
  {
   "id": "abort the deployment if bundle jobs or pipelines are currently running",
@@ -2177,7 +2210,8 @@ window.CARDS = [
   "code": null,
   "priority": 2,
   "repeat": 1,
-  "check": null
+  "check": null,
+  "short": "Which trigger gives the lowest latency and runs indefinitely?"
  },
  {
   "id": "why are git folders recommended over notebook versioning",
@@ -2254,7 +2288,8 @@ window.CARDS = [
   "code": "GRANT SELECT ON TABLE c.s.t TO g; GRANT USE SCHEMA ON SCHEMA c.s TO g; GRANT USE CATALOG ON CATALOG c TO g;",
   "priority": 3,
   "repeat": 1,
-  "check": null
+  "check": null,
+  "short": "Which grants give read-only access to one table?"
  },
  {
   "id": "job fails at task 12 of 15 issue is resolved best way to resume",
@@ -2280,7 +2315,8 @@ window.CARDS = [
   "code": null,
   "priority": 3,
   "repeat": 1,
-  "check": "İşaretli cevap (Restart the job) yanlış: başarılı task'ları da tekrarlar."
+  "check": "İşaretli cevap (Restart the job) yanlış: başarılı task'ları da tekrarlar.",
+  "short": "How do you resume a job that failed at task 12 of 15?"
  },
  {
   "id": "key benefit of liquid clustering for analytical workloads",
@@ -2408,7 +2444,8 @@ window.CARDS = [
   "code": "run_if: AT_LEAST_ONE_FAILED",
   "priority": 2,
   "repeat": 1,
-  "check": null
+  "check": null,
+  "short": "Why did Task C run although upstream Task B failed?"
  },
  {
   "id": "moderate workload simplest setup no external event services approach",
@@ -2434,7 +2471,8 @@ window.CARDS = [
   "code": null,
   "priority": 2,
   "repeat": 1,
-  "check": null
+  "check": null,
+  "short": "Which Auto Loader mode is simplest, with no event services?"
  },
  {
   "id": "update gold tables every 15 minutes while minimizing compute cost trigger",
@@ -2459,7 +2497,8 @@ window.CARDS = [
   "code": null,
   "priority": 3,
   "repeat": 1,
-  "check": "İşaretli cevap (File arrival) yanlış: soruda dosya yok, sabit aralık var."
+  "check": "İşaretli cevap (File arrival) yanlış: soruda dosya yok, sabit aralık var.",
+  "short": "Which trigger updates Gold tables every 15 minutes at low cost?"
  },
  {
   "id": "team must be emailed if the job fails how",
@@ -2484,7 +2523,8 @@ window.CARDS = [
   "code": null,
   "priority": 1,
   "repeat": 1,
-  "check": null
+  "check": null,
+  "short": "How do you email the team when a job fails?"
  },
  {
   "id": "two key advantages of alter table set managed",
@@ -2512,7 +2552,8 @@ window.CARDS = [
   "code": "ALTER TABLE t UNSET MANAGED;",
   "priority": 2,
   "repeat": 1,
-  "check": null
+  "check": null,
+  "short": "What is a key advantage of SET MANAGED?"
  },
  {
   "id": "what does df na fill source unknown do",
@@ -2614,7 +2655,8 @@ window.CARDS = [
   "code": "CREATE TABLE t (...) USING CSV OPTIONS (header=\"true\") LOCATION '/path';",
   "priority": 3,
   "repeat": 1,
-  "check": "İşaretli cevap (FROM CSV) yanlış: CREATE TABLE'da böyle bir yazım yok."
+  "check": "İşaretli cevap (FROM CSV) yanlış: CREATE TABLE'da böyle bir yazım yok.",
+  "short": "Which keyword creates a table directly from CSV files?"
  },
  {
   "id": "pipeline must never fail on schema changes but capture new columns for inspection mode",
@@ -2640,7 +2682,8 @@ window.CARDS = [
   "code": ".option(\"cloudFiles.schemaEvolutionMode\", \"rescue\")",
   "priority": 3,
   "repeat": 1,
-  "check": "İşaretli cevap (addNewColumns) yanlış: stream'i durdurur, \"never fail\" bozulur."
+  "check": "İşaretli cevap (addNewColumns) yanlış: stream'i durdurur, \"never fail\" bozulur.",
+  "short": "Which schema mode never fails but still captures new columns?"
  },
  {
   "id": "result of select cast 100 as int in databricks sql",
@@ -2870,7 +2913,8 @@ window.CARDS = [
   "code": "{{input}}",
   "priority": 2,
   "repeat": 1,
-  "check": null
+  "check": null,
+  "short": "How do you run the same logic on 15 tables?"
  },
  {
   "id": "when should auto loader be used over copy into",
@@ -2995,7 +3039,8 @@ window.CARDS = [
   "code": null,
   "priority": 3,
   "repeat": 1,
-  "check": null
+  "check": null,
+  "short": "How do you fix an OutOfMemoryError after toPandas()?"
  },
  {
   "id": "top level key above jobs in a bundle yaml",
@@ -3047,7 +3092,8 @@ window.CARDS = [
   "code": "MATCH COLUMNS hasTagValue('pii','credit_card') AS cc ON COLUMN cc",
   "priority": 1,
   "repeat": 1,
-  "check": null
+  "check": null,
+  "short": "Which condition matches columns tagged pii=credit_card as cc?"
  },
  {
   "id": "violating records must cause the pipeline to fail clause",
@@ -3072,7 +3118,8 @@ window.CARDS = [
   "code": "CONSTRAINT c EXPECT (...) ON VIOLATION FAIL UPDATE",
   "priority": 3,
   "repeat": 1,
-  "check": null
+  "check": null,
+  "short": "Which clause makes the pipeline fail on violating records?"
  },
  {
   "id": "add task 5 after parallel tasks 2 3 and 4 complete configuration",
@@ -3097,7 +3144,8 @@ window.CARDS = [
   "code": null,
   "priority": 1,
   "repeat": 1,
-  "check": null
+  "check": null,
+  "short": "How do you run Task 5 after parallel Tasks 2, 3 and 4?"
  },
  {
   "id": "where to grant and revoke permissions on securable objects for principals",
@@ -3148,7 +3196,8 @@ window.CARDS = [
   "code": null,
   "priority": 2,
   "repeat": 1,
-  "check": "Kafka ve ADLS'te artımlılık teknik olarak CDC değil, offset ve checkpoint ile sağlanır. Beklenen cevap değişmiyor."
+  "check": "Kafka ve ADLS'te artımlılık teknik olarak CDC değil, offset ve checkpoint ile sağlanır. Beklenen cevap değişmiyor.",
+  "short": "How do you ingest from Salesforce, SQL, Kafka and ADLS together?"
  },
  {
   "id": "which task is not supported by git folders and must be done in the git provider",
@@ -3199,7 +3248,8 @@ window.CARDS = [
   "code": null,
   "priority": 2,
   "repeat": 1,
-  "check": null
+  "check": null,
+  "short": "Which resource type helps when executors spill to disk?"
  },
  {
   "id": "split paris 75015 into city and zip code then drop location",
@@ -3250,7 +3300,8 @@ window.CARDS = [
   "code": "RETURN IF(IS_ACCOUNT_GROUP_MEMBER('g'), true, region='US');",
   "priority": 2,
   "repeat": 1,
-  "check": "unreadable: sorunun ilk satırı kesik. Kural ve şıklar okunuyor."
+  "check": "unreadable: sorunun ilk satırı kesik. Kural ve şıklar okunuyor.",
+  "short": "Which filter shows finance all rows and others only US?"
  },
  {
   "id": "review all changes timestamps operation types and users command",
@@ -3276,7 +3327,8 @@ window.CARDS = [
   "code": "DESCRIBE HISTORY my_table;",
   "priority": 2,
   "repeat": 1,
-  "check": null
+  "check": null,
+  "short": "Which command shows who changed a table, when and how?"
  },
  {
   "id": "primary format for the data files in delta lake tables",
@@ -3354,7 +3406,8 @@ window.CARDS = [
   "code": null,
   "priority": 2,
   "repeat": 1,
-  "check": null
+  "check": null,
+  "short": "Max task input is far above the 75th percentile: what does it mean?"
  },
  {
   "id": "command that avoids writing duplicate records instead of insert into",
@@ -3533,7 +3586,8 @@ window.CARDS = [
   "code": null,
   "priority": 3,
   "repeat": 1,
-  "check": "İşaretli cevap (only transaction logs) yanlış: veri dosyaları da kopyalanır. unreadable: sorunun ilk satırı kesik."
+  "check": "İşaretli cevap (only transaction logs) yanlış: veri dosyaları da kopyalanır. unreadable: sorunun ilk satırı kesik.",
+  "short": "What is an advantage of SET MANAGED over DEEP CLONE?"
  },
  {
   "id": "which location completely hosts the customer data",
@@ -3584,7 +3638,8 @@ window.CARDS = [
   "code": ".option(\"cloudFiles.schemaEvolutionMode\", \"addNewColumns\")",
   "priority": 3,
   "repeat": 1,
-  "check": "unreadable: sorunun ilk satırı kesik. Şartlar ve şıklar okunuyor."
+  "check": "unreadable: sorunun ilk satırı kesik. Şartlar ve şıklar okunuyor.",
+  "short": "Which schema mode fails on new columns, then resumes after a rerun?"
  },
  {
   "id": "a 2 hour job fails at its final task complete this run with minimal time",
@@ -3610,7 +3665,8 @@ window.CARDS = [
   "code": null,
   "priority": 2,
   "repeat": 1,
-  "check": null
+  "check": null,
+  "short": "How do you quickly finish a job that failed at its last task?"
  },
  {
   "id": "usage of the create schema command",
@@ -3660,7 +3716,8 @@ window.CARDS = [
   "code": "targets: dev: variables: catalog_name: dev_catalog",
   "priority": 2,
   "repeat": 1,
-  "check": null
+  "check": null,
+  "short": "How do you set a different catalog_name per bundle target?"
  },
  {
   "id": "where does the notebook code run when a job is triggered",
@@ -3737,7 +3794,8 @@ window.CARDS = [
   "code": "quartz_cron_expression: \"0 0 2 * * ?\"",
   "priority": 3,
   "repeat": 1,
-  "check": null
+  "check": null,
+  "short": "Which trigger runs a job every night at 2 AM?"
  },
  {
   "id": "get yaml of an existing job download its artifacts and link it to the workspace job",
@@ -3790,7 +3848,8 @@ window.CARDS = [
   "code": "export DATABRICKS_HOST=... DATABRICKS_TOKEN=...",
   "priority": 3,
   "repeat": 1,
-  "check": "İşaretli cevap eksikti: yalnızca TOKEN işaretliydi, HOST da gerekir."
+  "check": "İşaretli cevap eksikti: yalnızca TOKEN işaretliydi, HOST da gerekir.",
+  "short": "Which environment variable does PAT authentication need?"
  },
  {
   "id": "result of select int 100",
@@ -3917,7 +3976,8 @@ window.CARDS = [
   "code": "spark.readStream.format(\"kafka\")",
   "priority": 3,
   "repeat": 1,
-  "check": "İşaretli cevap (managed connector) yanlış: Kafka için managed connector yok."
+  "check": "İşaretli cevap (managed connector) yanlış: Kafka için managed connector yok.",
+  "short": "What reads a Kafka clickstream with low latency?"
  },
  {
   "id": "why did vacuum delete only some unused data files",
@@ -4046,7 +4106,8 @@ window.CARDS = [
   "code": null,
   "priority": 2,
   "repeat": 1,
-  "check": null
+  "check": null,
+  "short": "How do you cut the cost of a nightly ETL on an all-purpose cluster?"
  },
  {
   "id": "move on prem sql server data into a managed uc table immediately queryable with lineage",
@@ -4124,7 +4185,8 @@ window.CARDS = [
   "code": ".option(\"mergeSchema\", \"true\")",
   "priority": 3,
   "repeat": 1,
-  "check": "İşaretli cevaplardan biri yanlış: JSON yerine schema enforcement şıkkı doğru."
+  "check": "İşaretli cevaplardan biri yanlış: JSON yerine schema enforcement şıkkı doğru.",
+  "short": "Which is a native capability of a Delta table?"
  },
  {
   "id": "permanently rename column salary to base salary on employeesdf",
@@ -4253,7 +4315,8 @@ window.CARDS = [
   "code": null,
   "priority": 3,
   "repeat": 1,
-  "check": null
+  "check": null,
+  "short": "What is a key advantage of SET MANAGED for the conversion?"
  },
  {
   "id": "read only access to all existing and future tables in one schema only",
@@ -4304,7 +4367,8 @@ window.CARDS = [
   "code": "ALTER TABLE t CLUSTER BY (user_id, event_date);",
   "priority": 3,
   "repeat": 1,
-  "check": "İşaretli cevap yanlış: user_id gibi yüksek kardinaliteli kolon partition yapılmaz."
+  "check": "İşaretli cevap yanlış: user_id gibi yüksek kardinaliteli kolon partition yapılmaz.",
+  "short": "Which layout suits filters on user_id and event_date?"
  },
  {
   "id": "payload is a string with json which two queries extract fields correctly",
@@ -4330,7 +4394,8 @@ window.CARDS = [
   "code": "from_json(payload, 'id STRING') / get_json_object(payload, '$.id') / payload:id",
   "priority": 3,
   "repeat": 1,
-  "check": "İşaretli cevap (dot) yanlış: payload STRUCT değil. unreadable: alttaki şıklar fotoğrafta görünmüyor."
+  "check": "İşaretli cevap (dot) yanlış: payload STRUCT değil. unreadable: alttaki şıklar fotoğrafta görünmüyor.",
+  "short": "How do you extract a field from JSON stored as a STRING?"
  },
  {
   "id": "what describes cron syntax in databricks jobs",
@@ -4433,7 +4498,8 @@ window.CARDS = [
   "code": null,
   "priority": 3,
   "repeat": 1,
-  "check": "İşaretli cevap (VACUUM) yanlış: VACUUM stream durumunu geri getirmez."
+  "check": "İşaretli cevap (VACUUM) yanlış: VACUUM stream durumunu geri getirmez.",
+  "short": "How do you fix a stream interrupted by a SET MANAGED conversion?"
  },
  {
   "id": "hourly python notebook small data no cluster pre warming compute",
@@ -4459,7 +4525,8 @@ window.CARDS = [
   "code": null,
   "priority": 3,
   "repeat": 1,
-  "check": null
+  "check": null,
+  "short": "Which compute runs an hourly notebook without pre-warming?"
  },
  {
   "id": "fix the query so the pipeline starts streaming table from sales bronze",
@@ -4536,7 +4603,8 @@ window.CARDS = [
   "code": null,
   "priority": 3,
   "repeat": 1,
-  "check": "İşaretli cevap (continuous JDBC) yanlış. Not: \"only\" fazla kesin, Lakeflow Connect'in PostgreSQL için CDC'li connector'ı var."
+  "check": "İşaretli cevap (continuous JDBC) yanlış. Not: \"only\" fazla kesin, Lakeflow Connect'in PostgreSQL için CDC'li connector'ı var.",
+  "short": "What is true about JDBC ingestion into streaming tables?"
  },
  {
   "id": "find where schema db hr was created in the underlying storage",
@@ -4614,7 +4682,8 @@ window.CARDS = [
   "code": null,
   "priority": 3,
   "repeat": 1,
-  "check": "İşaretli cevap yanlış: UI'da verilen yetki için ayrıca SQL çalıştırmak gerekmez. unreadable: sorunun ilk satırları kesik."
+  "check": "İşaretli cevap yanlış: UI'da verilen yetki için ayrıca SQL çalıştırmak gerekmez. unreadable: sorunun ilk satırları kesik.",
+  "short": "What can a user do with USE CATALOG, USE SCHEMA and SELECT on one table?"
  },
  {
   "id": "get students with fewer than 3 courses from array column students",
@@ -4666,7 +4735,8 @@ window.CARDS = [
   "code": "spark.conf.set(\"spark.sql.autoBroadcastJoinThreshold\", 104857600)",
   "priority": 3,
   "repeat": 1,
-  "check": "İşaretli cevap (broadcastTimeout) yanlış: o saniye cinsinden süre ayarı."
+  "check": "İşaretli cevap (broadcastTimeout) yanlış: o saniye cinsinden süre ayarı.",
+  "short": "Which setting auto-broadcasts tables up to 100 MB?"
  },
  {
   "id": "service providing a data warehousing solution in the platform",
@@ -4717,7 +4787,8 @@ window.CARDS = [
   "code": "df.groupBy(\"d\").agg(F.sum(\"s\"), F.avg(\"s\"))",
   "priority": 2,
   "repeat": 1,
-  "check": null
+  "check": null,
+  "short": "Which method runs several aggregations after groupBy?"
  },
  {
   "id": "advantage of df summary over df describe",
@@ -4819,7 +4890,8 @@ window.CARDS = [
   "code": "to_utc_timestamp(ts, 'Europe/Berlin')",
   "priority": 2,
   "repeat": 1,
-  "check": null
+  "check": null,
+  "short": "How do you standardize timestamps from many time zones?"
  },
  {
   "id": "verify bundle on dev for each pr deploy to prod on merge which commands",
@@ -4845,7 +4917,8 @@ window.CARDS = [
   "code": "databricks bundle validate -t dev",
   "priority": 3,
   "repeat": 1,
-  "check": "İşaretli cevap (deploy --verify) yanlış: böyle bir flag yok."
+  "check": "İşaretli cevap (deploy --verify) yanlış: böyle bir flag yok.",
+  "short": "Which commands verify a PR on dev and deploy to prod on merge?"
  },
  {
   "id": "result of select coalesce try cast 100 as int 0",
@@ -4921,7 +4994,8 @@ window.CARDS = [
   "code": "CONSTRAINT c EXPECT (id IS NOT NULL)",
   "priority": 3,
   "repeat": 1,
-  "check": "İşaretli cevap (FAIL UPDATE) yanlış: o pipeline çalışmasını durdurur."
+  "check": "İşaretli cevap (FAIL UPDATE) yanlış: o pipeline çalışmasını durdurur.",
+  "short": "Which clause keeps violating records but reports them?"
  },
  {
   "id": "refresh a report whenever a delta table is updated upstream trigger",
@@ -4946,7 +5020,8 @@ window.CARDS = [
   "code": null,
   "priority": 3,
   "repeat": 1,
-  "check": "İşaretli cevap (File arrival) yanlış: soruda dosya değil tablo güncellemesi var."
+  "check": "İşaretli cevap (File arrival) yanlış: soruda dosya değil tablo güncellemesi var.",
+  "short": "Which trigger fires when an upstream Delta table is updated?"
  },
  {
   "id": "how does automatic liquid clustering choose clustering keys",
@@ -4998,7 +5073,8 @@ window.CARDS = [
   "code": "FORMAT_OPTIONS ('modifiedAfter' = '2026-01-01')",
   "priority": 3,
   "repeat": 1,
-  "check": "İşaretli cevap (_metadata) yanlış: FORMAT_OPTIONS içinde > kullanılamaz."
+  "check": "İşaretli cevap (_metadata) yanlış: FORMAT_OPTIONS içinde > kullanılamaz.",
+  "short": "Which COPY INTO option loads only recently modified files?"
  },
  {
   "id": "stage metrics input 186 7 kib at 75th percentile max 203 kib gc max 1 9 s of 45 s conclusion",
@@ -5024,7 +5100,8 @@ window.CARDS = [
   "code": null,
   "priority": 2,
   "repeat": 1,
-  "check": null
+  "check": null,
+  "short": "Max task input is close to the 75th percentile: what does it mean?"
  },
  {
   "id": "which location hosts the databricks workspace web application",
@@ -5075,7 +5152,8 @@ window.CARDS = [
   "code": ".option(\"pathGlobFilter\", \"*.jpg\")",
   "priority": 3,
   "repeat": 1,
-  "check": "İşaretli cevap yanlış: cloudFiles. öneki fazla."
+  "check": "İşaretli cevap yanlış: cloudFiles. öneki fazla.",
+  "short": "Which Auto Loader option processes only *.jpg files?"
  },
  {
   "id": "technique that lets auto loader track ingestion progress and store file metadata",
@@ -5204,7 +5282,8 @@ window.CARDS = [
   "code": null,
   "priority": 2,
   "repeat": 1,
-  "check": null
+  "check": null,
+  "short": "Which SQL warehouse reaches on-premises data over a custom network?"
  },
  {
   "id": "configure auto loader so the schema evolves as new columns are detected",
@@ -5256,7 +5335,8 @@ window.CARDS = [
   "code": ".option(\"cloudFiles.allowOverwrites\", \"true\")",
   "priority": 3,
   "repeat": 1,
-  "check": null
+  "check": null,
+  "short": "Which option reloads files re-uploaded with the same name?"
  },
  {
   "id": "visualize execution trends and compare metrics of prior job runs",
@@ -5359,7 +5439,8 @@ window.CARDS = [
   "code": null,
   "priority": 2,
   "repeat": 1,
-  "check": "Snowflake managed connector'ının güncel durumunu dokümandan doğrulamadım. Şıklar içinde beklenen cevap bu."
+  "check": "Snowflake managed connector'ının güncel durumunu dokümandan doğrulamadım. Şıklar içinde beklenen cevap bu.",
+  "short": "How do you sync only changed Snowflake records every 6 hours?"
  },
  {
   "id": "low code fully managed ingestion from popular enterprise applications",
@@ -5411,7 +5492,8 @@ window.CARDS = [
   "code": "AUTO CDC INTO t FROM STREAM(s) KEYS (id) SEQUENCE BY ts",
   "priority": 3,
   "repeat": 1,
-  "check": "Tam emin değilim: materialized view da savunulabilir. İşaretli cevap (Streaming view) yanlış. Uygulamanın anahtarıyla karşılaştır."
+  "check": "Tam emin değilim: materialized view da savunulabilir. İşaretli cevap (Streaming view) yanlış. Uygulamanın anahtarıyla karşılaştır.",
+  "short": "Which object gives near real-time results from an append-only stream?"
  },
  {
   "id": "valid products is a dict of rules invalid records still written metrics captured decorator",
@@ -5437,7 +5519,8 @@ window.CARDS = [
   "code": "@dp.expect_all({\"r1\": \"id IS NOT NULL\", \"r2\": \"q > 0\"})",
   "priority": 3,
   "repeat": 1,
-  "check": null
+  "check": null,
+  "short": "Which decorator applies a dict of rules but still writes invalid records?"
  },
  {
   "id": "which will utilize gold tables as their source",
@@ -5516,7 +5599,8 @@ window.CARDS = [
   "code": "spark.conf.set(\"spark.sql.shuffle.partitions\", 800)",
   "priority": 2,
   "repeat": 1,
-  "check": null
+  "check": null,
+  "short": "How do you fix ExecutorLostFailure in a wide transformation?"
  },
  {
   "id": "readstream cleanedorders groupby agg sum write to aggregatedorders purpose",
@@ -5542,7 +5626,8 @@ window.CARDS = [
   "code": ".outputMode(\"complete\")",
   "priority": 2,
   "repeat": 1,
-  "check": null
+  "check": null,
+  "short": "What does groupBy + agg on a cleaned table produce?"
  },
  {
   "id": "nightly load retain history prevent duplicates across repeated loads command",
@@ -5568,6 +5653,7 @@ window.CARDS = [
   "code": "MERGE INTO t USING s ON t.id = s.id WHEN NOT MATCHED THEN INSERT *;",
   "priority": 3,
   "repeat": 1,
-  "check": null
+  "check": null,
+  "short": "Which command prevents duplicates across repeated loads?"
  }
 ];
