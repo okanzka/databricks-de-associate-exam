@@ -1,0 +1,60 @@
+[
+  {
+    "id": 1,
+    "section": 3,
+    "topic": "CTAS",
+    "q": "Which statement is NOT true about CTAS statements?",
+    "options": [
+      "Data is inserted during table creation",
+      "Schema is inferred automatically from query results",
+      "Supports manual schema declaration",
+      "Stands for CREATE TABLE _ AS SELECT"
+    ],
+    "answer": [2],
+    "trigger": ["NOT true", "CTAS statements"],
+    "key": "CTAS + NOT true → manual schema declaration",
+    "why": "CTAS kolon adlarını ve tiplerini sorgu sonucundan alır, şemayı elle yazamazsın.",
+    "trap": "\"Schema is inferred automatically\" yanlış gibi durur ama doğrudur, soru NOT true olanı istiyor.",
+    "code": "CREATE TABLE t AS SELECT CAST(id AS INT) AS id FROM src;",
+    "priority": 3,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 2,
+    "section": 6,
+    "topic": "Predictive Optimization",
+    "q": "Which operation is NOT handled automatically by predictive optimization on enabled Unity Catalog tables?",
+    "options": ["OPTIMIZE", "ZORDER", "VACUUM", "ANALYZE"],
+    "answer": [1],
+    "trigger": ["predictive optimization", "NOT handled automatically"],
+    "key": "predictive optimization + NOT automatic → ZORDER",
+    "why": "Predictive optimization OPTIMIZE, VACUUM ve ANALYZE çalıştırır, ZORDER'ı elle çalıştırman gerekir.",
+    "trap": "ANALYZE unutulup seçilir ama istatistikleri güncellemek için o da otomatik çalışır.",
+    "code": "OPTIMIZE t ZORDER BY (col);",
+    "priority": 3,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 3,
+    "section": 4,
+    "topic": "Job Queueing",
+    "q": "Scheduled job runs are delayed during peak hours and start later than scheduled. What is the most likely explanation?",
+    "options": [
+      "Low timeout_seconds causing delayed retries",
+      "Task dependencies causing circular delays",
+      "Spot instances frequently terminated",
+      "Queueing enabled and max_concurrent_runs limit reached"
+    ],
+    "answer": [3],
+    "trigger": ["delayed during peak hours", "start later than scheduled"],
+    "key": "runs start later → queueing + max_concurrent_runs",
+    "why": "Limit dolunca queueing açıksa yeni run kuyrukta bekler, kapalıysa atlanır (skipped).",
+    "trap": "Spot termination çalışan bir run'ı yavaşlatır veya bozar, planlanan başlangıcı geciktirmenin tipik nedeni değildir.",
+    "code": "max_concurrent_runs: 1\nqueue:\n  enabled: true",
+    "priority": 2,
+    "repeat": 1,
+    "check": null
+  }
+]

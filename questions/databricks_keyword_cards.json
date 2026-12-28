@@ -1,0 +1,5494 @@
+[
+  {
+    "id": 1,
+    "section": 1,
+    "topic": "Architecture",
+    "q": "In the lakehouse architecture, what is located in the customer's cloud account?",
+    "options": [
+      "Classic compute virtual machines",
+      "Databricks web application",
+      "Notebooks",
+      "Workflows"
+    ],
+    "answer": [
+      0
+    ],
+    "trigger": [
+      "customer's cloud account"
+    ],
+    "key": "customer's cloud account → classic compute VMs",
+    "why": "Classic cluster makineleri müşterinin bulut hesabında çalışır.",
+    "trap": "Notebooks: control plane'de, yani Databricks'in hesabında saklanır.",
+    "code": null,
+    "priority": 3,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 2,
+    "section": 3,
+    "topic": "SQL UDF",
+    "q": "Which code block creates a user-defined function (UDF)?",
+    "options": [
+      "CREATE FUNCTION f(value INTEGER) RETURN ... (no RETURNS)",
+      "CREATE FUNCTION f(value INTEGER) RETURNS INTEGER RETURN value + 1",
+      "CREATE UDF ... RETURNS INTEGER RETURN ...",
+      "CREATE UDF ... RETURN ..."
+    ],
+    "answer": [
+      1
+    ],
+    "trigger": [
+      "create user defined function"
+    ],
+    "key": "UDF → CREATE FUNCTION ... RETURNS type RETURN expression",
+    "why": "RETURNS dönüş tipini, RETURN fonksiyon gövdesini verir.",
+    "trap": "CREATE UDF: böyle bir komut yok, kelime her zaman FUNCTION.",
+    "code": "CREATE FUNCTION f(x INTEGER) RETURNS INTEGER RETURN x + 1;",
+    "priority": 2,
+    "repeat": 1,
+    "check": "RETURNS'süz ilk şık da güncel Databricks'te çalışabilir, çünkü RETURNS opsiyonel. Sınavın beklediği tam yazım."
+  },
+  {
+    "id": 3,
+    "section": 3,
+    "topic": "Deduplication",
+    "q": "Each user must have only one record per product. Which PySpark code?",
+    "options": [
+      "dropDuplicates([\"user_id\",\"product_id\",\"timestamp\"])",
+      "dropDuplicates([\"user_id\",\"product_id\"])",
+      "dropDuplicates([\"timestamp\"])",
+      "dropDuplicates()"
+    ],
+    "answer": [
+      1
+    ],
+    "trigger": [
+      "one record per product"
+    ],
+    "key": "one per user per product → dropDuplicates([user_id, product_id])",
+    "why": "Tekillik anahtarı tam olarak bu iki kolondur.",
+    "trap": "timestamp eklemek: aynı kullanıcı ve ürün için farklı zamanlı satırlar kalır.",
+    "code": "df.dropDuplicates([\"user_id\", \"product_id\"])",
+    "priority": 2,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 4,
+    "section": 1,
+    "topic": "Delta Lake",
+    "q": "Which statement is NOT true about Delta Lake?",
+    "options": [
+      "Audit history and time travel",
+      "Builds on Parquet + XML",
+      "ACID transaction guarantees",
+      "Scalable data and metadata handling"
+    ],
+    "answer": [
+      1
+    ],
+    "trigger": [
+      "Not true",
+      "Parquet + XML"
+    ],
+    "key": "Delta NOT true → Parquet + XML (real: Parquet + JSON)",
+    "why": "Delta veriyi Parquet, transaction log'u JSON olarak tutar.",
+    "trap": "Audit history/time travel: Delta'nın doğru bir özelliğidir, NOT kelimesini kaçırma.",
+    "code": null,
+    "priority": 3,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 5,
+    "section": 2,
+    "topic": "Medallion",
+    "q": "readStream cloudFiles JSON, no transformation, written to a table. Purpose of the query?",
+    "options": [
+      "Hop from Bronze to Silver",
+      "Hop from Silver to Gold",
+      "Raw data ingestion into Bronze",
+      "Gold table to production application"
+    ],
+    "answer": [
+      2
+    ],
+    "trigger": [
+      "format(\"cloudFiles\")"
+    ],
+    "key": "cloudFiles, no transformation → raw ingestion into Bronze",
+    "why": "Dosyadan dönüşümsüz okuma Bronze adımıdır.",
+    "trap": "Bronze to Silver: dosyadan değil, mevcut bir tablodan okur.",
+    "code": null,
+    "priority": 2,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 6,
+    "section": 5,
+    "topic": "Bundles",
+    "q": "Deploy a bundle to prod in CI/CD without confirmation prompts. Which command?",
+    "options": [
+      "bundle deploy --target prod --non-interactive",
+      "bundle deploy --target prod --force",
+      "bundle deploy --target prod --auto-approve",
+      "bundle deploy --target prod --confirm"
+    ],
+    "answer": [
+      2
+    ],
+    "trigger": [
+      "no confirmation prompts",
+      "run non-interactively"
+    ],
+    "key": "no confirmation prompts → --auto-approve",
+    "why": "--auto-approve etkileşimli onayları atlar.",
+    "trap": "--force: gerçek flag, ama Git branch doğrulamasını atlar.",
+    "code": "databricks bundle deploy --target prod --auto-approve",
+    "priority": 3,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 7,
+    "section": 3,
+    "topic": "Pipeline objects",
+    "q": "Object to precompute business-level aggregations so dashboards avoid recalculating?",
+    "options": [
+      "Temporary view",
+      "Streaming view",
+      "Streaming table",
+      "Materialized view"
+    ],
+    "answer": [
+      3
+    ],
+    "trigger": [
+      "precompute business-level aggregations",
+      "without recalculating"
+    ],
+    "key": "precompute aggregations → materialized view",
+    "why": "Sonucu önceden hesaplayıp saklar.",
+    "trap": "Streaming table: artımlı, append tipi ingestion içindir.",
+    "code": "CREATE OR REFRESH MATERIALIZED VIEW mv AS SELECT ...",
+    "priority": 2,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 8,
+    "section": 7,
+    "topic": "Column mask",
+    "q": "Mask diagnosis so only doctors can view the values. Which function?",
+    "options": [
+      "diagnosis IS NOT NULL THEN diagnosis ELSE 'CONFIDENTIAL'",
+      "is member('doctors') THEN 'CONFIDENTIAL' ELSE diagnosis",
+      "is member('doctors') THEN diagnosis ELSE 'CONFIDENTIAL'",
+      "is member('diagnosis') THEN doctors ELSE 'CONFIDENTIAL'"
+    ],
+    "answer": [
+      2
+    ],
+    "trigger": [
+      "only doctors can view"
+    ],
+    "key": "only doctors view → member('doctors') THEN diagnosis ELSE mask",
+    "why": "Grup üyesi gerçek değeri, diğerleri maskeyi görür.",
+    "trap": "İkinci şık: mantık ters, doktorlara maske gösterir.",
+    "code": "CASE WHEN is_account_group_member('doctors') THEN diagnosis ELSE 'CONFIDENTIAL' END",
+    "priority": 2,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 9,
+    "section": 7,
+    "topic": "SET MANAGED",
+    "q": "Convert external table to managed, keeping name, permissions and history?",
+    "options": [
+      "CREATE OR CONVERT TABLE ... AS MANAGED",
+      "ALTER TABLE ... SET MANAGED",
+      "ALTER TABLE ... SET type = \"MANAGED\"",
+      "CREATE OR REPLACE TABLE ..."
+    ],
+    "answer": [
+      1
+    ],
+    "trigger": [
+      "external table into managed"
+    ],
+    "key": "external to managed → ALTER TABLE ... SET MANAGED",
+    "why": "Tabloyu yerinde dönüştürür; ad, yetki ve geçmiş korunur.",
+    "trap": "CREATE OR REPLACE: dönüştürmez, tabloyu yeniden tanımlar.",
+    "code": "ALTER TABLE cat.sch.tbl SET MANAGED;",
+    "priority": 3,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 10,
+    "section": 6,
+    "topic": "VACUUM",
+    "q": "Default retention period of the VACUUM command?",
+    "options": [
+      "7 days",
+      "0 days",
+      "30 days",
+      "365 days"
+    ],
+    "answer": [
+      0
+    ],
+    "trigger": [
+      "default retention period"
+    ],
+    "key": "VACUUM default retention → 7 days",
+    "why": "Varsayılan veri dosyası saklama süresi 7 gündür (168 saat).",
+    "trap": "30 days: transaction log'un varsayılan saklama süresidir.",
+    "code": "VACUUM t RETAIN 168 HOURS;",
+    "priority": 3,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 11,
+    "section": 5,
+    "topic": "CI/CD",
+    "q": "Version-control workflow configs and deploy reliably across staging and production?",
+    "options": [
+      "Git folders + Asset Bundles",
+      "Notebook version history + serverless Environment",
+      "Git folders + REST API",
+      "Notebook version history + Databricks UI"
+    ],
+    "answer": [
+      0
+    ],
+    "trigger": [
+      "version-controlled",
+      "across staging and production"
+    ],
+    "key": "version-controlled + multi-environment deploy → Git folders + Asset Bundles",
+    "why": "Git kodu sürümler, bundle aynı tanımı her ortama dağıtır.",
+    "trap": "Git folders + REST API: dağıtım kodunu kendin yazıp bakmak zorundasın.",
+    "code": null,
+    "priority": 2,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 12,
+    "section": 4,
+    "topic": "Notifications",
+    "q": "Team must be emailed when a multi-task job run completes. How?",
+    "options": [
+      "Only the job owner can be notified",
+      "Use Job API to email per task status",
+      "Configure email notifications in the job page",
+      "There is no way"
+    ],
+    "answer": [
+      2
+    ],
+    "trigger": [
+      "notified",
+      "job completes"
+    ],
+    "key": "notify team when job completes → email notifications, job page",
+    "why": "Job sayfasında istenen e-posta adresleri eklenebilir.",
+    "trap": "Job API: hazır özellik varken gereksiz özel kod.",
+    "code": null,
+    "priority": 1,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 13,
+    "section": 7,
+    "topic": "Privileges",
+    "q": "SELECT was granted on the table, but the group gets Insufficient Permissions. TWO causes?",
+    "options": [
+      "Missing USE CATALOG on bank_catalog",
+      "Missing SELECT on bank_catalog",
+      "Engineer is not the table owner",
+      "Missing USE SCHEMA on fraud_schema",
+      "Missing SELECT on fraud_schema"
+    ],
+    "answer": [
+      0,
+      3
+    ],
+    "trigger": [
+      "Insufficient Permissions"
+    ],
+    "key": "SELECT granted but error → missing USE CATALOG and USE SCHEMA",
+    "why": "Tablo okumak için üst catalog ve schema'da USE yetkisi de gerekir.",
+    "trap": "SELECT on schema/catalog: gerekmez, SELECT tabloda zaten var.",
+    "code": "GRANT USE CATALOG ON CATALOG c TO g; GRANT USE SCHEMA ON SCHEMA c.s TO g;",
+    "priority": 3,
+    "repeat": 1,
+    "check": "unreadable: sorunun ilk cümlesi fotoğrafta kesik. GRANT satırı ve tüm şıklar okunuyor."
+  },
+  {
+    "id": 14,
+    "section": 1,
+    "topic": "SQL Warehouse",
+    "q": "Benefit of the Auto Stop feature of SQL warehouses?",
+    "options": [
+      "Improves performance",
+      "Minimizes total running time of the warehouse",
+      "Higher security by stopping unused ports",
+      "Higher availability by stopping long queries"
+    ],
+    "answer": [
+      1
+    ],
+    "trigger": [
+      "Auto Stop"
+    ],
+    "key": "Auto Stop → minimizes total running time",
+    "why": "Boşta kalan warehouse kapanır, çalışma süresi ve maliyet azalır.",
+    "trap": "Stopping long-running queries: Auto Stop yalnızca boşta kalınca devreye girer.",
+    "code": null,
+    "priority": 1,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 15,
+    "section": 2,
+    "topic": "Schema evolution",
+    "q": "Auto Loader with failOnNewColumns: what happens when a new column appears?",
+    "options": [
+      "Fails, no restart until schema updated manually or file removed",
+      "Fails, auto-restarts with updated schema",
+      "Fails, new columns go to rescued data",
+      "Fails temporarily, then ignores new columns"
+    ],
+    "answer": [
+      0
+    ],
+    "trigger": [
+      "failOnNewColumns"
+    ],
+    "key": "failOnNewColumns → fails until manual fix",
+    "why": "Şemayı kendisi güncellemez, elle müdahale ister.",
+    "trap": "Restarts with new schema: bu addNewColumns davranışıdır.",
+    "code": ".option(\"cloudFiles.schemaEvolutionMode\", \"failOnNewColumns\")",
+    "priority": 3,
+    "repeat": 1,
+    "check": "unreadable: kodun ilk satırları kesik. schemaEvolutionMode satırı okunuyor."
+  },
+  {
+    "id": 16,
+    "section": 6,
+    "topic": "OPTIMIZE",
+    "q": "Command to compact small data files of a Delta table into larger ones?",
+    "options": [
+      "ZORDER BY",
+      "COMPACT",
+      "OPTIMIZE",
+      "VACUUM"
+    ],
+    "answer": [
+      2
+    ],
+    "trigger": [
+      "compact small data files"
+    ],
+    "key": "compact small files → OPTIMIZE",
+    "why": "Küçük dosyaları daha büyük dosyalarda birleştirir.",
+    "trap": "VACUUM: birleştirmez, kullanılmayan eski dosyaları siler.",
+    "code": "OPTIMIZE t ZORDER BY (col);",
+    "priority": 2,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 17,
+    "section": 5,
+    "topic": "Bundles",
+    "q": "Correct format of a Databricks Asset Bundle configuration file?",
+    "options": [
+      "XML asset_bundle.xml",
+      "YAML databricks.yml",
+      "JSON databricks_asset.json",
+      "YAML bundle-config.yml"
+    ],
+    "answer": [
+      1
+    ],
+    "trigger": [
+      "Bundle configuration file"
+    ],
+    "key": "bundle config file → databricks.yml (YAML)",
+    "why": "Her bundle'ın kökünde databricks.yml bulunur.",
+    "trap": "bundle-config.yml: format doğru, ama CLI bu adı tanımaz.",
+    "code": null,
+    "priority": 2,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 18,
+    "section": 3,
+    "topic": "Joins",
+    "q": "All products, even without reviews, enriched with review data where available?",
+    "options": [
+      "products.join(reviews, \"product_id\", \"left\")",
+      "\"inner\"",
+      "\"cross\"",
+      "\"full\""
+    ],
+    "answer": [
+      0
+    ],
+    "trigger": [
+      "even if no reviews",
+      "all products"
+    ],
+    "key": "all X even without Y → left join",
+    "why": "Left join soldaki tüm ürünleri tutar.",
+    "trap": "full: ürünü olmayan yorumları da ekler.",
+    "code": "products_df.join(reviews_df, \"product_id\", \"left\")",
+    "priority": 3,
+    "repeat": 1,
+    "check": "İşaretli cevap (full) yanlış: soru yalnızca tüm ürünleri istiyor, eşleşmeyen yorumları değil."
+  },
+  {
+    "id": 19,
+    "section": 7,
+    "topic": "Lineage",
+    "q": "Feature showing relationships between data assets to trace origin and flow of data?",
+    "options": [
+      "Delta Live Tables DAGs",
+      "Unity Catalog Data Lineage",
+      "Databricks Lakeflow",
+      "Databricks Jobs"
+    ],
+    "answer": [
+      1
+    ],
+    "trigger": [
+      "trace the origin",
+      "flow of data"
+    ],
+    "key": "trace origin and flow → Unity Catalog Data Lineage",
+    "why": "Tablo, sorgu, notebook ve dashboard ilişkilerini platform genelinde gösterir.",
+    "trap": "DLT DAGs: yalnızca tek bir pipeline'ın tablolarını gösterir.",
+    "code": null,
+    "priority": 2,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 20,
+    "section": 3,
+    "topic": "CAST",
+    "q": "Result of SELECT TRY_CAST('100$' AS INT)?",
+    "options": [
+      "$100",
+      "NULL",
+      "100",
+      "An error is thrown"
+    ],
+    "answer": [
+      1
+    ],
+    "trigger": [
+      "TRY_CAST"
+    ],
+    "key": "TRY_CAST fails → NULL",
+    "why": "TRY_CAST çevrilemeyen değerde hata yerine NULL döner.",
+    "trap": "An error is thrown: bu, TRY_ olmayan düz CAST'in davranışıdır.",
+    "code": "TRY_CAST('100$' AS INT) -- NULL",
+    "priority": 3,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 21,
+    "section": 5,
+    "topic": "Bundles",
+    "q": "CLI command to create a new asset bundle project in a local directory?",
+    "options": [
+      "bundle create",
+      "bundle new",
+      "bundle init",
+      "bundle initialize"
+    ],
+    "answer": [
+      2
+    ],
+    "trigger": [
+      "create new bundle project"
+    ],
+    "key": "new bundle project → databricks bundle init",
+    "why": "init şablondan yerel proje oluşturur.",
+    "trap": "bundle create: böyle bir komut yok.",
+    "code": "databricks bundle init",
+    "priority": 2,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 22,
+    "section": 2,
+    "topic": "Streaming trigger",
+    "q": "Make a Structured Streaming query process data every 30 seconds?",
+    "options": [
+      "trigger(\"30 seconds\")",
+      "trigger(once=\"30 seconds\")",
+      "processingTime(\"30 seconds\")",
+      "trigger(processingTime=\"30 seconds\")"
+    ],
+    "answer": [
+      3
+    ],
+    "trigger": [
+      "every 30 seconds"
+    ],
+    "key": "every 30 seconds → trigger(processingTime=\"30 seconds\")",
+    "why": "Sabit aralık processingTime parametresiyle verilir.",
+    "trap": "trigger(\"30 seconds\"): parametre adı olmadığı için hata verir.",
+    "code": ".trigger(processingTime=\"30 seconds\")",
+    "priority": 2,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 23,
+    "section": 2,
+    "topic": "Schema evolution",
+    "q": "Auto Loader addNewColumns: how is a new column \"discount\" handled?",
+    "options": [
+      "Added, non-matching old rows deleted",
+      "Added, old rows rewritten with 0",
+      "Added as nullable, values only for new records",
+      "Upserted by automatic merge"
+    ],
+    "answer": [
+      2
+    ],
+    "trigger": [
+      "addNewColumns",
+      "new column"
+    ],
+    "key": "addNewColumns → nullable column, values only in new records",
+    "why": "Eski satırlar NULL kalır, yeni kayıtlar dolu gelir.",
+    "trap": "Old rows rewritten with 0: Auto Loader eski veriye dokunmaz.",
+    "code": ".option(\"cloudFiles.schemaEvolutionMode\", \"addNewColumns\")",
+    "priority": 3,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 24,
+    "section": 7,
+    "topic": "Privileges",
+    "q": "Ensure hr_group keeps no existing privileges on a schema before new grants. First command?",
+    "options": [
+      "REVOKE ALL PRIVILEGES ON SCHEMA ... FROM hr_group",
+      "DENY ALL PRIVILEGES ... TO hr_group",
+      "SHOW GRANTS hr_group ON SCHEMA ...",
+      "SHOW GRANTS ON SCHEMA ..."
+    ],
+    "answer": [
+      0
+    ],
+    "trigger": [
+      "not retain existing privileges"
+    ],
+    "key": "remove existing privileges → REVOKE ALL PRIVILEGES ... FROM",
+    "why": "REVOKE verilmiş yetkiyi kaldırır.",
+    "trap": "DENY: Unity Catalog'da desteklenmez.",
+    "code": "REVOKE ALL PRIVILEGES ON SCHEMA c.s FROM grp;",
+    "priority": 2,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 25,
+    "section": 6,
+    "topic": "Data skew",
+    "q": "Most tasks finish under 20 s, a few with extremely large partitions take 25+ min. Issue?",
+    "options": [
+      "Small file problem",
+      "Network timeout",
+      "Data skew",
+      "Executor memory leak"
+    ],
+    "answer": [
+      2
+    ],
+    "trigger": [
+      "extremely large partitions",
+      "a few tasks"
+    ],
+    "key": "few tasks, huge partitions, very slow → data skew",
+    "why": "Veri partition'lara dengesiz dağılmıştır.",
+    "trap": "Small file problem: çok sayıda kısa task üretir.",
+    "code": null,
+    "priority": 3,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 26,
+    "section": 4,
+    "topic": "run_if",
+    "q": "B has run_if ALL_SUCCESS, C has run_if ALL_DONE, both depend on A. Which is correct?",
+    "options": [
+      "B only if A succeeds; C regardless of A",
+      "B if A and C succeed; C if A skipped",
+      "B only if A succeeds; C only if A fails",
+      "B if A and C succeed; C regardless"
+    ],
+    "answer": [
+      0
+    ],
+    "trigger": [
+      "ALL_SUCCESS",
+      "ALL_DONE"
+    ],
+    "key": "ALL_SUCCESS → only success; ALL_DONE → regardless of outcome",
+    "why": "ALL_DONE üst task'ın nasıl bittiğine bakmaz.",
+    "trap": "C only if A fails: bunun için ALL_FAILED veya AT_LEAST_ONE_FAILED gerekir.",
+    "code": "run_if: ALL_DONE",
+    "priority": 2,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 27,
+    "section": 3,
+    "topic": "Medallion",
+    "q": "Which best describes the Silver layer tables?",
+    "options": [
+      "Power analytics, ML, production apps",
+      "Refined view: filtered, cleaned, enriched",
+      "Resembles source structure plus metadata columns",
+      "Raw data from various sources"
+    ],
+    "answer": [
+      1
+    ],
+    "trigger": [
+      "Silver layer"
+    ],
+    "key": "Silver → filtered, cleaned, enriched",
+    "why": "Silver, Bronze'un temizlenmiş ve zenginleştirilmiş halidir.",
+    "trap": "Power analytics/ML: bu Gold katmanıdır.",
+    "code": null,
+    "priority": 2,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 28,
+    "section": 5,
+    "topic": "Bundle variables",
+    "q": "Deploy with --var schema_name=finance_schema, run with --var marketing_schema. Value during the run?",
+    "options": [
+      "Run fails",
+      "finance_schema",
+      "demo_schema",
+      "marketing_schema"
+    ],
+    "answer": [
+      1
+    ],
+    "trigger": [
+      "bundle deploy --var",
+      "bundle run --var"
+    ],
+    "key": "bundle --var → fixed at deploy, not at run",
+    "why": "Değişken deploy anında job'a sabit değer olarak yazılır.",
+    "trap": "marketing_schema: run sırasındaki --var deploy edilmiş job'ı değiştirmez.",
+    "code": "databricks bundle deploy -t dev --var=\"schema_name=finance_schema\"",
+    "priority": 3,
+    "repeat": 1,
+    "check": "İşaretli cevap (marketing_schema) yanlış: değer deploy anında sabitlenir."
+  },
+  {
+    "id": 29,
+    "section": 3,
+    "topic": "Data profiling",
+    "q": "Output of df.summary()?",
+    "options": [
+      "AI-generated summary",
+      "Visualization dashboard",
+      "Spark execution plan",
+      "DataFrame with count, mean, stddev, min, max, quartiles"
+    ],
+    "answer": [
+      3
+    ],
+    "trigger": [
+      "df.summary()"
+    ],
+    "key": "df.summary() → stats DataFrame including quartiles",
+    "why": "Temel istatistikleri ve yaklaşık çeyreklikleri döndürür.",
+    "trap": "Visualization dashboard: bu dbutils.data.summarize işidir.",
+    "code": "df.summary().show()",
+    "priority": 2,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 30,
+    "section": 6,
+    "topic": "Liquid Clustering",
+    "q": "Primary function of Liquid Clustering?",
+    "options": [
+      "Automate new pipelines",
+      "Encrypt data",
+      "Improve network speed",
+      "Incrementally optimize data layout for query performance"
+    ],
+    "answer": [
+      3
+    ],
+    "trigger": [
+      "primary function",
+      "Liquid Clustering"
+    ],
+    "key": "Liquid Clustering → incrementally optimizes data layout",
+    "why": "Benzer değerleri aynı dosyalarda toplar, sorgu az dosya okur.",
+    "trap": "Encrypt data: şifrelemeyle ilgisi yoktur.",
+    "code": "CREATE TABLE t (...) CLUSTER BY (c1, c2);",
+    "priority": 1,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 31,
+    "section": 2,
+    "topic": "Auto Loader",
+    "q": "Which statement best describes Auto Loader?",
+    "options": [
+      "Storage layer enabling insert/update/delete/rollback",
+      "Clones a source Delta table at a version",
+      "Applies CDC feed to update tables",
+      "Monitors a location and ingests only new arriving files"
+    ],
+    "answer": [
+      3
+    ],
+    "trigger": [
+      "best describes Auto Loader"
+    ],
+    "key": "Auto Loader → ingests only new files from monitored location",
+    "why": "İşlenmiş dosyaları checkpoint sayesinde atlar.",
+    "trap": "Storage layer with rollback: bu Delta Lake'in tanımıdır.",
+    "code": null,
+    "priority": 2,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 32,
+    "section": 5,
+    "topic": "Git folders",
+    "q": "Changes on a feature branch in a Git folder must reach main. Correct workflow?",
+    "options": [
+      "Merge into main, then commit and push",
+      "Commit, push, then create PR in GitHub UI/CLI",
+      "Commit, push, then create PR in Databricks Repos UI",
+      "Commit, merge into main in Git folder, push"
+    ],
+    "answer": [
+      1
+    ],
+    "trigger": [
+      "feature branch",
+      "merge into main"
+    ],
+    "key": "feature branch to main → commit, push, PR in GitHub",
+    "why": "Pull request Git sağlayıcısında açılır.",
+    "trap": "PR in Databricks Repos UI: Databricks arayüzünde PR açılamaz.",
+    "code": null,
+    "priority": 2,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 33,
+    "section": 5,
+    "topic": "Bundle targets",
+    "q": "Define a dev environment with host URL and root path in databricks.yml?",
+    "options": [
+      "targets: dev: mode, workspace: host, root_path",
+      "environments: dev: workspace: host, root_path",
+      "workspaces: target: dev, host, root_path",
+      "hosts/URL based block with root_path"
+    ],
+    "answer": [
+      0
+    ],
+    "trigger": [
+      "target environment"
+    ],
+    "key": "bundle environment → targets: dev: workspace: host, root_path",
+    "why": "Ortamlar targets altında tanımlanır.",
+    "trap": "environments: targets'ın eski adıdır.",
+    "code": "targets: dev: workspace: host / root_path",
+    "priority": 2,
+    "repeat": 1,
+    "check": "unreadable: son şıkkın üst satırları fotoğrafta tam seçilmiyor."
+  },
+  {
+    "id": 34,
+    "section": 2,
+    "topic": "COPY INTO",
+    "q": "Reprocess all files with COPY INTO, even already loaded ones?",
+    "options": [
+      "COPY_OPTIONS('force'='true')",
+      "COPY_OPTIONS('overwrite'='true')",
+      "COPY_OPTIONS('checkpointing'='false')",
+      "COPY_OPTIONS('idempotency'='false')"
+    ],
+    "answer": [
+      0
+    ],
+    "trigger": [
+      "regardless already loaded",
+      "re-ingested"
+    ],
+    "key": "COPY INTO re-ingest all files → 'force' = 'true'",
+    "why": "force, yüklenmiş dosyaları atlama davranışını kapatır.",
+    "trap": "overwrite: COPY INTO'da böyle bir seçenek yok.",
+    "code": "COPY_OPTIONS ('force' = 'true')",
+    "priority": 3,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 35,
+    "section": 6,
+    "topic": "Data skew",
+    "q": "Join skew from a few heavy user_ids. Which is NOT an appropriate mitigation?",
+    "options": [
+      "Broadcast the skewed keys",
+      "Process skewed keys separately",
+      "Salting with a random prefix",
+      "Repartition to increase partitions before the join"
+    ],
+    "answer": [
+      3
+    ],
+    "trigger": [
+      "NOT appropriate",
+      "skew"
+    ],
+    "key": "NOT for skew → increasing partitions; same key stays together",
+    "why": "Aynı key yine tek partition'a düşer, skew kalır.",
+    "trap": "Salting: skew'i gerçekten azaltır, NOT kelimesine dikkat.",
+    "code": null,
+    "priority": 2,
+    "repeat": 1,
+    "check": "Tam emin değilim: \"broadcast the skewed keys\" ifadesi belirsiz, resmi anahtar farklı olabilir."
+  },
+  {
+    "id": 36,
+    "section": 2,
+    "topic": "Auto Loader",
+    "q": "100,000 new files/day, low latency, minimize directory scan API costs. Configuration?",
+    "options": [
+      "Auto Loader with cloudFiles.useNotifications = true",
+      "COPY INTO every 5 minutes",
+      "Auto Loader directory listing, shorter interval",
+      "Structured Streaming with manual file tracking"
+    ],
+    "answer": [
+      0
+    ],
+    "trigger": [
+      "minimize storage API costs",
+      "frequent directory scans"
+    ],
+    "key": "minimize API costs, many files → useNotifications = true",
+    "why": "Olay bildirimi klasör taramasını ortadan kaldırır.",
+    "trap": "Directory listing daha sık: API çağrılarını ve maliyeti artırır.",
+    "code": ".option(\"cloudFiles.useNotifications\", \"true\")",
+    "priority": 3,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 37,
+    "section": 4,
+    "topic": "Job parameters",
+    "q": "Set a parameter once for the entire job, changeable at runtime from the UI?",
+    "options": [
+      "Cluster environment variable + spark.conf.get",
+      "Pass via dbutils.notebook.run",
+      "Hard-code in every notebook",
+      "Job-level parameter {{job.parameters.x}}"
+    ],
+    "answer": [
+      3
+    ],
+    "trigger": [
+      "once for entire job",
+      "changed at runtime"
+    ],
+    "key": "once per job, runtime change → job parameter {{job.parameters.x}}",
+    "why": "Tüm task'lar aynı değeri alır, UI'dan değiştirilebilir.",
+    "trap": "Environment variable: spark.conf.get onu okumaz, değiştirmek cluster ayarı ister.",
+    "code": "{{job.parameters.processing_region}}",
+    "priority": 3,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 38,
+    "section": 3,
+    "topic": "NULL handling",
+    "q": "Join must treat NULL values as equal. Which condition?",
+    "options": [
+      "a = b AND (a IS NULL OR b IS NULL)",
+      "a <> b",
+      "a <=> b",
+      "a = b"
+    ],
+    "answer": [
+      2
+    ],
+    "trigger": [
+      "NULL values as equal",
+      "null-safe equality"
+    ],
+    "key": "null-safe equality → <=>",
+    "why": "<=> iki taraf NULL ise TRUE döner.",
+    "trap": "a = b: NULL = NULL sonucu NULL'dur, satır elenir.",
+    "code": "ON a.order_id <=> b.order_id",
+    "priority": 3,
+    "repeat": 1,
+    "check": "İşaretli cevap (=) yanlış: = operatörü NULL satırları eşleştirmez."
+  },
+  {
+    "id": 39,
+    "section": 2,
+    "topic": "Lakeflow Connect",
+    "q": "Configuration step to ingest SaaS data with Lakeflow Connect?",
+    "options": [
+      "Export CSV, then COPY INTO",
+      "Select UC connection, set destination catalog/schema and schedule",
+      "Export JSON, then Auto Loader",
+      "Select UC connection, then configure a foreign catalog"
+    ],
+    "answer": [
+      1
+    ],
+    "trigger": [
+      "Lakeflow Connect",
+      "SaaS application"
+    ],
+    "key": "SaaS via Lakeflow Connect → connection + destination + schedule",
+    "why": "Connector veriyi hedef tablolara artımlı yükler.",
+    "trap": "Foreign catalog: veriyi yüklemez, kaynakta sorgular (Federation).",
+    "code": null,
+    "priority": 2,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 40,
+    "section": 1,
+    "topic": "Compute",
+    "q": "Compute for fast iteration and debugging while building a notebook?",
+    "options": [
+      "Interactive compute",
+      "Serverless Job compute",
+      "Instance pools",
+      "Serverless SQL warehouse"
+    ],
+    "answer": [
+      0
+    ],
+    "trigger": [
+      "fast iteration",
+      "debugging"
+    ],
+    "key": "notebook iteration and debugging → interactive (all-purpose) compute",
+    "why": "Açık kalır, hücreleri tek tek çalıştırmaya uygundur.",
+    "trap": "Serverless Job compute: zamanlanmış işler içindir.",
+    "code": null,
+    "priority": 2,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 41,
+    "section": 2,
+    "topic": "Lakeflow Connect",
+    "q": "Which TWO are managed ingestion connectors in Lakeflow Connect?",
+    "options": [
+      "Database connectors",
+      "CTAS",
+      "COPY INTO",
+      "Auto Loader",
+      "SaaS connectors"
+    ],
+    "answer": [
+      0,
+      4
+    ],
+    "trigger": [
+      "managed ingestion connectors"
+    ],
+    "key": "managed connectors → database + SaaS",
+    "why": "Altyapıyı ve artımlı yüklemeyi Databricks yönetir.",
+    "trap": "Auto Loader: standard gruptadır, kodunu sen yazarsın.",
+    "code": null,
+    "priority": 2,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 42,
+    "section": 6,
+    "topic": "Time travel",
+    "q": "Time travel fails because data files are no longer present. Which command was run?",
+    "options": [
+      "ZORDER BY",
+      "VACUUM",
+      "OPTIMIZE",
+      "DELETE"
+    ],
+    "answer": [
+      1
+    ],
+    "trigger": [
+      "files no longer present"
+    ],
+    "key": "time travel fails, files gone → VACUUM",
+    "why": "VACUUM eski veri dosyalarını fiziksel olarak siler.",
+    "trap": "DELETE: eski dosyalar depoda kalır, time travel çalışır.",
+    "code": null,
+    "priority": 3,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 43,
+    "section": 6,
+    "topic": "OOM",
+    "q": "Executor Lost and Java heap space errors; a larger instance fixed it. Most likely reason?",
+    "options": [
+      "Schema mismatch",
+      "Incorrect file format",
+      "Misconfigured library",
+      "Input data size"
+    ],
+    "answer": [
+      3
+    ],
+    "trigger": [
+      "Java heap space",
+      "larger instance"
+    ],
+    "key": "heap space, larger instance fixes → input data size",
+    "why": "Veri mevcut belleğe sığmıyordu.",
+    "trap": "Misconfigured library: daha fazla bellekle düzelmezdi.",
+    "code": null,
+    "priority": 2,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 44,
+    "section": 7,
+    "topic": "Privileges",
+    "q": "Grant full permissions on table employees to the HR team?",
+    "options": [
+      "GRANT ALL PRIVILEGES ON employees TO hr_team",
+      "GRANT ALL PRIVILEGES ON TABLE employees TO hr_team",
+      "GRANT SELECT, MODIFY, CREATE, READ_METADATA ON TABLE ...",
+      "GRANT FULL PRIVILEGES ON TABLE ..."
+    ],
+    "answer": [
+      1
+    ],
+    "trigger": [
+      "full permissions"
+    ],
+    "key": "full permissions → GRANT ALL PRIVILEGES ON TABLE ... TO",
+    "why": "ALL PRIVILEGES tüm yetkileri veren anahtar kelimedir.",
+    "trap": "FULL PRIVILEGES: böyle bir ifade yok.",
+    "code": "GRANT ALL PRIVILEGES ON TABLE t TO grp;",
+    "priority": 2,
+    "repeat": 1,
+    "check": "TABLE kelimesi opsiyonel olduğu için ilk şık da pratikte çalışabilir. Sınavın beklediği tam yazım."
+  },
+  {
+    "id": 45,
+    "section": 7,
+    "topic": "Privileges",
+    "q": "What ability does GRANT MODIFY ON TABLE give?",
+    "options": [
+      "Modify data",
+      "Add data",
+      "Delete data",
+      "Add, update, or delete data"
+    ],
+    "answer": [
+      3
+    ],
+    "trigger": [
+      "MODIFY privilege"
+    ],
+    "key": "MODIFY → add, update, delete data",
+    "why": "MODIFY veri üzerindeki üç yazma işlemini de kapsar.",
+    "trap": "Modify data: yanlış değil ama belirsiz, en kapsamlı şıkkı seç.",
+    "code": "GRANT MODIFY ON TABLE t TO grp;",
+    "priority": 1,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 46,
+    "section": 6,
+    "topic": "Predictive optimization",
+    "q": "TWO benefits of predictive optimization on managed tables?",
+    "options": [
+      "Encrypts data and masks columns",
+      "Collects statistics as data is written",
+      "Predicts missing values",
+      "Forecasts storage and moves data across tiers",
+      "Automatically runs maintenance operations"
+    ],
+    "answer": [
+      1,
+      4
+    ],
+    "trigger": [
+      "predictive optimization"
+    ],
+    "key": "predictive optimization → automatic maintenance + statistics on write",
+    "why": "OPTIMIZE, VACUUM ve ANALYZE işlemlerini kendisi yürütür.",
+    "trap": "Forecasting storage: depolama tahmini yapmaz, \"predictive\" kelimesi tuzak.",
+    "code": null,
+    "priority": 3,
+    "repeat": 1,
+    "check": "İşaretli cevaplardan biri yanlış: storage forecasting yerine statistics şıkkı doğru."
+  },
+  {
+    "id": 47,
+    "section": 6,
+    "topic": "AQE",
+    "q": "Why does AQE speed up a join of a large fact and a small dimension table?",
+    "options": [
+      "Converts to broadcast join at runtime",
+      "Rewrites the query into Python",
+      "Forces sort-merge join",
+      "Disables shuffling entirely"
+    ],
+    "answer": [
+      0
+    ],
+    "trigger": [
+      "AQE",
+      "small dimension table"
+    ],
+    "key": "AQE + small table → broadcast join at runtime",
+    "why": "Gerçek istatistikleri görünce küçük tabloyu broadcast eder.",
+    "trap": "Disables shuffling entirely: azaltabilir, tamamen kapatmaz.",
+    "code": null,
+    "priority": 2,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 48,
+    "section": 3,
+    "topic": "Joins",
+    "q": "Generate every possible combination of colors and sizes?",
+    "options": [
+      "join(..., \"inner\")",
+      "join(..., \"full\")",
+      "join(..., \"left\")",
+      "colors_df.crossJoin(sizes_df)"
+    ],
+    "answer": [
+      3
+    ],
+    "trigger": [
+      "every possible combination"
+    ],
+    "key": "every possible combination → crossJoin",
+    "why": "Her satır diğer tablonun her satırıyla eşleşir.",
+    "trap": "full: ortak key üzerinden eşleştirir, kombinasyon üretmez.",
+    "code": "colors_df.crossJoin(sizes_df)",
+    "priority": 3,
+    "repeat": 1,
+    "check": "İşaretli cevap (full) yanlış: kombinasyon için crossJoin gerekir."
+  },
+  {
+    "id": 49,
+    "section": 3,
+    "topic": "Aggregation",
+    "q": "df.____(\"customer_id\").agg(max, min) for each customer. Fill in the blank.",
+    "options": [
+      "window",
+      "groupBy",
+      "select",
+      "withColumn"
+    ],
+    "answer": [
+      1
+    ],
+    "trigger": [
+      "for each customer",
+      ".agg("
+    ],
+    "key": "for each X + .agg → groupBy",
+    "why": "groupBy gruplar, agg her grup için hesaplar.",
+    "trap": "window: DataFrame metodu değildir ve satırları azaltmaz.",
+    "code": "df.groupBy(\"customer_id\").agg(F.max(\"amt\"), F.min(\"amt\"))",
+    "priority": 2,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 50,
+    "section": 4,
+    "topic": "Triggers",
+    "q": "Files arrive at unpredictable times; run the job as soon as they land. Trigger?",
+    "options": [
+      "Continuous",
+      "File arrival",
+      "Table update",
+      "Scheduled"
+    ],
+    "answer": [
+      1
+    ],
+    "trigger": [
+      "new files land",
+      "unpredictable times"
+    ],
+    "key": "new files land unpredictably → file arrival trigger",
+    "why": "Depolamayı izler, yeni dosyada job'ı başlatır.",
+    "trap": "Table update: dosyayı değil tabloyu izler.",
+    "code": null,
+    "priority": 3,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 51,
+    "section": 7,
+    "topic": "Managed vs external",
+    "q": "Why does dropping a table delete only metadata and keep the data files?",
+    "options": [
+      "User lacks permission",
+      "The table is external",
+      "Files are younger than the retention threshold",
+      "The table is managed"
+    ],
+    "answer": [
+      1
+    ],
+    "trigger": [
+      "only metadata deleted"
+    ],
+    "key": "DROP keeps data files → external table",
+    "why": "Databricks external tablonun dosyalarını yönetmez.",
+    "trap": "Retention threshold: VACUUM konusudur, DROP ile ilgisi yok.",
+    "code": null,
+    "priority": 3,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 52,
+    "section": 4,
+    "topic": "Control flow",
+    "q": "Select streaming or batch path based on parameter processing_mode?",
+    "options": [
+      "If/else conditional task",
+      "Run both, check parameter inside each",
+      "Run both, ignore irrelevant output",
+      "Single notebook with both logics"
+    ],
+    "answer": [
+      0
+    ],
+    "trigger": [
+      "conditional task execution",
+      "based on parameter"
+    ],
+    "key": "path based on parameter value → if/else task",
+    "why": "Koşulu değerlendirir, yalnızca ilgili yolu çalıştırır.",
+    "trap": "Run both in parallel: gereksiz compute harcar.",
+    "code": "{{job.parameters.processing_mode}} == \"streaming\"",
+    "priority": 3,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 53,
+    "section": 1,
+    "topic": "Compute",
+    "q": "Daily scheduled job reading an on-premises PostgreSQL database. Compute type?",
+    "options": [
+      "Serverless job compute",
+      "Serverless SQL warehouse",
+      "Classic job compute",
+      "All-purpose classic compute"
+    ],
+    "answer": [
+      2
+    ],
+    "trigger": [
+      "on-premises",
+      "schedule daily job"
+    ],
+    "key": "on-premises + scheduled job → classic job compute",
+    "why": "Senin ağında çalışır, on-prem sisteme bağlanabilir.",
+    "trap": "Serverless job compute: Databricks'in ağındadır, on-prem'e doğrudan erişemez.",
+    "code": null,
+    "priority": 2,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 54,
+    "section": 7,
+    "topic": "ABAC",
+    "q": "Row filters and masks for every column tagged confidential_info across many tables?",
+    "options": [
+      "Dynamic views for every table",
+      "Partition by confidential columns",
+      "Unity Catalog ABAC policies",
+      "Custom code logic"
+    ],
+    "answer": [
+      2
+    ],
+    "trigger": [
+      "every column tagged",
+      "many tables"
+    ],
+    "key": "tagged columns, many tables → ABAC policies",
+    "why": "Kural bir kez yazılır, tag'li tüm kolonlara uygulanır.",
+    "trap": "Dynamic views: her tablo için elle yazmak gerekir.",
+    "code": null,
+    "priority": 2,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 55,
+    "section": 3,
+    "topic": "String functions",
+    "q": "Extract the month from date_str \"2026-01\"?",
+    "options": [
+      "split(col, \"-\").getItem(1)",
+      "split(col, \"-\").getItem(2)",
+      "split(col, \"-0\").getItem(1)",
+      "split(col, \"-0\").getItem(2)"
+    ],
+    "answer": [
+      0
+    ],
+    "trigger": [
+      "only the month value"
+    ],
+    "key": "\"2026-01\" month → split(\"-\").getItem(1)",
+    "why": "İndeks 0'dan başlar: 0 yıl, 1 ay.",
+    "trap": "getItem(2): böyle bir eleman yok.",
+    "code": "F.split(F.col(\"date_str\"), \"-\").getItem(1)",
+    "priority": 3,
+    "repeat": 1,
+    "check": "İşaretli cevap (getItem(2)) yanlış: indeks 0'dan başlar."
+  },
+  {
+    "id": 56,
+    "section": 1,
+    "topic": "Compute",
+    "q": "Seasonal spikes, limited infrastructure staff, need automated scaling and optimization. Best option?",
+    "options": [
+      "Dedicated clusters with Photon",
+      "Job clusters with maximum resources",
+      "All-purpose clusters with autoscaling",
+      "Databricks Serverless compute"
+    ],
+    "answer": [
+      3
+    ],
+    "trigger": [
+      "limited human resources",
+      "automated scaling"
+    ],
+    "key": "limited staff + automated scaling → serverless",
+    "why": "Altyapıyı ve ölçeklemeyi Databricks yönetir.",
+    "trap": "All-purpose + autoscaling: yönetimi sende kalır ve pahalıdır.",
+    "code": null,
+    "priority": 2,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 57,
+    "section": 4,
+    "topic": "Task types",
+    "q": "Which is NOT a valid task type in Databricks Jobs?",
+    "options": [
+      "REST API call",
+      "Python wheel",
+      "If/else condition",
+      "SQL query"
+    ],
+    "answer": [
+      0
+    ],
+    "trigger": [
+      "Not a valid task"
+    ],
+    "key": "NOT a task type → REST API call",
+    "why": "Hazır bir REST API task türü yoktur.",
+    "trap": "If/else condition: geçerli bir akış kontrol task'ıdır.",
+    "code": null,
+    "priority": 3,
+    "repeat": 1,
+    "check": "İşaretli cevap (If/else) yanlış: If/else geçerli task türüdür."
+  },
+  {
+    "id": 58,
+    "section": 5,
+    "topic": "Bundles",
+    "q": "Key in a bundle job defining which groups can manage or view the job?",
+    "options": [
+      "access_control",
+      "roles",
+      "permissions",
+      "[unreadable]"
+    ],
+    "answer": [
+      2
+    ],
+    "trigger": [
+      "group_name",
+      "CAN_MANAGE"
+    ],
+    "key": "bundle group access → permissions: group_name, level",
+    "why": "permissions altında grup ve seviye yazılır.",
+    "trap": "access_control: Jobs API alanını andırır, bundle YAML'ında yok.",
+    "code": "permissions: - group_name: devops-team / level: CAN_MANAGE",
+    "priority": 2,
+    "repeat": 1,
+    "check": "unreadable: dördüncü şık fotoğrafta görünmüyor. permissions kesin doğru."
+  },
+  {
+    "id": 59,
+    "section": 2,
+    "topic": "JDBC",
+    "q": "Load PostgreSQL data into a managed Unity Catalog table with automatic lineage. Implementation?",
+    "options": [
+      "CTAS from postgresql.`host...`",
+      "readStream.format(\"postgresql\")",
+      "COPY INTO FROM 'db-host' FILEFORMAT = TABLE",
+      "spark.read.jdbc + saveAsTable"
+    ],
+    "answer": [
+      3
+    ],
+    "trigger": [
+      "postgresql",
+      "managed Unity Catalog table"
+    ],
+    "key": "PostgreSQL to UC table → spark.read.jdbc + saveAsTable",
+    "why": "Veritabanı JDBC ile okunur, saveAsTable managed tablo yazar.",
+    "trap": "COPY INTO: yalnızca dosya yükler, veritabanına bağlanmaz.",
+    "code": "spark.read.jdbc(url=u, table=\"t\", properties=p).write.saveAsTable(\"c.s.t\")",
+    "priority": 2,
+    "repeat": 1,
+    "check": "unreadable: sorunun başı kesik. Şıkların tamamı okunuyor."
+  },
+  {
+    "id": 60,
+    "section": 3,
+    "topic": "Expectations",
+    "q": "@dp.expect_or_drop on silver_sales reading bronze_sales. Result?",
+    "options": [
+      "Violating rows deleted from both tables",
+      "Violating rows deleted from bronze_sales",
+      "Violating rows filtered out, only valid rows written",
+      "Violating rows streamed into silver_sales"
+    ],
+    "answer": [
+      2
+    ],
+    "trigger": [
+      "expect_or_drop"
+    ],
+    "key": "expect_or_drop → invalid rows filtered, only valid written",
+    "why": "Kurala uymayan satır hedefe yazılmaz.",
+    "trap": "Deleted from bronze: kaynak tabloya hiç dokunulmaz.",
+    "code": "@dp.expect_or_drop(\"valid_id\", \"id IS NOT NULL\")",
+    "priority": 2,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 61,
+    "section": 6,
+    "topic": "Cost optimization",
+    "q": "Job cluster fixed at 15 workers, usually needs fewer except at peak. Reduce cost?",
+    "options": [
+      "Autoscaling with min and max workers",
+      "Auto-termination after inactivity",
+      "Replace with all-purpose cluster",
+      "Smaller instances, fixed size"
+    ],
+    "answer": [
+      0
+    ],
+    "trigger": [
+      "fixed size",
+      "peak processing periods"
+    ],
+    "key": "fixed workers, variable load → autoscaling min/max",
+    "why": "Cluster sakin zamanda küçülür, yoğunlukta büyür.",
+    "trap": "Auto-termination: job cluster iş bitince zaten kapanır.",
+    "code": null,
+    "priority": 3,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 62,
+    "section": 2,
+    "topic": "Auto Loader",
+    "q": "What does cloudFiles.inferColumnTypes = true do?",
+    "options": [
+      "Infers precise data types from JSON",
+      "Enables schema evolution",
+      "Forces all columns to string",
+      "Infers primary and foreign keys"
+    ],
+    "answer": [
+      0
+    ],
+    "trigger": [
+      "inferColumnTypes"
+    ],
+    "key": "inferColumnTypes → precise types instead of STRING",
+    "why": "Varsayılan STRING yerine gerçek tipleri çıkarır.",
+    "trap": "Enables schema evolution: bunu schemaEvolutionMode yönetir.",
+    "code": ".option(\"cloudFiles.inferColumnTypes\", \"true\")",
+    "priority": 2,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 63,
+    "section": 7,
+    "topic": "Column mask",
+    "q": "Users can query the table, but PII must be hidden from unauthorized users. Method?",
+    "options": [
+      "Table privileges on PII columns",
+      "Column masks",
+      "Dynamic view",
+      "Row-level filters"
+    ],
+    "answer": [
+      1
+    ],
+    "trigger": [
+      "PII not exposed",
+      "query the table"
+    ],
+    "key": "hide PII, table still queryable → column masks",
+    "why": "Maske doğrudan tablodaki kolona bağlanır.",
+    "trap": "Dynamic view: ayrı bir nesne oluşturup yönetmek gerekir.",
+    "code": null,
+    "priority": 2,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 64,
+    "section": 3,
+    "topic": "Constraints",
+    "q": "Enforce that columns are never null on an existing Delta table?",
+    "options": [
+      "ALTER TABLE t CHECK(id IS NOT NULL)",
+      "ALTER COLUMNS (a, b) SET NOT NULL",
+      "ALTER COLUMN a SET NOT NULL (one statement per column)",
+      "ALTER TABLE t CHECK(a IS NOT NULL AND b IS NOT NULL)"
+    ],
+    "answer": [
+      2
+    ],
+    "trigger": [
+      "never null",
+      "existing Delta table"
+    ],
+    "key": "never null → ALTER COLUMN c SET NOT NULL",
+    "why": "NOT NULL kolon bazında, ayrı komutla eklenir.",
+    "trap": "CHECK(...): ADD CONSTRAINT ve isim olmadan geçersizdir.",
+    "code": "ALTER TABLE t ALTER COLUMN c SET NOT NULL;",
+    "priority": 2,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 65,
+    "section": 2,
+    "topic": "Pipeline objects",
+    "q": "Object for incremental, near real-time ingestion with Auto Loader?",
+    "options": [
+      "Streaming table",
+      "Materialized view",
+      "Temporary view",
+      "Streaming view"
+    ],
+    "answer": [
+      0
+    ],
+    "trigger": [
+      "incremental, near real-time",
+      "Auto Loader"
+    ],
+    "key": "incremental near real-time ingestion → streaming table",
+    "why": "Her kaydı bir kez işler, yenileri ekler.",
+    "trap": "Materialized view: önceden hesaplanan toplamlar içindir.",
+    "code": "CREATE OR REFRESH STREAMING TABLE t AS SELECT * FROM STREAM read_files(...)",
+    "priority": 2,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 66,
+    "section": 7,
+    "topic": "Managed vs external",
+    "q": "Why does dropping a table delete both metadata and data files?",
+    "options": [
+      "Shallow cloned",
+      "External",
+      "Data files older than retention",
+      "Managed"
+    ],
+    "answer": [
+      3
+    ],
+    "trigger": [
+      "both metadata",
+      "data files deleted"
+    ],
+    "key": "DROP deletes metadata and files → managed table",
+    "why": "Managed tabloda dosyaları da Databricks yönetir.",
+    "trap": "Older than retention: bu VACUUM kuralıdır.",
+    "code": null,
+    "priority": 3,
+    "repeat": 1,
+    "check": "İşaretli cevap (retention) yanlış: DROP sonucunu tablo türü belirler."
+  },
+  {
+    "id": 67,
+    "section": 6,
+    "topic": "Data skew",
+    "q": "Most partitions are 100 MB, a few several GB, and those tasks are slow. Bottleneck?",
+    "options": [
+      "Executor memory leak",
+      "Small file problem",
+      "Network timeout",
+      "Data skew"
+    ],
+    "answer": [
+      3
+    ],
+    "trigger": [
+      "few partitions",
+      "several gigabytes"
+    ],
+    "key": "few partitions several GB → data skew",
+    "why": "Büyük partition'ları işleyen task'lar stage'i bekletir.",
+    "trap": "Small file problem: sorun çok sayıda küçük dosya olurdu.",
+    "code": null,
+    "priority": 2,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 68,
+    "section": 3,
+    "topic": "Medallion",
+    "q": "Which claim about the Silver Layer is INCORRECT?",
+    "options": [
+      "Handles de-duplication",
+      "Cleansing and filtering",
+      "Integrates other sources for enrichment",
+      "Stores raw data with source file details and timestamps"
+    ],
+    "answer": [
+      3
+    ],
+    "trigger": [
+      "claims is incorrect",
+      "Silver Layer"
+    ],
+    "key": "Silver INCORRECT → raw data + file metadata (that is Bronze)",
+    "why": "Ham veri ve dosya bilgisi Bronze'a aittir.",
+    "trap": "Cleansing and filtering: Silver için doğru ifade, soru yanlışı istiyor.",
+    "code": null,
+    "priority": 3,
+    "repeat": 1,
+    "check": "İşaretli cevap (cleansing) yanlış: soru \"incorrect\" olanı istiyor."
+  },
+  {
+    "id": 69,
+    "section": 2,
+    "topic": "Volumes",
+    "q": "Query transactions.json in volume source_files, schema events, catalog analytics?",
+    "options": [
+      "json.`dbfs:/FileStore/analytics/events/...`",
+      "json.`/Volumes/source_files/events/analytics/...`",
+      "json.`/Volumes/analytics/events/source_files/...`",
+      "json.`s3:/source_files/events/analytics/...`"
+    ],
+    "answer": [
+      2
+    ],
+    "trigger": [
+      "Unity Catalog volume"
+    ],
+    "key": "volume path → /Volumes/catalog/schema/volume/file",
+    "why": "Yol büyükten küçüğe yazılır.",
+    "trap": "/Volumes/volume/schema/catalog: sıra ters.",
+    "code": "SELECT * FROM json.`/Volumes/catalog/schema/volume/file.json`",
+    "priority": 3,
+    "repeat": 1,
+    "check": "İşaretli cevap yanlış: volume, schema, catalog sırası ters yazılmış."
+  },
+  {
+    "id": 70,
+    "section": 4,
+    "topic": "Task values",
+    "q": "Pass a value computed in the Bronze task to the Silver task in the same run?",
+    "options": [
+      "Temporary view",
+      "Widgets + dbutils.notebook.run",
+      "Cluster environment variable",
+      "taskValues.set + {{tasks.BronzeTask.values.x}}"
+    ],
+    "answer": [
+      3
+    ],
+    "trigger": [
+      "pass computed value",
+      "between tasks"
+    ],
+    "key": "computed value between tasks → dbutils.jobs.taskValues",
+    "why": "Küçük değerleri aynı run içinde sonraki task'a taşır.",
+    "trap": "Temporary view: başka task'ın session'ından görünmez.",
+    "code": "dbutils.jobs.taskValues.set(\"k\", v) / {{tasks.T.values.k}}",
+    "priority": 2,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 71,
+    "section": 3,
+    "topic": "Expectations",
+    "q": "Violating records must be dropped and reported in metrics. Clause?",
+    "options": [
+      "No clause needed",
+      "ON VIOLATION FAIL UPDATE",
+      "ON VIOLATION DROP ROW",
+      "ON VIOLATION DELETE ROW"
+    ],
+    "answer": [
+      2
+    ],
+    "trigger": [
+      "dropped, and reported"
+    ],
+    "key": "dropped + reported → ON VIOLATION DROP ROW",
+    "why": "Geçersiz satır atılır ve metriklerde sayılır.",
+    "trap": "No clause needed: varsayılan davranış satırı atmaz, yazar.",
+    "code": "CONSTRAINT c EXPECT (id IS NOT NULL) ON VIOLATION DROP ROW",
+    "priority": 3,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 72,
+    "section": 7,
+    "topic": "ABAC",
+    "q": "COLUMN MASK policy TO financial_analysts EXCEPT admins, hasTagValue('pii','credit_card'). Meaning?",
+    "options": [
+      "Mask pii=credit_card; analysts masked, admins unmasked",
+      "Row filtering; analysts filtered",
+      "Mask pii=credit_card; analysts unmasked, admins masked",
+      "Mask every pii tag; analysts masked"
+    ],
+    "answer": [
+      0
+    ],
+    "trigger": [
+      "TO analysts EXCEPT admins"
+    ],
+    "key": "policy TO X EXCEPT Y → X masked, Y unmasked",
+    "why": "TO maskenin uygulandığı, EXCEPT muaf olan gruptur.",
+    "trap": "Analysts unmasked: GRANT'teki TO gibi okunursa ters anlaşılır.",
+    "code": "COLUMN MASK f TO g1 EXCEPT g2 FOR TABLES MATCH COLUMNS hasTagValue('k','v') AS c ON COLUMN c",
+    "priority": 3,
+    "repeat": 1,
+    "check": "İşaretli cevap yanlış: gruplar ters. unreadable: policy'nin ilk iki satırı kesik."
+  },
+  {
+    "id": 73,
+    "section": 7,
+    "topic": "Unity Catalog compute",
+    "q": "Which TWO compute types support access to Unity Catalog data?",
+    "options": [
+      "Classic, No isolation shared",
+      "Classic, runtime below 10.4 LTS",
+      "Classic, standard or dedicated access mode",
+      "Classic, runtime below 11.3 LTS",
+      "SQL warehouse"
+    ],
+    "answer": [
+      2,
+      4
+    ],
+    "trigger": [
+      "support access Unity Catalog"
+    ],
+    "key": "Unity Catalog compute → standard/dedicated mode + SQL warehouse",
+    "why": "Bu modlar kullanıcı yetkilerini güvenle uygular.",
+    "trap": "No isolation shared: Unity Catalog'u desteklemez.",
+    "code": null,
+    "priority": 2,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 74,
+    "section": 7,
+    "topic": "Ownership",
+    "q": "Where can a data engineer change the owner of a table?",
+    "options": [
+      "Catalog Explorer, Owner field, table page",
+      "Catalog Explorer, Permissions tab, table page",
+      "Permissions tab, database page",
+      "Owner field, database page"
+    ],
+    "answer": [
+      0
+    ],
+    "trigger": [
+      "change the owner"
+    ],
+    "key": "change table owner → Owner field on table page",
+    "why": "Her nesnenin kendi Owner alanı vardır.",
+    "trap": "Permissions tab: yetki verir, sahibi değiştirmez.",
+    "code": "ALTER TABLE t SET OWNER TO `grp`;",
+    "priority": 1,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 75,
+    "section": 2,
+    "topic": "Streaming trigger",
+    "q": "Process all available data in multiple micro-batches, then stop?",
+    "options": [
+      "trigger(processingTime=\"0 seconds\")",
+      "trigger(availableNow=True)",
+      "trigger(once=True)",
+      "trigger(micro-batches=True)"
+    ],
+    "answer": [
+      1
+    ],
+    "trigger": [
+      "multiple micro-batches",
+      "then stops"
+    ],
+    "key": "multiple micro-batches then stop → availableNow=True",
+    "why": "Birikmiş veriyi parça parça işler ve durur.",
+    "trap": "once=True: o da durur, ama tek batch kullanır.",
+    "code": ".trigger(availableNow=True)",
+    "priority": 3,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 76,
+    "section": 5,
+    "topic": "Bundle targets",
+    "q": "Purpose of the targets section in databricks.yml?",
+    "options": [
+      "List external libraries",
+      "Define user roles and policies",
+      "Specify deployment environments and their configurations",
+      "Configure runtime version"
+    ],
+    "answer": [
+      2
+    ],
+    "trigger": [
+      "targets section"
+    ],
+    "key": "targets → deployment environments with their configs",
+    "why": "dev, staging, prod ayarları burada tanımlanır.",
+    "trap": "User roles: bunlar permissions altında yazılır.",
+    "code": null,
+    "priority": 2,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 77,
+    "section": 6,
+    "topic": "OOM",
+    "q": "df.collect() on a large DataFrame fails with a driver OOM. Most likely cause?",
+    "options": [
+      "autoBroadcastJoinThreshold too high",
+      "executor.cores too low",
+      "memory.fraction too high",
+      "driver.memory insufficient for collected data"
+    ],
+    "answer": [
+      3
+    ],
+    "trigger": [
+      "df.collect()",
+      "driver OOM"
+    ],
+    "key": "collect() + driver OOM → insufficient driver memory",
+    "why": "collect tüm veriyi driver'a toplar.",
+    "trap": "autoBroadcastJoinThreshold: driver OOM yapabilir, ama burada join yok.",
+    "code": null,
+    "priority": 2,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 78,
+    "section": 3,
+    "topic": "NULL handling",
+    "q": "What does df.dropna(subset=[\"order_id\",\"payment_method\"]) do?",
+    "options": [
+      "Replace nulls with empty strings",
+      "Drop rows where either column is null",
+      "Drop rows where both are null",
+      "Drop both columns"
+    ],
+    "answer": [
+      1
+    ],
+    "trigger": [
+      "dropna subset"
+    ],
+    "key": "dropna(subset) → drops if either is null (how=\"any\")",
+    "why": "Varsayılan how=\"any\" olduğu için biri NULL ise yeter.",
+    "trap": "Both are null: bunun için how=\"all\" gerekir.",
+    "code": "df.dropna(subset=[\"a\",\"b\"])  # how=\"any\"",
+    "priority": 2,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 79,
+    "section": 3,
+    "topic": "Views",
+    "q": "Object from two tables, used only in the current session, no physical data stored?",
+    "options": [
+      "Global Temporary view",
+      "Temporary view",
+      "View",
+      "Managed table"
+    ],
+    "answer": [
+      1
+    ],
+    "trigger": [
+      "only current session",
+      "avoid storing physical data"
+    ],
+    "key": "current session only + no storage → temporary view",
+    "why": "Yalnızca bu session'da görünür, veri saklamaz.",
+    "trap": "Global temporary view: aynı cluster'daki diğer session'lardan da görünür.",
+    "code": "CREATE TEMP VIEW v AS SELECT ...",
+    "priority": 2,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 80,
+    "section": 2,
+    "topic": "File upload UI",
+    "q": "CSV upload UI: create all columns as STRING. Best option?",
+    "options": [
+      "UI has no such setting",
+      "Edit types via header dropdowns",
+      "Disable \"Automatically detect column types\"",
+      "No action, CSV columns default to STRING"
+    ],
+    "answer": [
+      2
+    ],
+    "trigger": [
+      "all columns STRING",
+      "file upload UI"
+    ],
+    "key": "all STRING in upload UI → disable auto detect types",
+    "why": "Tek ayarla tüm kolonlar STRING olur.",
+    "trap": "Header dropdowns: çalışır, ama kolon kolon elle uğraştırır.",
+    "code": null,
+    "priority": 3,
+    "repeat": 1,
+    "check": "İşaretli cevap (header dropdowns) en iyi seçenek değil: tüm kolonlar için tek ayar var."
+  },
+  {
+    "id": 81,
+    "section": 5,
+    "topic": "Bundles",
+    "q": "Abort the deployment if bundle jobs or pipelines are currently running?",
+    "options": [
+      "deploy -t prod --stop-if-running",
+      "deploy -t prod --check-executions",
+      "deploy -t prod --fail-on-active-runs",
+      "deploy -t prod --force"
+    ],
+    "answer": [
+      2
+    ],
+    "trigger": [
+      "aborted if currently running"
+    ],
+    "key": "abort if running → --fail-on-active-runs",
+    "why": "Çalışan iş varsa deploy hata verip durur.",
+    "trap": "--force: çalışan işlere bakmaz, Git branch kontrolünü atlar.",
+    "code": "databricks bundle deploy -t prod --fail-on-active-runs",
+    "priority": 2,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 82,
+    "section": 4,
+    "topic": "Triggers",
+    "q": "Streaming job, lowest possible latency, keep running indefinitely. Trigger?",
+    "options": [
+      "File arrival",
+      "Scheduled",
+      "Table update",
+      "Continuous"
+    ],
+    "answer": [
+      3
+    ],
+    "trigger": [
+      "lowest possible latency",
+      "running indefinitely"
+    ],
+    "key": "lowest latency, runs indefinitely → continuous trigger",
+    "why": "Bir run bitince yenisi hemen başlar.",
+    "trap": "File arrival: her dosyada ayrı run başlatır, sürekli açık kalmaz.",
+    "code": null,
+    "priority": 2,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 83,
+    "section": 5,
+    "topic": "Git folders",
+    "q": "Why are Git folders recommended over notebook versioning?",
+    "options": [
+      "Auto-sync all changes in real time",
+      "Support creating and managing branches",
+      "Automatic conflict resolution",
+      "Store source code in Unity Catalog"
+    ],
+    "answer": [
+      1
+    ],
+    "trigger": [
+      "Git folders instead of",
+      "recommended"
+    ],
+    "key": "Git folders over notebook versioning → branch support",
+    "why": "Notebook geçmişinde branch yoktur.",
+    "trap": "Automatic conflict resolution: çakışmayı gösterir, kararı sen verirsin.",
+    "code": null,
+    "priority": 3,
+    "repeat": 1,
+    "check": "İşaretli cevap (automatic conflict resolution) yanlış: çakışmalar otomatik çözülmez."
+  },
+  {
+    "id": 84,
+    "section": 3,
+    "topic": "Streaming read",
+    "q": "Query the events table as a streaming source?",
+    "options": [
+      "spark.read.table(\"events\")",
+      "spark.readStream(\"events\")",
+      "spark.readStream().table(\"events\")",
+      "spark.readStream.table(\"events\")"
+    ],
+    "answer": [
+      3
+    ],
+    "trigger": [
+      "as streaming source"
+    ],
+    "key": "table as stream → spark.readStream.table(\"t\")",
+    "why": "readStream bir özelliktir, parantez almaz.",
+    "trap": "readStream().table: parantezle çağırmak hata verir.",
+    "code": "spark.readStream.table(\"events\")",
+    "priority": 2,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 85,
+    "section": 7,
+    "topic": "Privileges",
+    "q": "Read-only access to one table with least privilege. Which commands?",
+    "options": [
+      "SELECT + USE SCHEMA + USE CATALOG",
+      "SELECT only",
+      "SELECT + USE CATALOG",
+      "SELECT + USE SCHEMA"
+    ],
+    "answer": [
+      0
+    ],
+    "trigger": [
+      "read-only access",
+      "least privilege"
+    ],
+    "key": "read one table → SELECT + USE SCHEMA + USE CATALOG",
+    "why": "Üç yetkinin üçü de gerekir.",
+    "trap": "SELECT only: en kısa görünür, ama sorgu hata verir.",
+    "code": "GRANT SELECT ON TABLE c.s.t TO g; GRANT USE SCHEMA ON SCHEMA c.s TO g; GRANT USE CATALOG ON CATALOG c TO g;",
+    "priority": 3,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 86,
+    "section": 4,
+    "topic": "Repair run",
+    "q": "Job fails at task 12 of 15; issue is resolved. Best way to resume?",
+    "options": [
+      "Repair run from task 12",
+      "Wait for next scheduled run",
+      "Run task 12 notebook manually",
+      "Restart the job"
+    ],
+    "answer": [
+      0
+    ],
+    "trigger": [
+      "fails at task",
+      "resume the workflow"
+    ],
+    "key": "failed at task X, resume → Repair run",
+    "why": "Yalnızca başarısız ve ona bağlı task'lar çalışır.",
+    "trap": "Restart the job: 15 task'ın hepsini baştan çalıştırır.",
+    "code": null,
+    "priority": 3,
+    "repeat": 1,
+    "check": "İşaretli cevap (Restart the job) yanlış: başarılı task'ları da tekrarlar."
+  },
+  {
+    "id": 87,
+    "section": 6,
+    "topic": "Liquid Clustering",
+    "q": "Key benefit of Liquid Clustering for analytical workloads?",
+    "options": [
+      "Encrypts sensitive fields",
+      "Ensures real-time streaming",
+      "Reduces scanned data volume",
+      "Prevents data duplication"
+    ],
+    "answer": [
+      2
+    ],
+    "trigger": [
+      "benefit of Liquid Clustering"
+    ],
+    "key": "Liquid Clustering benefit → less data scanned",
+    "why": "İlgisiz dosyalar atlanır (data skipping).",
+    "trap": "Prevents duplication: tekrar eden kayıtları önlemez.",
+    "code": null,
+    "priority": 1,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 88,
+    "section": 6,
+    "topic": "AQE",
+    "q": "Uses runtime statistics to adjust shuffle partitions, join strategies and skew on the fly?",
+    "options": [
+      "Adaptive Query Execution",
+      "Liquid Clustering",
+      "Photon Engine",
+      "Predictive Optimization"
+    ],
+    "answer": [
+      0
+    ],
+    "trigger": [
+      "runtime statistics",
+      "on the fly"
+    ],
+    "key": "runtime statistics, on the fly → AQE",
+    "why": "AQE sorgu planını çalışırken uyarlar.",
+    "trap": "Predictive Optimization: tablo bakımını yapar, sorgu planına karışmaz.",
+    "code": null,
+    "priority": 3,
+    "repeat": 1,
+    "check": "İşaretli cevap (Liquid Clustering) yanlış: o dosya yerleşimini düzenler."
+  },
+  {
+    "id": 89,
+    "section": 1,
+    "topic": "Delta Lake",
+    "q": "Open-source, file-based storage format that brings reliability to data lakes?",
+    "options": [
+      "Delta Lake",
+      "Apache Spark",
+      "Unity Catalog",
+      "Delta Live Tables"
+    ],
+    "answer": [
+      0
+    ],
+    "trigger": [
+      "file-based storage format",
+      "reliability"
+    ],
+    "key": "storage format + reliability → Delta Lake",
+    "why": "Parquet üzerine transaction log ekler, ACID sağlar.",
+    "trap": "Delta Live Tables: depolama formatı değil, pipeline aracıdır.",
+    "code": null,
+    "priority": 1,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 90,
+    "section": 4,
+    "topic": "Orchestration",
+    "q": "Service for task orchestration in Databricks?",
+    "options": [
+      "Databricks Jobs",
+      "Unity Catalog Lineage",
+      "Databricks Connect",
+      "Delta Live Tables"
+    ],
+    "answer": [
+      0
+    ],
+    "trigger": [
+      "task orchestration"
+    ],
+    "key": "task orchestration → Databricks Jobs",
+    "why": "Task sırasını, bağımlılığını ve zamanını yönetir.",
+    "trap": "Delta Live Tables: task değil, tablo bağımlılıklarını yönetir.",
+    "code": null,
+    "priority": 3,
+    "repeat": 1,
+    "check": "İşaretli cevap (Delta Live Tables) yanlış: task orkestrasyonunu Jobs yapar."
+  },
+  {
+    "id": 91,
+    "section": 4,
+    "topic": "run_if",
+    "q": "Task B failed, but dependent Task C ran and the job succeeded. Why?",
+    "options": [
+      "Task C run_if: At least one failed",
+      "Task B run_if: At least one failed",
+      "All tasks run_if: All done",
+      "Task A run_if: At least one succeeded"
+    ],
+    "answer": [
+      0
+    ],
+    "trigger": [
+      "not all tasks succeeded",
+      "executed successfully"
+    ],
+    "key": "upstream failed, C ran → run_if on Task C",
+    "why": "run_if bekleyen task'a yazılır; job durumunu leaf task belirler.",
+    "trap": "All tasks: A ve B'nin üst task'ı yok, run_if orada etkisiz.",
+    "code": "run_if: AT_LEAST_ONE_FAILED",
+    "priority": 2,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 92,
+    "section": 2,
+    "topic": "Auto Loader",
+    "q": "Moderate workload, simplest setup, no external event services. Approach?",
+    "options": [
+      "Auto Loader with file notifications",
+      "Auto Loader directory listing mode",
+      "Streaming with manual checkpoint",
+      "COPY INTO with cron every minute"
+    ],
+    "answer": [
+      1
+    ],
+    "trigger": [
+      "simplest setup",
+      "no external event services"
+    ],
+    "key": "simplest, no event services → directory listing mode",
+    "why": "Varsayılan moddur, ek bulut servisi istemez.",
+    "trap": "File notifications: Event Grid gibi olay servislerine bağlıdır.",
+    "code": null,
+    "priority": 2,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 93,
+    "section": 4,
+    "topic": "Triggers",
+    "q": "Update Gold tables every 15 minutes while minimizing compute cost. Trigger?",
+    "options": [
+      "Continuous",
+      "File arrival",
+      "Scheduled",
+      "Table update"
+    ],
+    "answer": [
+      2
+    ],
+    "trigger": [
+      "every 15 minutes"
+    ],
+    "key": "every X minutes → scheduled trigger",
+    "why": "Sabit aralıkta çalışır, arada compute harcamaz.",
+    "trap": "Continuous: SLA'yı karşılar, ama maliyeti en yüksektir.",
+    "code": null,
+    "priority": 3,
+    "repeat": 1,
+    "check": "İşaretli cevap (File arrival) yanlış: soruda dosya yok, sabit aralık var."
+  },
+  {
+    "id": 94,
+    "section": 4,
+    "topic": "Notifications",
+    "q": "Team must be emailed if the job fails. How?",
+    "options": [
+      "Configure email notifications in the job page",
+      "Only the job owner can be notified",
+      "Use Job API per task status",
+      "There is no way"
+    ],
+    "answer": [
+      0
+    ],
+    "trigger": [
+      "case of job failure"
+    ],
+    "key": "notify on job failure → email notifications, job page",
+    "why": "Job sayfasında Failure olayı ve adresler seçilir.",
+    "trap": "Job API: hazır özellik varken gereksiz kod.",
+    "code": null,
+    "priority": 1,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 95,
+    "section": 7,
+    "topic": "SET MANAGED",
+    "q": "TWO key advantages of ALTER TABLE ... SET MANAGED?",
+    "options": [
+      "Deletes external location immediately",
+      "Less downtime by copying only the latest version",
+      "Keeps name, settings, permissions, views",
+      "Keeps history and supports rollback to external",
+      "Incrementally syncs on each run"
+    ],
+    "answer": [
+      2,
+      3
+    ],
+    "trigger": [
+      "key advantages",
+      "SET MANAGED"
+    ],
+    "key": "SET MANAGED → keeps config + history, rollback possible",
+    "why": "Yerinde dönüşümdür, UNSET MANAGED ile geri alınır.",
+    "trap": "Only the latest version: sonuç doğru, neden yanlış; geçmiş de korunur.",
+    "code": "ALTER TABLE t UNSET MANAGED;",
+    "priority": 2,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 96,
+    "section": 3,
+    "topic": "NULL handling",
+    "q": "What does df.na.fill({\"source\": \"unknown\"}) do?",
+    "options": [
+      "All source values become \"unknown\"",
+      "Filters rows with \"unknown\"",
+      "Converts \"unknown\" to null",
+      "Null source values become \"unknown\""
+    ],
+    "answer": [
+      3
+    ],
+    "trigger": [
+      "na.fill"
+    ],
+    "key": "na.fill({col: v}) → only nulls replaced",
+    "why": "Yalnızca NULL değerler doldurulur.",
+    "trap": "All values: dolu değerlere dokunmaz.",
+    "code": "df.na.fill({\"source\": \"unknown\"})",
+    "priority": 1,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 97,
+    "section": 1,
+    "topic": "Architecture",
+    "q": "Where is a notebook stored within the Databricks architecture?",
+    "options": [
+      "Delta tables in the data plane",
+      "Control plane, encrypted workspace object",
+      "Unity Catalog as data assets",
+      "Compute plane, cluster filesystem"
+    ],
+    "answer": [
+      1
+    ],
+    "trigger": [
+      "notebook stored"
+    ],
+    "key": "notebook stored → control plane",
+    "why": "Notebook, control plane'de şifreli workspace nesnesidir.",
+    "trap": "Compute plane: kod orada çalışır, orada saklanmaz.",
+    "code": null,
+    "priority": 3,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 98,
+    "section": 2,
+    "topic": "Lakeflow Connect",
+    "q": "Which does NOT belong to managed ingestion connectors?",
+    "options": [
+      "Salesforce",
+      "PostgreSQL database",
+      "Workday Reports",
+      "Auto Loader"
+    ],
+    "answer": [
+      3
+    ],
+    "trigger": [
+      "NOT belong",
+      "managed ingestion connectors"
+    ],
+    "key": "NOT managed connector → Auto Loader",
+    "why": "Auto Loader standard connector grubundadır.",
+    "trap": "PostgreSQL: managed veritabanı connector'ı vardır.",
+    "code": null,
+    "priority": 3,
+    "repeat": 1,
+    "check": "İşaretli cevap (Salesforce) yanlış: Salesforce managed connector'dır, soru NOT soruyor."
+  },
+  {
+    "id": 99,
+    "section": 2,
+    "topic": "External table",
+    "q": "CREATE TABLE from CSV files with OPTIONS and LOCATION. Fill in the blank.",
+    "options": [
+      "USING DELTA",
+      "USING CSV",
+      "AS CSV",
+      "FROM CSV"
+    ],
+    "answer": [
+      1
+    ],
+    "trigger": [
+      "CREATE TABLE",
+      "CSV files"
+    ],
+    "key": "CREATE TABLE from CSV files → USING CSV",
+    "why": "Kaynak format USING ile belirtilir.",
+    "trap": "USING DELTA: yazım geçerli, ama dosyalar CSV.",
+    "code": "CREATE TABLE t (...) USING CSV OPTIONS (header=\"true\") LOCATION '/path';",
+    "priority": 3,
+    "repeat": 1,
+    "check": "İşaretli cevap (FROM CSV) yanlış: CREATE TABLE'da böyle bir yazım yok."
+  },
+  {
+    "id": 100,
+    "section": 2,
+    "topic": "Schema evolution",
+    "q": "Pipeline must never fail on schema changes but capture new columns for inspection. Mode?",
+    "options": [
+      "addNewColumns",
+      "rescue",
+      "failOnNewColumns",
+      "none"
+    ],
+    "answer": [
+      1
+    ],
+    "trigger": [
+      "never fail",
+      "capture new columns"
+    ],
+    "key": "never fail + capture new columns → rescue",
+    "why": "Yeni kolonlar _rescued_data içine yazılır, stream durmaz.",
+    "trap": "addNewColumns: yeni kolonda önce durur.",
+    "code": ".option(\"cloudFiles.schemaEvolutionMode\", \"rescue\")",
+    "priority": 3,
+    "repeat": 1,
+    "check": "İşaretli cevap (addNewColumns) yanlış: stream'i durdurur, \"never fail\" bozulur."
+  },
+  {
+    "id": 101,
+    "section": 3,
+    "topic": "CAST",
+    "q": "Result of SELECT CAST('100$' AS INT) in Databricks SQL?",
+    "options": [
+      "NULL",
+      "100",
+      "An error is thrown",
+      "$100"
+    ],
+    "answer": [
+      2
+    ],
+    "trigger": [
+      "SELECT CAST"
+    ],
+    "key": "CAST invalid value → error",
+    "why": "ANSI modu açık olduğu için geçersiz değer hata verir.",
+    "trap": "NULL: bu TRY_CAST'in sonucudur.",
+    "code": "CAST('100$' AS INT) -- error",
+    "priority": 3,
+    "repeat": 1,
+    "check": "İşaretli cevap (NULL) yanlış: TRY_ öneki yok, bu yüzden hata."
+  },
+  {
+    "id": 102,
+    "section": 7,
+    "topic": "Column mask",
+    "q": "Apply card_mask function as a column mask on credit_card?",
+    "options": [
+      "ALTER TABLE t ALTER COLUMN credit_card SET MASK card_mask",
+      "ALTER TABLE t SET MASK card_mask ON (credit_card)",
+      "ALTER TABLE t SET MASK card_mask",
+      "SET MASK card_mask ON TABLE t TO COLUMN credit_card"
+    ],
+    "answer": [
+      0
+    ],
+    "trigger": [
+      "apply function",
+      "column mask"
+    ],
+    "key": "apply column mask → ALTER COLUMN c SET MASK f",
+    "why": "Maske kolona bağlanır.",
+    "trap": "SET MASK ... ON (col): ON yazımı row filter'a aittir.",
+    "code": "ALTER TABLE t ALTER COLUMN c SET MASK f;",
+    "priority": 3,
+    "repeat": 1,
+    "check": "İşaretli cevap yanlış: SET MASK ile başlayan bağımsız komut yok."
+  },
+  {
+    "id": 103,
+    "section": 6,
+    "topic": "Broadcast join",
+    "q": "Copy of a small table on all nodes, eliminating data shuffling?",
+    "options": [
+      "OPTIMIZE",
+      "Broadcast Join",
+      "Delta caching",
+      "Cross Join"
+    ],
+    "answer": [
+      1
+    ],
+    "trigger": [
+      "small table",
+      "all nodes"
+    ],
+    "key": "small table on all nodes, no shuffle → broadcast join",
+    "why": "Küçük tablo her node'a kopyalanır, shuffle gerekmez.",
+    "trap": "Delta caching: dosyaları yerel diskte tutar, shuffle'ı kaldırmaz.",
+    "code": "fact.join(broadcast(dim), \"id\")",
+    "priority": 3,
+    "repeat": 1,
+    "check": "İşaretli cevap (OPTIMIZE) yanlış: OPTIMIZE dosya birleştirir. Sorudaki \"future queries\" ifadesi teknik olarak tam doğru değil."
+  },
+  {
+    "id": 104,
+    "section": 6,
+    "topic": "VACUUM",
+    "q": "Command to purge stale data files of a Delta table?",
+    "options": [
+      "VACUUM",
+      "DELETE",
+      "CLEAN",
+      "OPTIMIZE"
+    ],
+    "answer": [
+      0
+    ],
+    "trigger": [
+      "purge stale data files"
+    ],
+    "key": "purge stale files → VACUUM",
+    "why": "Kullanılmayan ve süresi dolan dosyaları siler.",
+    "trap": "DELETE: dosyaları değil satırları siler.",
+    "code": "VACUUM t;",
+    "priority": 2,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 105,
+    "section": 5,
+    "topic": "Bundles",
+    "q": "CLI command to check a bundle configuration for errors before deployment?",
+    "options": [
+      "bundle verify",
+      "bundle init",
+      "bundle check",
+      "bundle validate"
+    ],
+    "answer": [
+      3
+    ],
+    "trigger": [
+      "check errors before deployment"
+    ],
+    "key": "check bundle errors → databricks bundle validate",
+    "why": "Hiçbir şey dağıtmadan YAML'ı kontrol eder.",
+    "trap": "bundle check: kulağa doğru gelir, ama böyle komut yok.",
+    "code": "databricks bundle validate",
+    "priority": 3,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 106,
+    "section": 1,
+    "topic": "Delta Lake",
+    "q": "Primary format for the transaction log files in Delta Lake?",
+    "options": [
+      "XML",
+      "JSON",
+      "Parquet",
+      "Delta"
+    ],
+    "answer": [
+      1
+    ],
+    "trigger": [
+      "transaction log files"
+    ],
+    "key": "transaction log → JSON",
+    "why": "Her commit _delta_log içinde bir JSON dosyasıdır.",
+    "trap": "Parquet: veri dosyalarının formatıdır.",
+    "code": null,
+    "priority": 3,
+    "repeat": 1,
+    "check": "İşaretli cevap (Parquet) yanlış: log = JSON, veri = Parquet."
+  },
+  {
+    "id": 107,
+    "section": 2,
+    "topic": "Lakeflow Connect",
+    "q": "Which is NOT true about managed ingestion connectors?",
+    "options": [
+      "Support databases and SaaS apps",
+      "Require custom Python code for auth and updates",
+      "Efficient incremental reads and writes",
+      "Governed by UC, serverless + Declarative Pipelines"
+    ],
+    "answer": [
+      1
+    ],
+    "trigger": [
+      "Not true",
+      "managed ingestion"
+    ],
+    "key": "managed NOT true → requires custom Python code",
+    "why": "Managed, kodu ve kimlik doğrulamayı Databricks yönetir demektir.",
+    "trap": "Governed by UC and serverless: ayrıntılı durur, ama doğrudur.",
+    "code": null,
+    "priority": 1,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 108,
+    "section": 5,
+    "topic": "Git folders",
+    "q": "Operations to save local changes of a Git folder to its remote repository?",
+    "options": [
+      "Commit & Push",
+      "Merge & Pull",
+      "Merge & Push",
+      "Commit & Pull"
+    ],
+    "answer": [
+      0
+    ],
+    "trigger": [
+      "save local changes",
+      "remote repository"
+    ],
+    "key": "save local changes to remote → Commit & Push",
+    "why": "commit kaydeder, push uzağa gönderir.",
+    "trap": "Commit & Pull: pull ters yönde, uzaktan alır.",
+    "code": null,
+    "priority": 1,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 109,
+    "section": 4,
+    "topic": "For each task",
+    "q": "15 sequential tasks run the same validation logic on 15 tables. Better solution?",
+    "options": [
+      "foreach task, table name as parameter",
+      "15 separate jobs",
+      "One notebook looping sequentially",
+      "15 parallel tasks with separate clusters"
+    ],
+    "answer": [
+      0
+    ],
+    "trigger": [
+      "same validation logic",
+      "different tables"
+    ],
+    "key": "same logic, many tables → for each task",
+    "why": "Tek task listedeki her değer için paralel çalışabilir.",
+    "trap": "15 parallel tasks: aynı task'ı 15 kez tanımlamaya devam edersin.",
+    "code": "{{input}}",
+    "priority": 2,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 110,
+    "section": 2,
+    "topic": "Auto Loader vs COPY INTO",
+    "q": "When should Auto Loader be used over COPY INTO?",
+    "options": [
+      "Schema does not evolve frequently",
+      "Files in the order of thousands",
+      "Load a subset of re-uploaded files",
+      "Files in the order of millions or more"
+    ],
+    "answer": [
+      3
+    ],
+    "trigger": [
+      "Auto Loader over COPY"
+    ],
+    "key": "Auto Loader over COPY INTO → millions of files",
+    "why": "Dosya kaydını ölçeklenebilir şekilde tutar.",
+    "trap": "Subset of re-uploaded files: bu COPY INTO'nun güçlü yanıdır.",
+    "code": null,
+    "priority": 3,
+    "repeat": 1,
+    "check": "İşaretli cevap (re-uploaded subset) yanlış: o senaryoda COPY INTO daha uygundur."
+  },
+  {
+    "id": 111,
+    "section": 1,
+    "topic": "SQL Warehouse",
+    "q": "Benefit of increasing the cluster size of SQL warehouses?",
+    "options": [
+      "Reduces cost via Spot instances",
+      "Size not configurable, only number of clusters",
+      "Reduces query execution latency",
+      "Speeds up warehouse startup"
+    ],
+    "answer": [
+      2
+    ],
+    "trigger": [
+      "increasing cluster size"
+    ],
+    "key": "bigger cluster size → lower query latency",
+    "why": "Her sorguya daha fazla kaynak düşer.",
+    "trap": "Number of clusters: eşzamanlı kullanıcı sorununu çözer, boyut da ayarlanabilir.",
+    "code": null,
+    "priority": 1,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 112,
+    "section": 3,
+    "topic": "CAST",
+    "q": "Result of SELECT COALESCE(CAST(\"100$\" AS INT), 0)?",
+    "options": [
+      "0",
+      "100",
+      "NULL",
+      "An error is thrown"
+    ],
+    "answer": [
+      3
+    ],
+    "trigger": [
+      "COALESCE(CAST"
+    ],
+    "key": "COALESCE(CAST invalid) → error",
+    "why": "CAST önce hata verir, COALESCE yalnızca NULL'u yakalar.",
+    "trap": "0: bunun için içeride TRY_CAST olmalıydı.",
+    "code": "COALESCE(TRY_CAST(x AS INT), 0)",
+    "priority": 3,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 113,
+    "section": 4,
+    "topic": "Dependencies",
+    "q": "Configure a linear dependency between Task A and Task B?",
+    "options": [
+      "dbutils.jobs utility",
+      "Drag and drop an arrow",
+      "Assign order numbers",
+      "Select Task A in Depends On of Task B"
+    ],
+    "answer": [
+      3
+    ],
+    "trigger": [
+      "linear dependency"
+    ],
+    "key": "B after A → Depends On field in Task B",
+    "why": "Bağımlılık bekleyen task'ta tanımlanır.",
+    "trap": "Drag an arrow: oklar bu ayarın sonucudur.",
+    "code": "depends_on: - task_key: Task_A",
+    "priority": 2,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 114,
+    "section": 6,
+    "topic": "OOM",
+    "q": "OutOfMemoryError after df.toPandas() on a large DataFrame. Fix?",
+    "options": [
+      "Increase executor memory",
+      "Increase shuffle partitions",
+      "Enable AQE",
+      "Increase driver memory"
+    ],
+    "answer": [
+      3
+    ],
+    "trigger": [
+      "toPandas()"
+    ],
+    "key": "toPandas() OOM → increase driver memory",
+    "why": "toPandas tüm veriyi driver'a toplar.",
+    "trap": "Executor memory: sorun executor'da değil.",
+    "code": null,
+    "priority": 3,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 115,
+    "section": 5,
+    "topic": "Bundles",
+    "q": "Top-level key above jobs: in a bundle YAML?",
+    "options": [
+      "settings",
+      "pipelines",
+      "resources",
+      "workflows"
+    ],
+    "answer": [
+      2
+    ],
+    "trigger": [
+      "jobs",
+      "key replace blank"
+    ],
+    "key": "bundle jobs live under → resources",
+    "why": "Dağıtılacak her şey resources altında tanımlanır.",
+    "trap": "workflows: arayüzdeki eski ad, YAML anahtarı değil.",
+    "code": "resources: jobs: my_job: tasks: ...",
+    "priority": 2,
+    "repeat": 1,
+    "check": "unreadable: dördüncü şık fotoğrafta görünmüyor, senin yazdığın \"workflows\" kullanıldı."
+  },
+  {
+    "id": 116,
+    "section": 7,
+    "topic": "ABAC",
+    "q": "Policy ends with ON COLUMN cc. Mask every column tagged pii=credit_card. Fill in the blank.",
+    "options": [
+      "hasTagValue('pii') AS credit_card",
+      "hasTagValue('pii','cc') AS credit_card",
+      "hasTagValue('pii','credit_card') AS cc",
+      "hasTag('pii') AS credit_card"
+    ],
+    "answer": [
+      2
+    ],
+    "trigger": [
+      "pii=credit_card",
+      "ON COLUMN cc"
+    ],
+    "key": "tag=value + ON COLUMN cc → hasTagValue('pii','credit_card') AS cc",
+    "why": "Anahtar ve değer birlikte aranır, takma ad cc olmalı.",
+    "trap": "hasTag('pii'): değere bakmadan tüm pii kolonlarını seçer.",
+    "code": "MATCH COLUMNS hasTagValue('pii','credit_card') AS cc ON COLUMN cc",
+    "priority": 1,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 117,
+    "section": 3,
+    "topic": "Expectations",
+    "q": "Violating records must cause the pipeline to fail. Clause?",
+    "options": [
+      "No clause needed",
+      "ON VIOLATION FAIL",
+      "ON VIOLATION FAIL PIPELINE",
+      "ON VIOLATION FAIL UPDATE"
+    ],
+    "answer": [
+      3
+    ],
+    "trigger": [
+      "cause pipeline to fail"
+    ],
+    "key": "pipeline must fail → ON VIOLATION FAIL UPDATE",
+    "why": "Update, pipeline'ın o çalışması demektir.",
+    "trap": "FAIL PIPELINE: mantıklı durur, ama böyle yazım yok.",
+    "code": "CONSTRAINT c EXPECT (...) ON VIOLATION FAIL UPDATE",
+    "priority": 3,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 118,
+    "section": 4,
+    "topic": "Dependencies",
+    "q": "Add Task 5 after parallel Tasks 2, 3 and 4 complete. Configuration?",
+    "options": [
+      "Depend only on Task 4",
+      "Separate scheduled job",
+      "Depend on all three (fan-in)",
+      "No dependency, run_if ALL_DONE"
+    ],
+    "answer": [
+      2
+    ],
+    "trigger": [
+      "all the parallel tasks"
+    ],
+    "key": "after all parallel tasks → depend on all (fan-in)",
+    "why": "Üçü de bitmeden Task 5 başlamaz.",
+    "trap": "run_if without dependency: bekleyecek task olmadığı için hemen çalışır.",
+    "code": null,
+    "priority": 1,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 119,
+    "section": 7,
+    "topic": "Privileges",
+    "q": "Where to grant and revoke permissions on securable objects for principals?",
+    "options": [
+      "Data Studio",
+      "Account console",
+      "Catalog Explorer",
+      "Workspace Admin Console"
+    ],
+    "answer": [
+      2
+    ],
+    "trigger": [
+      "securable objects",
+      "grant and revoke"
+    ],
+    "key": "grant/revoke on securable objects → Catalog Explorer",
+    "why": "Nesnenin Permissions sekmesinden yapılır.",
+    "trap": "Workspace Admin Console: kullanıcı ve workspace ayarları içindir.",
+    "code": null,
+    "priority": 3,
+    "repeat": 1,
+    "check": "İşaretli cevap (Workspace Admin Console) yanlış: veri nesnesi yetkileri Catalog Explorer'dadır."
+  },
+  {
+    "id": 120,
+    "section": 2,
+    "topic": "Lakeflow Connect",
+    "q": "Ingest from Salesforce, SQL database, Kafka and ADLS into UC tables. Configuration?",
+    "options": [
+      "Single managed connector",
+      "Single standard connector",
+      "Separate connectors per source with CDC",
+      "Single unified Lakeflow connector"
+    ],
+    "answer": [
+      2
+    ],
+    "trigger": [
+      "multiple enterprise sources"
+    ],
+    "key": "multiple source types → separate connector per source",
+    "why": "Her connector tek bir kaynak türü içindir.",
+    "trap": "Unified connector: Lakeflow Connect tek üründür, ama connector'lar ayrıdır.",
+    "code": null,
+    "priority": 2,
+    "repeat": 1,
+    "check": "Kafka ve ADLS'te artımlılık teknik olarak CDC değil, offset ve checkpoint ile sağlanır. Beklenen cevap değişmiyor."
+  },
+  {
+    "id": 121,
+    "section": 5,
+    "topic": "Git folders",
+    "q": "Which task is NOT supported by Git folders and must be done in the Git provider?",
+    "options": [
+      "Visually compare differences",
+      "Create and checkout branches",
+      "Delete branches",
+      "Clone, push, pull"
+    ],
+    "answer": [
+      2
+    ],
+    "trigger": [
+      "not supported",
+      "Git folders"
+    ],
+    "key": "not in Git folders → delete branches",
+    "why": "Branch silmek için GitHub gibi sağlayıcıya gidilir.",
+    "trap": "Create branches: Git folders'ta yapılabilir.",
+    "code": null,
+    "priority": 2,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 122,
+    "section": 6,
+    "topic": "Instance types",
+    "q": "Large joins; executors repeatedly spill to disk. Resource type to prioritize?",
+    "options": [
+      "Compute Optimized",
+      "GPU Optimized",
+      "Storage Optimized",
+      "Memory Optimized"
+    ],
+    "answer": [
+      3
+    ],
+    "trigger": [
+      "spilling data to disk"
+    ],
+    "key": "spill to disk → memory optimized",
+    "why": "Spill, verinin belleğe sığmadığını gösterir.",
+    "trap": "Storage Optimized: \"disk\" kelimesi çeker, ama neden bellektir.",
+    "code": null,
+    "priority": 2,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 123,
+    "section": 3,
+    "topic": "String functions",
+    "q": "Split \"Paris 75015\" into city and zip_code, then drop location?",
+    "options": [
+      "explode(location)",
+      "split(col, \" \")[0] and [1], drop",
+      "getItem(col, 0) function, drop",
+      "[unreadable]"
+    ],
+    "answer": [
+      1
+    ],
+    "trigger": [
+      "extracting both values"
+    ],
+    "key": "split string into columns → split(col, \" \")[0], [1]",
+    "why": "split array verir, indeksle eleman alınır.",
+    "trap": "getItem import: getItem fonksiyon değil, kolon metodudur.",
+    "code": "split(col(\"location\"), \" \")[0]",
+    "priority": 1,
+    "repeat": 1,
+    "check": "unreadable: dördüncü şık fotoğrafta görünmüyor. İkinci şık tüm şartları karşılıyor."
+  },
+  {
+    "id": 124,
+    "section": 7,
+    "topic": "Row filter",
+    "q": "Finance team sees all rows, others only US region. Which function?",
+    "options": [
+      "CASE member THEN true ELSE region END",
+      "CASE member THEN region='US' ELSE true END",
+      "IF(member, region='US', true)",
+      "IF(member, true, region='US')"
+    ],
+    "answer": [
+      3
+    ],
+    "trigger": [
+      "see all transactions",
+      "only US region"
+    ],
+    "key": "group sees all → IF(member, true, region='US')",
+    "why": "true dönen satır görünür.",
+    "trap": "IF(member, region='US', true): mantık ters, finance kısıtlanır.",
+    "code": "RETURN IF(IS_ACCOUNT_GROUP_MEMBER('g'), true, region='US');",
+    "priority": 2,
+    "repeat": 1,
+    "check": "unreadable: sorunun ilk satırı kesik. Kural ve şıklar okunuyor."
+  },
+  {
+    "id": 125,
+    "section": 6,
+    "topic": "Delta history",
+    "q": "Review all changes: timestamps, operation types and users. Command?",
+    "options": [
+      "DESCRIBE DETAIL",
+      "DESCRIBE HISTORY",
+      "DESCRIBE EXTENDED",
+      "SELECT ... VERSION AS OF"
+    ],
+    "answer": [
+      1
+    ],
+    "trigger": [
+      "operation types",
+      "executing users"
+    ],
+    "key": "who, when, which operation → DESCRIBE HISTORY",
+    "why": "Her işlemi bir satır olarak listeler.",
+    "trap": "VERSION AS OF: eski veriyi gösterir, işlem geçmişini değil.",
+    "code": "DESCRIBE HISTORY my_table;",
+    "priority": 2,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 126,
+    "section": 1,
+    "topic": "Delta Lake",
+    "q": "Primary format for the data files in Delta Lake tables?",
+    "options": [
+      "Delta",
+      "Parquet",
+      "JSON",
+      "Both, Parquet and JSON"
+    ],
+    "answer": [
+      1
+    ],
+    "trigger": [
+      "data files",
+      "primary format"
+    ],
+    "key": "data files → Parquet",
+    "why": "Satırlar Parquet dosyalarında durur.",
+    "trap": "Both: JSON veriyi değil, transaction log'u tutar.",
+    "code": null,
+    "priority": 3,
+    "repeat": 1,
+    "check": "İşaretli cevap (Both) yanlış: soru yalnızca data files soruyor."
+  },
+  {
+    "id": 127,
+    "section": 6,
+    "topic": "Broadcast join",
+    "q": "Function that marks a DataFrame as small enough for all executors?",
+    "options": [
+      "functions.shuffle",
+      "functions.broadcast",
+      "functions.distribute",
+      "functions.explode"
+    ],
+    "answer": [
+      1
+    ],
+    "trigger": [
+      "small enough",
+      "all executors"
+    ],
+    "key": "mark small DataFrame → broadcast()",
+    "why": "Küçük tabloyu tüm executor'lara kopyalatır.",
+    "trap": "distribute: böyle bir fonksiyon yok.",
+    "code": "largeDF.join(broadcast(smallerDF), [\"key\"], \"inner\")",
+    "priority": 2,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 128,
+    "section": 6,
+    "topic": "Spark UI",
+    "q": "Stage metrics: 75th percentile input 186.7 KiB, Max 803 KiB. Conclusion?",
+    "options": [
+      "All tasks have skewed partitions",
+      "Number of tasks on near-empty partitions",
+      "All tasks have even partitions",
+      "Number of tasks on larger skewed partitions"
+    ],
+    "answer": [
+      3
+    ],
+    "trigger": [
+      "summary metrics",
+      "Max"
+    ],
+    "key": "Max far above 75th percentile → some tasks skewed",
+    "why": "Yalnızca birkaç task çok büyük partition işliyor.",
+    "trap": "All tasks: task'ların dörtte üçü normal.",
+    "code": null,
+    "priority": 2,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 129,
+    "section": 3,
+    "topic": "MERGE",
+    "q": "Command that avoids writing duplicate records, instead of INSERT INTO?",
+    "options": [
+      "MERGE INTO",
+      "UPDATE",
+      "COPY INTO",
+      "INSERT OR OVERWRITE"
+    ],
+    "answer": [
+      0
+    ],
+    "trigger": [
+      "avoids duplicate records"
+    ],
+    "key": "avoid duplicate records → MERGE INTO",
+    "why": "Kayıtları key ile karşılaştırıp ekler veya günceller.",
+    "trap": "COPY INTO: aynı dosyayı atlar, aynı kaydı değil.",
+    "code": "MERGE INTO t USING u ON t.id=u.id WHEN MATCHED THEN UPDATE SET * WHEN NOT MATCHED THEN INSERT *;",
+    "priority": 3,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 130,
+    "section": 6,
+    "topic": "Liquid Clustering",
+    "q": "When is Automatic Liquid Clustering recommended?",
+    "options": [
+      "Diverse, frequently changing, unpredictable filters",
+      "Cannot be applied on managed tables",
+      "Consistent small set of date ranges",
+      "Stable clustering keys identified"
+    ],
+    "answer": [
+      0
+    ],
+    "trigger": [
+      "frequently changing query filters"
+    ],
+    "key": "changing, unpredictable filters → automatic liquid clustering",
+    "why": "Kolonları sorgu davranışına göre Databricks seçer.",
+    "trap": "Stable keys: biliniyorsa CLUSTER BY (kolon) yeterlidir.",
+    "code": "ALTER TABLE t CLUSTER BY AUTO;",
+    "priority": 2,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 131,
+    "section": 7,
+    "topic": "Privileges",
+    "q": "Benefit of the USE SCHEMA privilege?",
+    "options": [
+      "Prerequisite to perform any action on the database",
+      "View objects and metadata",
+      "Full permissions",
+      "Read access"
+    ],
+    "answer": [
+      0
+    ],
+    "trigger": [
+      "USE SCHEMA"
+    ],
+    "key": "USE SCHEMA → prerequisite only, no data access",
+    "why": "İçeri girmeyi sağlar, tek başına veri göstermez.",
+    "trap": "Read access: bunun için ayrıca SELECT gerekir.",
+    "code": "GRANT USE SCHEMA ON SCHEMA s TO g;",
+    "priority": 1,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 132,
+    "section": 6,
+    "topic": "AQE",
+    "q": "How does AQE help address data skew in a join?",
+    "options": [
+      "Disables partitioning",
+      "Converts joins to Cartesian products",
+      "Removes skewed data",
+      "Splits skewed partitions into smaller ones"
+    ],
+    "answer": [
+      3
+    ],
+    "trigger": [
+      "AQE",
+      "data skew"
+    ],
+    "key": "AQE + skew → splits skewed partitions",
+    "why": "Büyük partition parçalanır, paralel işlenir.",
+    "trap": "Removes skewed data: hiçbir optimizasyon veri silmez.",
+    "code": null,
+    "priority": 1,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 133,
+    "section": 2,
+    "topic": "Auto Loader",
+    "q": "Technology used by Auto Loader to load data incrementally?",
+    "options": [
+      "Multi-hop architecture",
+      "COPY INTO",
+      "Spark Structured Streaming",
+      "DEEP CLONE"
+    ],
+    "answer": [
+      2
+    ],
+    "trigger": [
+      "used by Auto Loader"
+    ],
+    "key": "Auto Loader is built on → Structured Streaming",
+    "why": "cloudFiles bir Structured Streaming kaynağıdır.",
+    "trap": "COPY INTO: Auto Loader'ın alternatifidir, altyapısı değil.",
+    "code": "spark.readStream.format(\"cloudFiles\")",
+    "priority": 2,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 134,
+    "section": 7,
+    "topic": "Unity Catalog",
+    "q": "Centralized governance layer with three-level namespace, lineage and audit logging?",
+    "options": [
+      "Hive metastore",
+      "Unity Catalog",
+      "Delta Lake",
+      "Databricks SQL"
+    ],
+    "answer": [
+      1
+    ],
+    "trigger": [
+      "three-level namespace",
+      "centralized governance"
+    ],
+    "key": "three-level namespace + governance → Unity Catalog",
+    "why": "catalog.schema.table yapısı Unity Catalog'undur.",
+    "trap": "Hive metastore: iki seviyelidir ve workspace'e özeldir.",
+    "code": null,
+    "priority": 2,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 135,
+    "section": 7,
+    "topic": "SET MANAGED",
+    "q": "TWO advantages of SET MANAGED over DEEP CLONE?",
+    "options": [
+      "Migrates only transaction logs",
+      "Handles concurrent writes during conversion",
+      "Schedules off-peak via predictive optimization",
+      "Leaves data in place",
+      "Minimizes reader and writer downtime"
+    ],
+    "answer": [
+      1,
+      4
+    ],
+    "trigger": [
+      "SET MANAGED over DEEP"
+    ],
+    "key": "SET MANAGED over DEEP CLONE → concurrent writes + minimal downtime",
+    "why": "Dönüşüm sırasındaki yazmaları da yakalar.",
+    "trap": "Leaves data in place: dosyalar managed konuma kopyalanır.",
+    "code": null,
+    "priority": 3,
+    "repeat": 1,
+    "check": "İşaretli cevap (only transaction logs) yanlış: veri dosyaları da kopyalanır. unreadable: sorunun ilk satırı kesik."
+  },
+  {
+    "id": 136,
+    "section": 1,
+    "topic": "Architecture",
+    "q": "Which location completely hosts the customer data?",
+    "options": [
+      "Databricks-managed cluster",
+      "Customer's cloud account",
+      "Control plane",
+      "Databricks account"
+    ],
+    "answer": [
+      1
+    ],
+    "trigger": [
+      "hosts the customer data"
+    ],
+    "key": "customer data → customer's cloud account",
+    "why": "Tablo dosyaları müşterinin kendi depolamasındadır.",
+    "trap": "Control plane: arayüz ve notebook'ları tutar, veriyi değil.",
+    "code": null,
+    "priority": 3,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 137,
+    "section": 2,
+    "topic": "Schema evolution",
+    "q": "Stream should fail on new columns but add them to the schema so reruns resume. Mode?",
+    "options": [
+      "none",
+      "addNewColumns",
+      "rescue",
+      "failOnNewColumns"
+    ],
+    "answer": [
+      1
+    ],
+    "trigger": [
+      "added to the schema",
+      "resume successfully"
+    ],
+    "key": "fail + added to schema + resume → addNewColumns",
+    "why": "Durur, şemayı günceller, yeniden başlayınca devam eder.",
+    "trap": "failOnNewColumns: o da durur, ama şemayı güncellemez.",
+    "code": ".option(\"cloudFiles.schemaEvolutionMode\", \"addNewColumns\")",
+    "priority": 3,
+    "repeat": 1,
+    "check": "unreadable: sorunun ilk satırı kesik. Şartlar ve şıklar okunuyor."
+  },
+  {
+    "id": 138,
+    "section": 4,
+    "topic": "Repair run",
+    "q": "A 2-hour job fails at its final task. Complete this run with minimal time?",
+    "options": [
+      "Run in Production mode",
+      "Repair the run, only failed tasks re-execute",
+      "Delete failed run, start new",
+      "Keep failed run, start new"
+    ],
+    "answer": [
+      1
+    ],
+    "trigger": [
+      "final task failed",
+      "minimizing execution time"
+    ],
+    "key": "final task failed, minimize time → repair run",
+    "why": "Başarılı task'lar tekrarlanmaz.",
+    "trap": "New run: tüm task'ları baştan çalıştırır.",
+    "code": null,
+    "priority": 2,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 139,
+    "section": 7,
+    "topic": "Schemas",
+    "q": "Usage of the CREATE SCHEMA command?",
+    "options": [
+      "Create a database",
+      "Create a table schema (columns and types)",
+      "Infer schema in cloudFiles.schemaLocation",
+      "Merge schema when writing"
+    ],
+    "answer": [
+      0
+    ],
+    "trigger": [
+      "CREATE SCHEMA"
+    ],
+    "key": "CREATE SCHEMA → creates a database",
+    "why": "Databricks'te schema ve database aynı şeydir.",
+    "trap": "Table schema: kolonlar CREATE TABLE içinde tanımlanır.",
+    "code": "CREATE SCHEMA IF NOT EXISTS c.s;",
+    "priority": 2,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 140,
+    "section": 5,
+    "topic": "Bundle variables",
+    "q": "Set catalog_name per target. Which configuration?",
+    "options": [
+      "targets: dev: variables: catalog_name: ...",
+      "variables: catalog_name: targets: dev: ...",
+      "variables: catalog_name: dev: ... prod: ...",
+      "variables: catalog_name: target: ${target}_catalog"
+    ],
+    "answer": [
+      0
+    ],
+    "trigger": [
+      "variable per target"
+    ],
+    "key": "variable per target → targets: dev: variables:",
+    "why": "Ortam dışta, değişken değeri içte yazılır.",
+    "trap": "variables > targets: yuvalama ters.",
+    "code": "targets: dev: variables: catalog_name: dev_catalog",
+    "priority": 2,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 141,
+    "section": 1,
+    "topic": "Architecture",
+    "q": "Where does the notebook code run when a job is triggered?",
+    "options": [
+      "Compute plane, on a cluster running Spark",
+      "Workspace storage bucket",
+      "Control plane, where notebook is stored",
+      "Unity Catalog during planning"
+    ],
+    "answer": [
+      0
+    ],
+    "trigger": [
+      "code actually runs"
+    ],
+    "key": "code runs → compute plane",
+    "why": "Kod cluster'da, yani compute plane'de çalışır.",
+    "trap": "Control plane: notebook orada saklanır, çalışmaz.",
+    "code": null,
+    "priority": 3,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 142,
+    "section": 5,
+    "topic": "Bundles",
+    "q": "CLI command to push bundle assets to the target workspace?",
+    "options": [
+      "bundle push",
+      "bundle deployment",
+      "bundle validate",
+      "bundle deploy"
+    ],
+    "answer": [
+      3
+    ],
+    "trigger": [
+      "push the assets",
+      "target workspace"
+    ],
+    "key": "push assets to workspace → databricks bundle deploy",
+    "why": "deploy dosya ve kaynakları workspace'e yükler.",
+    "trap": "bundle push: soru kelimesini tekrarlar, böyle komut yok.",
+    "code": "databricks bundle deploy -t dev",
+    "priority": 3,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 143,
+    "section": 4,
+    "topic": "Triggers",
+    "q": "Run a job once every night at 2 AM. Trigger?",
+    "options": [
+      "File arrival",
+      "Table update",
+      "Scheduled",
+      "Continuous"
+    ],
+    "answer": [
+      2
+    ],
+    "trigger": [
+      "every night at",
+      "fixed time"
+    ],
+    "key": "fixed time each day → scheduled trigger",
+    "why": "Sabit saat scheduled demektir.",
+    "trap": "Table update: saate değil, tablo değişimine bakar.",
+    "code": "quartz_cron_expression: \"0 0 2 * * ?\"",
+    "priority": 3,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 144,
+    "section": 5,
+    "topic": "Bundles",
+    "q": "Get YAML of an existing job, download its artifacts and link it to the workspace job?",
+    "options": [
+      "bundle generate job --existing-job-id <id> --bind",
+      "bundle download job ... --bind",
+      "bundle clone job ... --link",
+      "bundle get job ... --link"
+    ],
+    "answer": [
+      0
+    ],
+    "trigger": [
+      "existing Databricks job",
+      "links generated resource"
+    ],
+    "key": "existing job to bundle → bundle generate job ... --bind",
+    "why": "generate YAML üretir, --bind mevcut job'a bağlar.",
+    "trap": "bundle download: soru kelimesini tekrarlar, böyle komut yok.",
+    "code": "databricks bundle generate job --existing-job-id <id> --bind",
+    "priority": 3,
+    "repeat": 1,
+    "check": "İşaretli cevap (bundle download) yanlış: böyle bir komut yok."
+  },
+  {
+    "id": 145,
+    "section": 5,
+    "topic": "Authentication",
+    "q": "TWO environment variables for PAT authentication from a local machine?",
+    "options": [
+      "DATABRICKS_TOKEN",
+      "DATABRICKS_CLIENT_ID",
+      "DATABRICKS_HOST",
+      "DATABRICKS_CLIENT_SECRET",
+      "DATABRICKS_WORKSPACE"
+    ],
+    "answer": [
+      0,
+      2
+    ],
+    "trigger": [
+      "PAT token"
+    ],
+    "key": "PAT auth → DATABRICKS_HOST + DATABRICKS_TOKEN",
+    "why": "Nereye (host) ve kim olarak (token) bilgisi yeter.",
+    "trap": "CLIENT_ID/SECRET: service principal ile OAuth içindir.",
+    "code": "export DATABRICKS_HOST=... DATABRICKS_TOKEN=...",
+    "priority": 3,
+    "repeat": 1,
+    "check": "İşaretli cevap eksikti: yalnızca TOKEN işaretliydi, HOST da gerekir."
+  },
+  {
+    "id": 146,
+    "section": 3,
+    "topic": "CAST",
+    "q": "Result of SELECT INT(\"100$\")?",
+    "options": [
+      "An error is thrown",
+      "NULL",
+      "100",
+      "$100"
+    ],
+    "answer": [
+      0
+    ],
+    "trigger": [
+      "SELECT INT("
+    ],
+    "key": "INT('100$') = CAST → error",
+    "why": "INT(x), CAST(x AS INT) yazımının kısa halidir.",
+    "trap": "NULL: yalnızca TRY_CAST ile olur.",
+    "code": "INT('100$') -- error",
+    "priority": 2,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 147,
+    "section": 6,
+    "topic": "Spot instances",
+    "q": "Scenario best suited for spot instances?",
+    "options": [
+      "Non-critical batch jobs with retry",
+      "Interactive analysis",
+      "Transactional, high concurrency",
+      "Real-time with strict SLA"
+    ],
+    "answer": [
+      0
+    ],
+    "trigger": [
+      "spot instances"
+    ],
+    "key": "spot scenario → non-critical batch with retry",
+    "why": "Spot ucuzdur, ama makine her an geri alınabilir.",
+    "trap": "Strict SLA: kesinti riski yüzünden en uygunsuz senaryodur.",
+    "code": null,
+    "priority": 3,
+    "repeat": 1,
+    "check": "İşaretli cevap (real-time, strict SLA) yanlış: spot makine kesilebilir."
+  },
+  {
+    "id": 148,
+    "section": 3,
+    "topic": "Joins",
+    "q": "Teachers who do not teach any courses?",
+    "options": [
+      "\"left_anti\"",
+      "\"left\"",
+      "\"left_semi\"",
+      "\"full\""
+    ],
+    "answer": [
+      0
+    ],
+    "trigger": [
+      "do not teach any"
+    ],
+    "key": "X without any Y → left_anti",
+    "why": "Sağda eşi olmayan sol satırları getirir.",
+    "trap": "left_semi: tersi, eşi olanları getirir.",
+    "code": "teachers_df.join(courses_df, \"teacher_id\", \"left_anti\")",
+    "priority": 3,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 149,
+    "section": 3,
+    "topic": "Nested data",
+    "q": "Flatten all fields of a STRUCT including nested pricing fields?",
+    "options": [
+      "SELECT *",
+      "EXPLODE(details)",
+      "details.name, ..., details.pricing.base_price, ...",
+      "details.*"
+    ],
+    "answer": [
+      2
+    ],
+    "trigger": [
+      "flatten all fields",
+      "STRUCT"
+    ],
+    "key": "flatten nested STRUCT → dot notation to every field",
+    "why": "İç içe alanlara ikinci noktayla inilir.",
+    "trap": "details.*: yalnızca bir seviye açar, pricing STRUCT kalır.",
+    "code": "details.pricing.base_price",
+    "priority": 2,
+    "repeat": 1,
+    "check": "unreadable: tablo tanımının ilk satırı kesik."
+  },
+  {
+    "id": 150,
+    "section": 2,
+    "topic": "Kafka",
+    "q": "Kafka clickstream, 10,000 events/s, latency under 60 seconds. Approach?",
+    "options": [
+      "Full reload every 24 hours",
+      "Structured Streaming from Kafka",
+      "Batch Spark jobs every minute",
+      "Lakeflow managed connector for Kafka"
+    ],
+    "answer": [
+      1
+    ],
+    "trigger": [
+      "Kafka topic",
+      "latency under 60"
+    ],
+    "key": "Kafka + low latency → Structured Streaming",
+    "why": "Kafka doğrudan akış kaynağı olarak okunur.",
+    "trap": "Managed connector for Kafka: Kafka standard gruptadır.",
+    "code": "spark.readStream.format(\"kafka\")",
+    "priority": 3,
+    "repeat": 1,
+    "check": "İşaretli cevap (managed connector) yanlış: Kafka için managed connector yok."
+  },
+  {
+    "id": 151,
+    "section": 6,
+    "topic": "VACUUM",
+    "q": "Why did VACUUM delete only some unused data files?",
+    "options": [
+      "Deleted files smaller than size threshold",
+      "Deleted files larger than size threshold",
+      "Deleted files newer than retention",
+      "Deleted files older than retention, the rest newer"
+    ],
+    "answer": [
+      3
+    ],
+    "trigger": [
+      "only some deleted",
+      "VACUUM"
+    ],
+    "key": "VACUUM deleted some → only files older than retention",
+    "why": "Yeni dosyalar saklama süresi dolana kadar kalır.",
+    "trap": "Newer than retention: older/newer yer değiştirmiş, dikkatli oku.",
+    "code": "VACUUM t DRY RUN;",
+    "priority": 3,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 152,
+    "section": 5,
+    "topic": "Git folders",
+    "q": "Operation to update a Git folder from its remote repository?",
+    "options": [
+      "Pull",
+      "Commit",
+      "Push",
+      "Clone"
+    ],
+    "answer": [
+      0
+    ],
+    "trigger": [
+      "from its remote",
+      "update"
+    ],
+    "key": "update from remote → Pull",
+    "why": "pull uzak değişiklikleri yerel klasöre getirir.",
+    "trap": "Clone: ilk kez yeni kopya oluşturur, güncellemez.",
+    "code": null,
+    "priority": 1,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 153,
+    "section": 1,
+    "topic": "Compute",
+    "q": "Recommended cluster type for production jobs?",
+    "options": [
+      "Production clusters",
+      "All-purpose clusters",
+      "On-premises clusters",
+      "Job clusters"
+    ],
+    "answer": [
+      3
+    ],
+    "trigger": [
+      "production jobs"
+    ],
+    "key": "production jobs → job clusters",
+    "why": "Job ile açılır, bitince kapanır, daha ucuzdur.",
+    "trap": "Production clusters: böyle bir cluster türü yok.",
+    "code": null,
+    "priority": 3,
+    "repeat": 1,
+    "check": "İşaretli cevap (On-premises) yanlış: Databricks'te böyle bir cluster türü yok."
+  },
+  {
+    "id": 154,
+    "section": 7,
+    "topic": "Privileges",
+    "q": "Read-only access to one table for a service principal, least privileges?",
+    "options": [
+      "SELECT + USE SCHEMA + USE CATALOG",
+      "SELECT + USE CATALOG",
+      "SELECT only",
+      "SELECT + USE SCHEMA"
+    ],
+    "answer": [
+      0
+    ],
+    "trigger": [
+      "service principal",
+      "read-only access"
+    ],
+    "key": "service principal reads table → same three grants",
+    "why": "Service principal için de üç yetki gerekir.",
+    "trap": "SELECT only: USE yetkileri olmadan sorgu hata verir.",
+    "code": "GRANT SELECT ON TABLE c.s.t TO `application-id`;",
+    "priority": 3,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 155,
+    "section": 1,
+    "topic": "Compute",
+    "q": "All-purpose cluster (6 h auto-termination) runs a nightly 1-3 h ETL. Reduce cost?",
+    "options": [
+      "Auto-termination to 3 hours",
+      "Job compute cluster",
+      "Smaller worker nodes",
+      "AvailableNow trigger"
+    ],
+    "answer": [
+      1
+    ],
+    "trigger": [
+      "all-purpose cluster",
+      "nightly ETL"
+    ],
+    "key": "all-purpose + nightly job + cost → job compute",
+    "why": "İş bitince hemen kapanır, birim fiyatı da düşüktür.",
+    "trap": "Auto-termination 3h: iş bittikten sonra 3 saat boşta ödersin.",
+    "code": null,
+    "priority": 2,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 156,
+    "section": 2,
+    "topic": "JDBC",
+    "q": "Move on-prem SQL Server data into a managed UC table, immediately queryable, with lineage?",
+    "options": [
+      "Pandas script, Parquet to Volume",
+      "Spark JDBC directly into UC managed table",
+      "ODBC to temp files, register manually",
+      "Export CSV, load later"
+    ],
+    "answer": [
+      1
+    ],
+    "trigger": [
+      "on-premises SQL Server",
+      "immediately"
+    ],
+    "key": "on-prem DB to managed table → Spark JDBC directly",
+    "why": "Ara dosya olmadan managed tabloya yazar, lineage otomatik.",
+    "trap": "Export CSV, load later: \"later\", immediately şartını bozar.",
+    "code": null,
+    "priority": 2,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 157,
+    "section": 3,
+    "topic": "Expectations",
+    "q": "Which is NOT a valid expectation function?",
+    "options": [
+      "expect(...)",
+      "expect_or_warn(...)",
+      "expect_or_fail(...)",
+      "expect_or_drop(...)"
+    ],
+    "answer": [
+      1
+    ],
+    "trigger": [
+      "Not a valid expectation"
+    ],
+    "key": "NOT valid expectation → expect_or_warn",
+    "why": "Uyarı davranışını düz expect zaten sağlar.",
+    "trap": "expect: eksik durur, ama geçerli ve varsayılandır.",
+    "code": null,
+    "priority": 1,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 158,
+    "section": 1,
+    "topic": "Delta Lake",
+    "q": "TWO native capabilities of a Delta table?",
+    "options": [
+      "Prevents writes not matching the schema",
+      "Eliminates need for cloud storage",
+      "Evolves schema with new optional columns",
+      "Deletes old versions after every write",
+      "Stores table data in JSON"
+    ],
+    "answer": [
+      0,
+      2
+    ],
+    "trigger": [
+      "native capabilities"
+    ],
+    "key": "Delta native → schema enforcement + schema evolution",
+    "why": "Şemayı korur, izin verirsen yeni kolon ekler.",
+    "trap": "Table data in JSON: veri Parquet'tir, JSON yalnızca log içindir.",
+    "code": ".option(\"mergeSchema\", \"true\")",
+    "priority": 3,
+    "repeat": 1,
+    "check": "İşaretli cevaplardan biri yanlış: JSON yerine schema enforcement şıkkı doğru."
+  },
+  {
+    "id": 159,
+    "section": 3,
+    "topic": "Columns",
+    "q": "Permanently rename column salary to base_salary on employeesDf?",
+    "options": [
+      "df = select(col.alias(...))",
+      "df = withColumn(\"salary\",\"base_salary\")",
+      "df = select(col(\"*\"), col.alias(...))",
+      "df = withColumnRenamed(\"salary\",\"base_salary\")"
+    ],
+    "answer": [
+      3
+    ],
+    "trigger": [
+      "permanently rename"
+    ],
+    "key": "permanently rename → df = df.withColumnRenamed(old, new)",
+    "why": "Yalnızca adı değiştirir, sonuç geri atanır.",
+    "trap": "select(\"*\", alias): eski kolon da kalır.",
+    "code": "df = df.withColumnRenamed(\"old\", \"new\")",
+    "priority": 2,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 160,
+    "section": 2,
+    "topic": "Kafka",
+    "q": "Create a streaming DataFrame that reads from a Kafka topic?",
+    "options": [
+      "format(\"kafka\") + bootstrap.servers, subscribe options",
+      "format(\"cloud_files\") + cloudFiles.* Kafka options",
+      "readStream.kafka(\"host:port\", ...)",
+      "format(\"kafka\").load(\"host:port\", ...)"
+    ],
+    "answer": [
+      0
+    ],
+    "trigger": [
+      "read from Kafka topic"
+    ],
+    "key": "read Kafka → format(\"kafka\") + options + load()",
+    "why": "Kafka kendi kaynağıdır, bilgiler option ile verilir.",
+    "trap": "cloud_files: Auto Loader yalnızca dosya okur.",
+    "code": "spark.readStream.format(\"kafka\").option(\"kafka.bootstrap.servers\",\"h:p\").option(\"subscribe\",\"topic\").load()",
+    "priority": 3,
+    "repeat": 1,
+    "check": "İşaretli cevap (cloud_files) yanlış: Auto Loader Kafka okuyamaz. unreadable: sorunun ilk satırları kesik."
+  },
+  {
+    "id": 161,
+    "section": 3,
+    "topic": "NULL handling",
+    "q": "Effect of df.na.drop(how='all')?",
+    "options": [
+      "Removes rows only when all columns are null",
+      "Removes rows where any column is null",
+      "Replaces nulls with empty strings",
+      "Removes rows where all columns are non-null"
+    ],
+    "answer": [
+      0
+    ],
+    "trigger": [
+      "how='all'"
+    ],
+    "key": "na.drop(how='all') → only fully null rows removed",
+    "why": "Tek dolu değer bile varsa satır kalır.",
+    "trap": "Any column: bu varsayılan how='any' davranışıdır.",
+    "code": "df.na.drop(how='all')",
+    "priority": 2,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 162,
+    "section": 5,
+    "topic": "Bundles",
+    "q": "Execute the deployed job resource sales_job in the target workspace?",
+    "options": [
+      "bundle trigger sales_job",
+      "bundle run sales_job",
+      "bundle execute sales_job",
+      "bundle deploy --run sales_job"
+    ],
+    "answer": [
+      1
+    ],
+    "trigger": [
+      "execute it",
+      "deployed a bundle"
+    ],
+    "key": "execute bundle job → databricks bundle run <key>",
+    "why": "run, YAML'daki resource key ile çalıştırır.",
+    "trap": "bundle execute: soru kelimesini tekrarlar, böyle komut yok.",
+    "code": "databricks bundle run -t prod sales_job",
+    "priority": 3,
+    "repeat": 1,
+    "check": "İşaretli cevap (bundle execute) yanlış: böyle bir komut yok."
+  },
+  {
+    "id": 163,
+    "section": 7,
+    "topic": "SET MANAGED",
+    "q": "TWO key advantages of SET MANAGED for the conversion?",
+    "options": [
+      "Supports rollback to external",
+      "External location stays the source of truth",
+      "Deletes external location immediately",
+      "Redirects path-based reads and writes",
+      "Syncs both locations in parallel"
+    ],
+    "answer": [
+      0,
+      3
+    ],
+    "trigger": [
+      "key advantages",
+      "SET MANAGED"
+    ],
+    "key": "SET MANAGED → rollback + path-based access redirected",
+    "why": "Yol kullanan eski kod çalışmaya devam eder.",
+    "trap": "Syncs both locations: eski konum yalnızca geri dönüş için tutulur.",
+    "code": null,
+    "priority": 3,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 164,
+    "section": 7,
+    "topic": "Privileges",
+    "q": "Read-only access to all existing and future tables in one schema only?",
+    "options": [
+      "SELECT ON SCHEMA + USE SCHEMA + USE CATALOG",
+      "BROWSE + USE SCHEMA + USE CATALOG",
+      "SELECT ON CATALOG + USE SCHEMA + USE CATALOG",
+      "USE SCHEMA + USE CATALOG"
+    ],
+    "answer": [
+      0
+    ],
+    "trigger": [
+      "existing and future tables"
+    ],
+    "key": "all future tables in schema → SELECT ON SCHEMA",
+    "why": "Schema yetkisi içindeki tablolara miras geçer.",
+    "trap": "SELECT ON CATALOG: diğer schema'ları da açar.",
+    "code": "GRANT SELECT ON SCHEMA c.s TO g;",
+    "priority": 3,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 165,
+    "section": 6,
+    "topic": "Liquid Clustering",
+    "q": "Queries filter on user_id and event_date. Layout to avoid expensive scans?",
+    "options": [
+      "Partition by event_date",
+      "Liquid clustering on user_id and event_date",
+      "Z-order on user_id",
+      "Partition by user_id + Z-order event_date"
+    ],
+    "answer": [
+      1
+    ],
+    "trigger": [
+      "filters on multiple columns",
+      "avoid expensive scans"
+    ],
+    "key": "multi-column filters → liquid clustering",
+    "why": "İki kolona göre de dosyalar atlanabilir.",
+    "trap": "Partition by user_id: çok fazla farklı değer, küçük dosya sorunu doğurur.",
+    "code": "ALTER TABLE t CLUSTER BY (user_id, event_date);",
+    "priority": 3,
+    "repeat": 1,
+    "check": "İşaretli cevap yanlış: user_id gibi yüksek kardinaliteli kolon partition yapılmaz."
+  },
+  {
+    "id": 166,
+    "section": 3,
+    "topic": "JSON",
+    "q": "payload is a STRING with JSON. Which TWO queries extract fields correctly?",
+    "options": [
+      "from_json(payload, schema)",
+      "payload.device_id (dot)",
+      "get_json_object(payload, '$.device_id')",
+      "[unreadable]"
+    ],
+    "answer": [
+      0,
+      2
+    ],
+    "trigger": [
+      "STRING containing JSON"
+    ],
+    "key": "JSON in STRING → from_json or get_json_object",
+    "why": "Metin önce JSON olarak ayrıştırılmalıdır.",
+    "trap": "payload.device_id: nokta yalnızca STRUCT için çalışır.",
+    "code": "from_json(payload, 'id STRING') / get_json_object(payload, '$.id') / payload:id",
+    "priority": 3,
+    "repeat": 1,
+    "check": "İşaretli cevap (dot) yanlış: payload STRUCT değil. unreadable: alttaki şıklar fotoğrafta görünmüyor."
+  },
+  {
+    "id": 167,
+    "section": 4,
+    "topic": "Scheduling",
+    "q": "What describes Cron syntax in Databricks Jobs?",
+    "options": [
+      "Maximum concurrent runs",
+      "Complex job schedule defined programmatically",
+      "Retry policy",
+      "Run timeout"
+    ],
+    "answer": [
+      1
+    ],
+    "trigger": [
+      "Cron syntax"
+    ],
+    "key": "cron → job schedule expression",
+    "why": "Cron, job'ın ne zaman çalışacağını yazar.",
+    "trap": "Max concurrent runs: ayrı bir sayı ayarıdır.",
+    "code": "\"0 0 2 * * ?\"  (sec min hour day month weekday)",
+    "priority": 3,
+    "repeat": 1,
+    "check": "İşaretli cevap (max concurrent runs) yanlış: cron zamanlama ifadesidir."
+  },
+  {
+    "id": 168,
+    "section": 3,
+    "topic": "Columns",
+    "q": "Return all columns, show price as temporary alias unit_price, original unchanged?",
+    "options": [
+      "select(col(\"*\"), col(\"price\").alias(\"unit_price\"))",
+      "df = withColumnRenamed(...)",
+      "select(col(\"price\").alias(...))",
+      "selectExpr(\"price as unit_price\")"
+    ],
+    "answer": [
+      0
+    ],
+    "trigger": [
+      "temporary alias",
+      "without modifying"
+    ],
+    "key": "temporary alias, all columns → select(\"*\", alias), no reassignment",
+    "why": "Sonuç geri atanmadığı için orijinal değişmez.",
+    "trap": "withColumnRenamed + atama: değişikliği kalıcı yapar.",
+    "code": "df.select(col(\"*\"), col(\"price\").alias(\"unit_price\"))",
+    "priority": 2,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 169,
+    "section": 7,
+    "topic": "Row filter",
+    "q": "Apply fr_filter(region) as a row filter on table employees?",
+    "options": [
+      "ALTER TABLE employees SET ROW FILTER fr_filter",
+      "SET ROW FILTER fr_filter ON TABLE employees ...",
+      "ALTER TABLE employees SET ROW FILTER fr_filter ON (region)",
+      "ALTER COLUMN region SET ROW FILTER fr_filter"
+    ],
+    "answer": [
+      2
+    ],
+    "trigger": [
+      "apply",
+      "row filter"
+    ],
+    "key": "apply row filter → SET ROW FILTER f ON (col)",
+    "why": "ON, fonksiyona hangi kolonun gideceğini söyler.",
+    "trap": "ON olmadan: fonksiyonun parametresi eksik kalır.",
+    "code": "ALTER TABLE t SET ROW FILTER f ON (region);",
+    "priority": 3,
+    "repeat": 1,
+    "check": "İşaretli cevap yanlış: ON (region) eksik."
+  },
+  {
+    "id": 170,
+    "section": 7,
+    "topic": "SET MANAGED",
+    "q": "Stream stops with ..._INTERRUPTED_BY_MANAGED_TABLE_CONVERSION after SET MANAGED. Fix?",
+    "options": [
+      "Run VACUUM",
+      "Roll back to external",
+      "Run REPAIR TABLE",
+      "Restart the stream, it resumes from last offset"
+    ],
+    "answer": [
+      3
+    ],
+    "trigger": [
+      "STREAMING_INTERRUPTED",
+      "managed table conversion"
+    ],
+    "key": "stream stopped by conversion → restart the stream",
+    "why": "Checkpoint sayesinde son offset'ten devam eder.",
+    "trap": "Roll back: mümkün, ama dönüşümü gereksiz yere geri alır.",
+    "code": null,
+    "priority": 3,
+    "repeat": 1,
+    "check": "İşaretli cevap (VACUUM) yanlış: VACUUM stream durumunu geri getirmez."
+  },
+  {
+    "id": 171,
+    "section": 1,
+    "topic": "Compute",
+    "q": "Hourly Python notebook, small data, no cluster pre-warming. Compute?",
+    "options": [
+      "Classic All-purpose Cluster",
+      "Serverless SQL Warehouse",
+      "Classic Job Cluster",
+      "Serverless Job Compute"
+    ],
+    "answer": [
+      3
+    ],
+    "trigger": [
+      "no cluster pre-warming",
+      "scheduled Python notebook"
+    ],
+    "key": "no pre-warming + scheduled notebook → serverless job compute",
+    "why": "Hızlı başlar, cluster yönetimi istemez.",
+    "trap": "Classic Job Cluster: her saat açılması dakikalar sürer.",
+    "code": null,
+    "priority": 3,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 172,
+    "section": 3,
+    "topic": "Streaming table",
+    "q": "Fix the query so the pipeline starts: streaming table from sales_bronze?",
+    "options": [
+      "CREATE STREAMING TABLE ... FROM STREAMING sales_bronze",
+      "CREATE STREAM TABLE ... FROM STREAM(LIVE.sales_bronze)",
+      "CREATE STREAMING TABLE ... FROM STREAM(sales_bronze)",
+      "CREATE STREAMING TABLE ... FROM STREAMING(sales_bronze)"
+    ],
+    "answer": [
+      2
+    ],
+    "trigger": [
+      "CREATE STREAMING TABLE"
+    ],
+    "key": "create STREAMING TABLE → read FROM STREAM(...)",
+    "why": "Oluştururken STREAMING, okurken STREAM yazılır.",
+    "trap": "FROM STREAMING(...): okuma tarafında kelime STREAM'dir.",
+    "code": "CREATE STREAMING TABLE s AS SELECT ... FROM STREAM(b)",
+    "priority": 2,
+    "repeat": 1,
+    "check": "unreadable: sorudaki orijinal hatalı sorgunun çoğu kesik. Şıkların tamamı okunuyor."
+  },
+  {
+    "id": 173,
+    "section": 1,
+    "topic": "SQL Warehouse",
+    "q": "Which compute resource is available in Databricks SQL?",
+    "options": [
+      "SQL engines",
+      "Single-node clusters",
+      "SQL warehouses",
+      "Multi-node clusters"
+    ],
+    "answer": [
+      2
+    ],
+    "trigger": [
+      "compute resources",
+      "Databricks SQL"
+    ],
+    "key": "Databricks SQL compute → SQL warehouses",
+    "why": "Sorgu ve dashboard'lar SQL warehouse'ta çalışır.",
+    "trap": "SQL engines: böyle bir compute türü yok.",
+    "code": null,
+    "priority": 1,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 174,
+    "section": 2,
+    "topic": "JDBC",
+    "q": "Engineer assumes streaming tables directly support continuous JDBC ingestion from PostgreSQL. Correct statement?",
+    "options": [
+      "JDBC sources treated as streaming",
+      "Only batch JDBC, not native streaming",
+      "PostgreSQL consumed like Kafka",
+      "Streaming tables support continuous JDBC"
+    ],
+    "answer": [
+      1
+    ],
+    "trigger": [
+      "JDBC sources",
+      "assumption"
+    ],
+    "key": "JDBC → batch only, not streaming",
+    "why": "JDBC'nin offset takibi yoktur.",
+    "trap": "Continuous JDBC: streaming table akış kaynağı ister.",
+    "code": null,
+    "priority": 3,
+    "repeat": 1,
+    "check": "İşaretli cevap (continuous JDBC) yanlış. Not: \"only\" fazla kesin, Lakeflow Connect'in PostgreSQL için CDC'li connector'ı var."
+  },
+  {
+    "id": 175,
+    "section": 7,
+    "topic": "Schemas",
+    "q": "Find where schema db_hr was created in the underlying storage?",
+    "options": [
+      "DESCRIBE EXTENDED db_hr",
+      "SELECT location FROM db_hr.db",
+      "DESCRIBE DATABASE db_hr",
+      "DESCRIBE db_hr"
+    ],
+    "answer": [
+      2
+    ],
+    "trigger": [
+      "schema",
+      "underlying storage"
+    ],
+    "key": "schema location → DESCRIBE DATABASE (or SCHEMA)",
+    "why": "Schema'nın konumunu ve sahibini gösterir.",
+    "trap": "DESCRIBE EXTENDED: tür yazılmazsa tablo aranır.",
+    "code": "DESCRIBE DATABASE db_hr;",
+    "priority": 3,
+    "repeat": 1,
+    "check": "İşaretli cevap (DESCRIBE db_hr) yanlış: tür belirtilmeyince tablo aranır."
+  },
+  {
+    "id": 176,
+    "section": 7,
+    "topic": "ABAC",
+    "q": "Dynamically applies row filters and masks using governed tags, one catalog-level definition?",
+    "options": [
+      "Predictive Optimization",
+      "ABAC policies",
+      "Liquid Clustering",
+      "Dynamic views"
+    ],
+    "answer": [
+      1
+    ],
+    "trigger": [
+      "governed tags",
+      "catalog-level definition"
+    ],
+    "key": "governed tags + catalog-level → ABAC policies",
+    "why": "Tag taşıyan mevcut ve yeni tablolara otomatik uygulanır.",
+    "trap": "Dynamic views: tablo başına yazılır, tag kullanmaz.",
+    "code": null,
+    "priority": 2,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 177,
+    "section": 7,
+    "topic": "Privileges",
+    "q": "Via Catalog Explorer: USE CATALOG, USE SCHEMA and SELECT on daily_revenue granted. Result?",
+    "options": [
+      "No effect until GRANT SQL is run manually",
+      "Group can query all tables in the schema",
+      "Group can create new tables",
+      "Group can read daily_revenue, not create/alter/delete"
+    ],
+    "answer": [
+      3
+    ],
+    "trigger": [
+      "SELECT",
+      "Catalog Explorer"
+    ],
+    "key": "USE + SELECT on one table → read that table only",
+    "why": "Catalog Explorer yetkileri hemen geçerli olur.",
+    "trap": "USE SCHEMA gives SELECT: USE yalnızca giriş sağlar.",
+    "code": null,
+    "priority": 3,
+    "repeat": 1,
+    "check": "İşaretli cevap yanlış: UI'da verilen yetki için ayrıca SQL çalıştırmak gerekmez. unreadable: sorunun ilk satırları kesik."
+  },
+  {
+    "id": 178,
+    "section": 3,
+    "topic": "Array functions",
+    "q": "Get students with fewer than 3 courses from array column students?",
+    "options": [
+      "FILTER(students, total_courses < 3)",
+      "TRANSFORM(students, i -> i.total_courses < 3)",
+      "TRANSFORM(students, total_courses < 3)",
+      "FILTER(students, i -> i.total_courses < 3)"
+    ],
+    "answer": [
+      3
+    ],
+    "trigger": [
+      "array column",
+      "less than 3"
+    ],
+    "key": "filter array elements → FILTER(arr, i -> condition)",
+    "why": "FILTER lambda ile elemanları süzer.",
+    "trap": "TRANSFORM: süzmez, her elemanı true/false yapar.",
+    "code": "FILTER(students, i -> i.total_courses < 3)",
+    "priority": 3,
+    "repeat": 1,
+    "check": "İşaretli cevap yanlış: lambda (i ->) eksik."
+  },
+  {
+    "id": 179,
+    "section": 6,
+    "topic": "Broadcast join",
+    "q": "Automatically broadcast tables up to 100 MB. Which configuration?",
+    "options": [
+      "spark.sql.autoBroadcastJoinThreshold = 104857600",
+      "spark.sql.shuffle.partitions = 100",
+      "spark.executor.memory = 104857600",
+      "spark.sql.broadcastTimeout = 100"
+    ],
+    "answer": [
+      0
+    ],
+    "trigger": [
+      "automatically sends small tables",
+      "up to 100 MB"
+    ],
+    "key": "broadcast up to X MB → autoBroadcastJoinThreshold (bytes)",
+    "why": "Eşik byte cinsindendir, varsayılan 10 MB.",
+    "trap": "broadcastTimeout: boyut değil süre (saniye) ayarıdır.",
+    "code": "spark.conf.set(\"spark.sql.autoBroadcastJoinThreshold\", 104857600)",
+    "priority": 3,
+    "repeat": 1,
+    "check": "İşaretli cevap (broadcastTimeout) yanlış: o saniye cinsinden süre ayarı."
+  },
+  {
+    "id": 180,
+    "section": 1,
+    "topic": "Databricks SQL",
+    "q": "Service providing a data warehousing solution in the platform?",
+    "options": [
+      "Databricks SQL",
+      "SQL warehouse",
+      "Unity Catalog",
+      "Lakeflow Connect"
+    ],
+    "answer": [
+      0
+    ],
+    "trigger": [
+      "data warehousing solution"
+    ],
+    "key": "data warehousing service → Databricks SQL",
+    "why": "Databricks SQL veri ambarı hizmetidir.",
+    "trap": "SQL warehouse: hizmet değil, compute kaynağıdır.",
+    "code": null,
+    "priority": 3,
+    "repeat": 1,
+    "check": "İşaretli cevap (Lakeflow Connect) yanlış: o veri alma hizmetidir."
+  },
+  {
+    "id": 181,
+    "section": 3,
+    "topic": "Aggregation",
+    "q": "df.groupBy(\"department\").____(sum, avg). Fill in the blank.",
+    "options": [
+      "filter",
+      "agg",
+      "select",
+      "withColumn"
+    ],
+    "answer": [
+      1
+    ],
+    "trigger": [
+      "multiple aggregations",
+      "groupBy"
+    ],
+    "key": "multiple aggregations after groupBy → agg",
+    "why": "agg birden çok hesaplamayı birlikte uygular.",
+    "trap": "select: groupBy sonucunda select metodu yoktur.",
+    "code": "df.groupBy(\"d\").agg(F.sum(\"s\"), F.avg(\"s\"))",
+    "priority": 2,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 182,
+    "section": 3,
+    "topic": "Data profiling",
+    "q": "Advantage of df.summary() over df.describe()?",
+    "options": [
+      "Adds approximate quartiles (25%, 50%, 75%)",
+      "AI-generated summary",
+      "Cleans nulls and outliers",
+      "Generates charts"
+    ],
+    "answer": [
+      0
+    ],
+    "trigger": [
+      "summary() over describe()"
+    ],
+    "key": "summary over describe → quartiles",
+    "why": "describe çeyreklikleri vermez.",
+    "trap": "Generates charts: bu dbutils.data.summarize işidir.",
+    "code": null,
+    "priority": 1,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 183,
+    "section": 6,
+    "topic": "Spot instances",
+    "q": "Primary benefit of spot instances?",
+    "options": [
+      "Reduced storage latency",
+      "Significantly lower compute costs",
+      "Increased security",
+      "Guaranteed execution time"
+    ],
+    "answer": [
+      1
+    ],
+    "trigger": [
+      "benefit",
+      "spot instances"
+    ],
+    "key": "spot benefit → lower compute cost",
+    "why": "Boştaki bulut makineleri indirimle verilir.",
+    "trap": "Guaranteed time: tersi, makine her an geri alınabilir.",
+    "code": null,
+    "priority": 3,
+    "repeat": 1,
+    "check": "İşaretli cevap (storage latency) yanlış: spot bir compute fiyatlama modelidir."
+  },
+  {
+    "id": 184,
+    "section": 3,
+    "topic": "Medallion",
+    "q": "Which best describes the Gold layer tables?",
+    "options": [
+      "Filtered, cleaned, enriched",
+      "Business-level aggregations for analytics, ML, apps",
+      "Source structure plus metadata",
+      "Raw data"
+    ],
+    "answer": [
+      1
+    ],
+    "trigger": [
+      "Gold layer"
+    ],
+    "key": "Gold → business-level aggregations",
+    "why": "Gold özetlenmiş, kullanıma hazır katmandır.",
+    "trap": "Filtered, cleaned: bu Silver'ın tanımıdır.",
+    "code": null,
+    "priority": 3,
+    "repeat": 1,
+    "check": "İşaretli cevap yanlış: cleaned/enriched Silver'a aittir."
+  },
+  {
+    "id": 185,
+    "section": 3,
+    "topic": "Timestamps",
+    "q": "Bookings recorded in local time zones. How to standardize timestamps?",
+    "options": [
+      "Keep local, convert in BI tools",
+      "TIMESTAMP type in UTC",
+      "STRING for readability",
+      "Without timezone context"
+    ],
+    "answer": [
+      1
+    ],
+    "trigger": [
+      "local time zones",
+      "standardized"
+    ],
+    "key": "many time zones → TIMESTAMP in UTC",
+    "why": "Tek referans doğru sıralama ve karşılaştırma sağlar.",
+    "trap": "Convert in BI: her raporda ayrı dönüşüm hata üretir.",
+    "code": "to_utc_timestamp(ts, 'Europe/Berlin')",
+    "priority": 2,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 186,
+    "section": 5,
+    "topic": "CI/CD",
+    "q": "Verify bundle on dev for each PR, deploy to prod on merge. Which commands?",
+    "options": [
+      "deploy -t dev --verify; deploy -t prod",
+      "deploy -t dev; run validate -t prod",
+      "run validate -t dev; run deploy -t prod",
+      "validate -t dev; deploy -t prod"
+    ],
+    "answer": [
+      3
+    ],
+    "trigger": [
+      "every pull request",
+      "merges to prod"
+    ],
+    "key": "PR → validate -t dev; merge → deploy -t prod",
+    "why": "validate yalnızca kontrol eder, deploy dağıtır.",
+    "trap": "deploy --verify: böyle bir flag yok.",
+    "code": "databricks bundle validate -t dev",
+    "priority": 3,
+    "repeat": 1,
+    "check": "İşaretli cevap (deploy --verify) yanlış: böyle bir flag yok."
+  },
+  {
+    "id": 187,
+    "section": 3,
+    "topic": "CAST",
+    "q": "Result of SELECT COALESCE(TRY_CAST(\"100$\" AS INT), 0)?",
+    "options": [
+      "NULL",
+      "100",
+      "An error is thrown",
+      "0"
+    ],
+    "answer": [
+      3
+    ],
+    "trigger": [
+      "COALESCE(TRY_CAST"
+    ],
+    "key": "COALESCE(TRY_CAST invalid, 0) → 0",
+    "why": "TRY_CAST NULL döner, COALESCE onu 0 yapar.",
+    "trap": "NULL: TRY_CAST tek başına olsaydı doğruydu.",
+    "code": "COALESCE(TRY_CAST(x AS INT), 0)",
+    "priority": 3,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 188,
+    "section": 5,
+    "topic": "Git folders",
+    "q": "Which functionality can be performed in Git folders?",
+    "options": [
+      "Pull from a remote repository",
+      "Delete branches",
+      "Create pull requests",
+      "Create new remote repositories"
+    ],
+    "answer": [
+      0
+    ],
+    "trigger": [
+      "performed in Git folders"
+    ],
+    "key": "can do in Git folders → pull",
+    "why": "clone, commit, push, pull Git folders'ta yapılır.",
+    "trap": "Create pull requests: adı benzer, ama GitHub'da yapılır.",
+    "code": null,
+    "priority": 3,
+    "repeat": 1,
+    "check": "İşaretli cevap (pull requests) yanlış: PR Git sağlayıcısında açılır."
+  },
+  {
+    "id": 189,
+    "section": 3,
+    "topic": "Expectations",
+    "q": "Violating records must be ADDED to the target and reported in metrics. Clause?",
+    "options": [
+      "ON VIOLATION FAIL UPDATE",
+      "ON VIOLATION ADD ROW",
+      "No ON VIOLATION clause needed (default)",
+      "ON VIOLATION NONE"
+    ],
+    "answer": [
+      2
+    ],
+    "trigger": [
+      "added to target table",
+      "reported in metrics"
+    ],
+    "key": "kept/added + reported → no clause (default)",
+    "why": "Varsayılan davranış satırı yazar ve sayar.",
+    "trap": "ADD ROW: soru kelimesini tekrarlar, böyle ifade yok.",
+    "code": "CONSTRAINT c EXPECT (id IS NOT NULL)",
+    "priority": 3,
+    "repeat": 1,
+    "check": "İşaretli cevap (FAIL UPDATE) yanlış: o pipeline çalışmasını durdurur."
+  },
+  {
+    "id": 190,
+    "section": 4,
+    "topic": "Triggers",
+    "q": "Refresh a report whenever a Delta table is updated upstream. Trigger?",
+    "options": [
+      "File arrival",
+      "Table update",
+      "Scheduled",
+      "Continuous"
+    ],
+    "answer": [
+      1
+    ],
+    "trigger": [
+      "whenever table is updated"
+    ],
+    "key": "Delta table updated → table update trigger",
+    "why": "Tablo değişince job başlar.",
+    "trap": "File arrival: dosyayı izler, tabloyu değil.",
+    "code": null,
+    "priority": 3,
+    "repeat": 1,
+    "check": "İşaretli cevap (File arrival) yanlış: soruda dosya değil tablo güncellemesi var."
+  },
+  {
+    "id": 191,
+    "section": 6,
+    "topic": "Liquid Clustering",
+    "q": "How does Automatic Liquid Clustering choose clustering keys?",
+    "options": [
+      "Random sampling",
+      "From predefined columns",
+      "Type and order of columns",
+      "Predictive Optimization based on query behavior"
+    ],
+    "answer": [
+      3
+    ],
+    "trigger": [
+      "Automatic Liquid Clustering",
+      "determine columns"
+    ],
+    "key": "auto clustering keys → predictive optimization + query behavior",
+    "why": "Geçmiş sorgulardaki filtrelere bakar.",
+    "trap": "Predefined columns: kolonu sen verirsen otomatik değildir.",
+    "code": "ALTER TABLE t CLUSTER BY AUTO;",
+    "priority": 3,
+    "repeat": 1,
+    "check": "İşaretli cevap (column type and order) yanlış: seçim sorgu davranışına dayanır."
+  },
+  {
+    "id": 192,
+    "section": 2,
+    "topic": "COPY INTO",
+    "q": "COPY INTO: load only recent files by last modification time. Option?",
+    "options": [
+      "FORMAT_OPTIONS('modifiedAfter' = 'ts')",
+      "FORMAT_OPTIONS(_metadata.file_modification_time > 'ts')",
+      "FORMAT_OPTIONS('modificationTime' > 'ts')",
+      "FORMAT_OPTIONS(file.modification_time > 'ts')"
+    ],
+    "answer": [
+      0
+    ],
+    "trigger": [
+      "last modification time",
+      "only recent files"
+    ],
+    "key": "files by modification time → 'modifiedAfter' = 'ts'",
+    "why": "OPTIONS içi her zaman 'anahtar' = 'değer' olur.",
+    "trap": "_metadata...: SELECT/WHERE içinde kullanılır, OPTIONS içinde değil.",
+    "code": "FORMAT_OPTIONS ('modifiedAfter' = '2026-01-01')",
+    "priority": 3,
+    "repeat": 1,
+    "check": "İşaretli cevap (_metadata) yanlış: FORMAT_OPTIONS içinde > kullanılamaz."
+  },
+  {
+    "id": 193,
+    "section": 6,
+    "topic": "Spark UI",
+    "q": "Stage metrics: input 186.7 KiB at 75th percentile, Max 203 KiB; GC max 1.9 s of 45 s. Conclusion?",
+    "options": [
+      "Running normally",
+      "Too much garbage collection",
+      "Not enough cluster resources",
+      "Data skew"
+    ],
+    "answer": [
+      0
+    ],
+    "trigger": [
+      "summary metrics",
+      "Max"
+    ],
+    "key": "Max close to 75th percentile → normal, no skew",
+    "why": "Değerler yakın, GC süresi task süresine göre küçük.",
+    "trap": "Data skew: Max değeri diğerlerinin katlarca üstünde olurdu.",
+    "code": null,
+    "priority": 2,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 194,
+    "section": 1,
+    "topic": "Architecture",
+    "q": "Which location hosts the Databricks workspace web application?",
+    "options": [
+      "Data plane",
+      "Control plane",
+      "Customer Cloud Account",
+      "Databricks-managed cluster"
+    ],
+    "answer": [
+      1
+    ],
+    "trigger": [
+      "web application"
+    ],
+    "key": "workspace web application → control plane",
+    "why": "Arayüz Databricks'in kendi hesabında çalışır.",
+    "trap": "Data plane: kod orada çalışır, arayüz değil.",
+    "code": null,
+    "priority": 3,
+    "repeat": 1,
+    "check": "İşaretli cevap (Databricks-managed cluster) yanlış: cluster yalnızca kod çalıştırır."
+  },
+  {
+    "id": 195,
+    "section": 2,
+    "topic": "Auto Loader",
+    "q": "Auto Loader: process only .jpg files. Which option with value \"*.jpg\"?",
+    "options": [
+      "cloudFiles.fileExtension",
+      "pathGlobFilter",
+      "cloudFiles.pathGlobFilter",
+      "fileExtension"
+    ],
+    "answer": [
+      1
+    ],
+    "trigger": [
+      "only .jpg files",
+      "\"*.jpg\""
+    ],
+    "key": "filter files by pattern → pathGlobFilter (no cloudFiles prefix)",
+    "why": "Genel Spark dosya seçeneğidir, önek almaz.",
+    "trap": "cloudFiles.pathGlobFilter: ad doğru, önek fazla.",
+    "code": ".option(\"pathGlobFilter\", \"*.jpg\")",
+    "priority": 3,
+    "repeat": 1,
+    "check": "İşaretli cevap yanlış: cloudFiles. öneki fazla."
+  },
+  {
+    "id": 196,
+    "section": 2,
+    "topic": "Auto Loader",
+    "q": "Technique that lets Auto Loader track ingestion progress and store file metadata?",
+    "options": [
+      "Checkpointing",
+      "Photon engine",
+      "COPY INTO",
+      "Watermarking"
+    ],
+    "answer": [
+      0
+    ],
+    "trigger": [
+      "track ingestion progress"
+    ],
+    "key": "track progress → checkpointing",
+    "why": "Hangi dosyaların işlendiği checkpoint'te tutulur.",
+    "trap": "Watermarking: geç gelen veriyi yönetir.",
+    "code": ".option(\"checkpointLocation\", path)",
+    "priority": 3,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 197,
+    "section": 2,
+    "topic": "Auto Loader",
+    "q": "Process archived files exactly once, detect new files near real time, minimize API calls?",
+    "options": [
+      "CTAS, then Auto Loader",
+      "COPY INTO, then Auto Loader notifications",
+      "Auto Loader with file notification mode for all files",
+      "Auto Loader directory listing"
+    ],
+    "answer": [
+      2
+    ],
+    "trigger": [
+      "exactly once",
+      "minimize storage API calls"
+    ],
+    "key": "exactly once + few API calls → Auto Loader file notification",
+    "why": "Tek checkpoint eski ve yeni dosyaları bir kez işler.",
+    "trap": "COPY INTO + Auto Loader: işlenen dosya kaydını paylaşmazlar, tekrar oluşur.",
+    "code": ".option(\"cloudFiles.useNotifications\", \"true\")",
+    "priority": 3,
+    "repeat": 1,
+    "check": "İşaretli cevap (CTAS + Auto Loader) yanlış: eski dosyalar iki kez yüklenir."
+  },
+  {
+    "id": 198,
+    "section": 3,
+    "topic": "Constraints",
+    "q": "Enforce age > 18 on an existing Delta table?",
+    "options": [
+      "ALTER TABLE users CHECK (age > 18)",
+      "ALTER TABLE users ADD CONSTRAINT eligible_adult CHECK (age > 18)",
+      "ALTER COLUMN age SET (age > 18)",
+      "ADD CONSTRAINT ... ON TABLE users CHECK (...)"
+    ],
+    "answer": [
+      1
+    ],
+    "trigger": [
+      "adds this constraint",
+      "greater than 18"
+    ],
+    "key": "enforce condition → ADD CONSTRAINT name CHECK (...)",
+    "why": "İsim ve ADD CONSTRAINT zorunludur.",
+    "trap": "ALTER TABLE t CHECK: isim ve ADD CONSTRAINT eksik.",
+    "code": "ALTER TABLE t ADD CONSTRAINT n CHECK (age > 18);",
+    "priority": 2,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 199,
+    "section": 6,
+    "topic": "Instance types",
+    "q": "Resource type to run OPTIMIZE with Z-Order efficiently?",
+    "options": [
+      "Compute Optimized",
+      "Memory Optimized",
+      "Storage Optimized",
+      "GPU Optimized"
+    ],
+    "answer": [
+      0
+    ],
+    "trigger": [
+      "OPTIMIZE command",
+      "Z-Order"
+    ],
+    "key": "OPTIMIZE / Z-Order → compute optimized",
+    "why": "Parquet açma ve sıkıştırma CPU ağırlıklıdır.",
+    "trap": "Memory Optimized: spill ve OOM için uygundur.",
+    "code": null,
+    "priority": 3,
+    "repeat": 1,
+    "check": "İşaretli cevap (Memory Optimized) yanlış: OPTIMIZE CPU ağırlıklıdır."
+  },
+  {
+    "id": 200,
+    "section": 1,
+    "topic": "Compute",
+    "q": "Query on-premises databases with SQL, staying within the enterprise's custom-defined network. Compute?",
+    "options": [
+      "Serverless compute for notebooks",
+      "Pro SQL Warehouse",
+      "Serverless SQL Warehouse",
+      "Serverless compute for jobs"
+    ],
+    "answer": [
+      1
+    ],
+    "trigger": [
+      "on-premises databases",
+      "custom-defined network"
+    ],
+    "key": "on-prem + SQL + custom network → Pro SQL warehouse",
+    "why": "Senin bulut ağında çalışır, serverless değildir.",
+    "trap": "Serverless SQL Warehouse: Databricks'in ağında çalışır.",
+    "code": null,
+    "priority": 2,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 201,
+    "section": 2,
+    "topic": "Schema evolution",
+    "q": "Configure Auto Loader so the schema evolves as new columns are detected?",
+    "options": [
+      "Auto Loader cannot detect new columns",
+      "Set mergeSchema to true",
+      "schemaLocation + schemaEvolutionMode=addNewColumns",
+      "Set inferColumnTypes to true"
+    ],
+    "answer": [
+      2
+    ],
+    "trigger": [
+      "schema to evolve",
+      "new columns detected"
+    ],
+    "key": "Auto Loader schema evolves → schemaLocation + addNewColumns",
+    "why": "Şema saklanır ve yeni kolonlar ona eklenir.",
+    "trap": "mergeSchema: yazma tarafındaki Delta ayarıdır.",
+    "code": ".option(\"cloudFiles.schemaLocation\", p).option(\"cloudFiles.schemaEvolutionMode\", \"addNewColumns\")",
+    "priority": 3,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 202,
+    "section": 2,
+    "topic": "Auto Loader",
+    "q": "Files re-uploaded with the same path and name for corrections. Option to load them?",
+    "options": [
+      "mergeSchema = true",
+      "cloudFiles.force = true",
+      "cloudFiles.includeExistingFiles = true",
+      "cloudFiles.allowOverwrites = true"
+    ],
+    "answer": [
+      3
+    ],
+    "trigger": [
+      "same path and filename",
+      "re-uploaded"
+    ],
+    "key": "same filename re-uploaded → cloudFiles.allowOverwrites",
+    "why": "Değişen dosyanın tekrar işlenmesine izin verir.",
+    "trap": "cloudFiles.force: force yalnızca COPY INTO'da vardır.",
+    "code": ".option(\"cloudFiles.allowOverwrites\", \"true\")",
+    "priority": 3,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 203,
+    "section": 6,
+    "topic": "Monitoring",
+    "q": "Visualize execution trends and compare metrics of prior job runs?",
+    "options": [
+      "Dashboards",
+      "Catalog Explorer",
+      "Run History",
+      "Query History"
+    ],
+    "answer": [
+      2
+    ],
+    "trigger": [
+      "prior job executions",
+      "execution trends"
+    ],
+    "key": "job duration trends → Run History",
+    "why": "Geçmiş run süreleri yan yana görünür.",
+    "trap": "Query History: job değil, SQL sorgusu geçmişidir.",
+    "code": null,
+    "priority": 3,
+    "repeat": 1,
+    "check": "İşaretli cevap (Query History) yanlış: soru job çalıştırmalarını soruyor."
+  },
+  {
+    "id": 204,
+    "section": 3,
+    "topic": "INSERT",
+    "q": "SQL command to append a new row to an existing Delta table?",
+    "options": [
+      "INSERT INTO users VALUES (...)",
+      "APPEND VALUES (...) INTO users",
+      "INSERT VALUES (...) INTO users",
+      "APPEND INTO users VALUES (...)"
+    ],
+    "answer": [
+      0
+    ],
+    "trigger": [
+      "append new row"
+    ],
+    "key": "append row in SQL → INSERT INTO t VALUES (...)",
+    "why": "SQL'de satır ekleme komutu INSERT INTO'dur.",
+    "trap": "APPEND INTO: SQL'de APPEND komutu yok.",
+    "code": "INSERT INTO users VALUES (\"0015\", \"Adam\", 23)",
+    "priority": 1,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 205,
+    "section": 4,
+    "topic": "Compute",
+    "q": "In Lakeflow Jobs, compute that reduces operational overhead and idle costs?",
+    "options": [
+      "Classic all-purpose compute",
+      "SQL warehouses",
+      "Classic jobs compute",
+      "Serverless jobs compute"
+    ],
+    "answer": [
+      3
+    ],
+    "trigger": [
+      "operational overhead",
+      "idle cluster costs"
+    ],
+    "key": "low overhead + no idle cost → serverless jobs compute",
+    "why": "Databricks yönetir, yalnızca çalışırken ödersin.",
+    "trap": "Classic jobs compute: cluster ayarlarını sen yönetirsin.",
+    "code": null,
+    "priority": 2,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 206,
+    "section": 2,
+    "topic": "Lakeflow Connect",
+    "q": "Sync Snowflake data every 6 hours, only changed records. Approach?",
+    "options": [
+      "Export to files and append",
+      "Structured Streaming from Snowflake",
+      "Full refresh every 6 hours",
+      "Incremental via Lakeflow managed connector"
+    ],
+    "answer": [
+      3
+    ],
+    "trigger": [
+      "records that have changed",
+      "Snowflake"
+    ],
+    "key": "changed records from external DB → Lakeflow managed connector",
+    "why": "Yalnızca değişen kayıtları alır.",
+    "trap": "Export and append: aynı kayıtları tekrar ekler.",
+    "code": null,
+    "priority": 2,
+    "repeat": 1,
+    "check": "Snowflake managed connector'ının güncel durumunu dokümandan doğrulamadım. Şıklar içinde beklenen cevap bu."
+  },
+  {
+    "id": 207,
+    "section": 2,
+    "topic": "Lakeflow Connect",
+    "q": "Low-code, fully managed ingestion from popular enterprise applications?",
+    "options": [
+      "Auto Loader",
+      "Databricks Connect",
+      "COPY INTO",
+      "Lakeflow Connect managed connector"
+    ],
+    "answer": [
+      3
+    ],
+    "trigger": [
+      "low-code, fully managed",
+      "enterprise applications"
+    ],
+    "key": "low-code enterprise app ingestion → Lakeflow Connect managed connector",
+    "why": "Salesforce, Workday gibi uygulamalardan veri alır.",
+    "trap": "Databricks Connect: yerel IDE bağlantısıdır, veri almaz.",
+    "code": null,
+    "priority": 2,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 208,
+    "section": 3,
+    "topic": "Pipeline objects",
+    "q": "inventory_latest: near real-time current quantity from an append-only streaming table. Object?",
+    "options": [
+      "Streaming view",
+      "Streaming table",
+      "Temporary view",
+      "Materialized view"
+    ],
+    "answer": [
+      1
+    ],
+    "trigger": [
+      "append-only streaming table",
+      "near real-time"
+    ],
+    "key": "append-only source + near real-time → streaming table",
+    "why": "Yeni kayıtları artımlı işler, AUTO CDC ile güncellenir.",
+    "trap": "Materialized view: yenilenince güncellenir, toplamlar içindir.",
+    "code": "AUTO CDC INTO t FROM STREAM(s) KEYS (id) SEQUENCE BY ts",
+    "priority": 3,
+    "repeat": 1,
+    "check": "Tam emin değilim: materialized view da savunulabilir. İşaretli cevap (Streaming view) yanlış. Uygulamanın anahtarıyla karşılaştır."
+  },
+  {
+    "id": 209,
+    "section": 3,
+    "topic": "Expectations",
+    "q": "valid_products is a dict of rules; invalid records still written, metrics captured. Decorator?",
+    "options": [
+      "@dp.expect(valid_products)",
+      "@dp.expect_or_drop(valid_products)",
+      "@dp.expect_or_fail(valid_products)",
+      "@dp.expect_all(valid_products)"
+    ],
+    "answer": [
+      3
+    ],
+    "trigger": [
+      "still written",
+      "valid_products = {"
+    ],
+    "key": "dict of rules + still written → expect_all",
+    "why": "Sözlük alan fonksiyonlar expect_all ile başlar.",
+    "trap": "expect(dict): tek kural alır, isim ve koşul ister.",
+    "code": "@dp.expect_all({\"r1\": \"id IS NOT NULL\", \"r2\": \"q > 0\"})",
+    "priority": 3,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 210,
+    "section": 3,
+    "topic": "Medallion",
+    "q": "Which will utilize Gold tables as their source?",
+    "options": [
+      "Dashboards",
+      "Silver tables",
+      "Auto Loader",
+      "Bronze tables"
+    ],
+    "answer": [
+      0
+    ],
+    "trigger": [
+      "Gold tables as source"
+    ],
+    "key": "Gold as source → dashboards",
+    "why": "Raporlama ve ML son katmandan beslenir.",
+    "trap": "Silver tables: yön ters, Gold Silver'dan beslenir.",
+    "code": null,
+    "priority": 1,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 211,
+    "section": 3,
+    "topic": "SQL parameters",
+    "q": "Databricks SQL query with a named parameter called pid?",
+    "options": [
+      "= ${var.pid}",
+      "= pid",
+      "= $pid",
+      "= :pid"
+    ],
+    "answer": [
+      3
+    ],
+    "trigger": [
+      "named parameter",
+      "runtime input value"
+    ],
+    "key": "named parameter in SQL → :pid",
+    "why": "İki nokta parametre işaretidir.",
+    "trap": "${var.pid}: bundle YAML yazımıdır.",
+    "code": "WHERE product_id = :pid",
+    "priority": 3,
+    "repeat": 1,
+    "check": "İşaretli cevap (${var.pid}) yanlış: o bundle değişkeni yazımı."
+  },
+  {
+    "id": 212,
+    "section": 6,
+    "topic": "OOM",
+    "q": "Wide transformation fails with ExecutorLostFailure. TWO fixes?",
+    "options": [
+      "Enable Photon",
+      "Increase shuffle partitions",
+      "Increase cores per executor",
+      "Increase driver memory",
+      "Increase executor memory"
+    ],
+    "answer": [
+      1,
+      4
+    ],
+    "trigger": [
+      "ExecutorLostFailure",
+      "wide transformation"
+    ],
+    "key": "ExecutorLostFailure in shuffle → more shuffle partitions + executor memory",
+    "why": "Parçalar küçülür, executor'da yer büyür.",
+    "trap": "Driver memory: hata executor'da, driver'da değil.",
+    "code": "spark.conf.set(\"spark.sql.shuffle.partitions\", 800)",
+    "priority": 2,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 213,
+    "section": 3,
+    "topic": "Medallion",
+    "q": "readStream cleanedOrders, groupBy + agg(sum), write to aggregatedOrders. Purpose?",
+    "options": [
+      "Raw ingestion into Bronze",
+      "Gold to production application",
+      "Hop from Silver to Gold",
+      "Hop from Bronze to Silver"
+    ],
+    "answer": [
+      2
+    ],
+    "trigger": [
+      "groupBy",
+      "agg(sum("
+    ],
+    "key": "groupBy + agg on cleaned table → Silver to Gold",
+    "why": "Temiz tablodan özet üretmek Gold adımıdır.",
+    "trap": "Bronze to Silver: orada temizleme veya join olurdu.",
+    "code": ".outputMode(\"complete\")",
+    "priority": 2,
+    "repeat": 1,
+    "check": null
+  },
+  {
+    "id": 214,
+    "section": 2,
+    "topic": "MERGE",
+    "q": "Nightly load, retain history, prevent duplicates across repeated loads. Command?",
+    "options": [
+      "COPY INTO",
+      "INSERT INTO",
+      "MERGE INTO",
+      "INSERT OVERWRITE"
+    ],
+    "answer": [
+      2
+    ],
+    "trigger": [
+      "preventing duplicates",
+      "repeated loads"
+    ],
+    "key": "prevent duplicates across loads → MERGE INTO",
+    "why": "Key ile karşılaştırır, var olan kaydı tekrar eklemez.",
+    "trap": "COPY INTO: aynı dosyayı atlar, farklı dosyadaki aynı kaydı değil.",
+    "code": "MERGE INTO t USING s ON t.id = s.id WHEN NOT MATCHED THEN INSERT *;",
+    "priority": 3,
+    "repeat": 1,
+    "check": null
+  }
+]
