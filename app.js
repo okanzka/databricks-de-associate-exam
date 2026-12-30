@@ -1,15 +1,22 @@
 (() => {
-  const CARDS = window.CARDS || [];
-  const SECTIONS = { 1: "Platform", 2: "Ingestion", 3: "Transformation", 4: "Lakeflow Jobs", 5: "CI/CD", 6: "Troubleshooting", 7: "Governance" };
-  const EXAM_SIZE = 55;
-  const KEY = "de-cards-v1";
+  const EXAMS = window.EXAMS || [];
+  const CURRENT = "exam-current";
+  // The first exam keeps its old key, so earlier progress is not lost.
+  const storageKey = id => id === "databricks-de-associate" ? "de-cards-v1" : `cards-${id}`;
   const $ = id => document.getElementById(id);
   const app = $("app");
+  const read = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  const write = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* private mode */ } };
 
-  // known[id]: true = learned, false = missed, absent = not seen yet
-  let state = { known: {}, hide: false };
-  try { state = Object.assign(state, JSON.parse(localStorage.getItem(KEY))); } catch (e) { /* corrupt or blocked storage */ }
-  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* private mode */ } };
+  // known[id]: true = learned, false = missed, absent = not seen yet. first[id]: result of the first try, never changed.
+  function loadState(id) {
+    const s = { known: {}, hide: false };
+    try { Object.assign(s, JSON.parse(read(storageKey(id)))); } catch (e) { /* corrupt storage */ }
+    s.first = s.first || { ...s.known }; // progress saved before first tries were recorded
+    return s;
+  }
+  let exam = null, CARDS = [], SECTIONS = {}, state;
+  const save = () => write(storageKey(exam.id), JSON.stringify(state));
 
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const shuffle = a => {
@@ -26,6 +33,8 @@
   const meta = c => `<div class="meta">${c.priority === 3 ? '<span class="star">★</span> ' : ""}${SECTIONS[c.section]} · ${esc(c.topic)}${c.repeat > 1 ? ` · ${c.repeat}× çıktı` : ""}</div>`;
   const detail = c => `<p>✓ ${esc(c.why)}</p><p>✗ <b>Tuzak:</b> ${esc(c.trap)}</p>${c.code ? `<pre>${esc(c.code)}</pre>` : ""}${c.check ? `<p class="warn">⚠ ${esc(c.check)}</p>` : ""}`;
 
+  const row = c => `<details><summary>${c.priority === 3 ? '<span class="star">★</span> ' : ""}${doubtful(c) ? '<span class="warn">⚠</span> ' : ""}<b>${esc(c.topic)}:</b> ${esc(c.trigger.join(" + "))} → <span class="ans">${esc(answerText(c))}</span></summary><div class="body"><p>${highlight(c)}</p>${detail(c)}</div></details>`;
+
   // "İşaretli cevap ... yanlış" notes record what the user got wrong; the other notes question the card itself.
   const wasWrong = c => /[İi]şaretli cevap/.test(c.check || "");
   const doubtful = c => !!c.check && (!wasWrong(c) || /unreadable|emin değil/i.test(c.check));
@@ -40,7 +49,7 @@
     $("bar").style.width = `${CARDS.length ? n / CARDS.length * 100 : 0}%`;
     $("count").textContent = `${n}/${CARDS.length} biliyorum`;
   }
-  function mark(c, ok) { state.known[c.id] = ok; save(); progress(); }
+  function mark(c, ok) { state.known[c.id] = ok; if (!(c.id in state.first)) state.first[c.id] = ok; save(); progress(); }
   const empty = () => { app.innerHTML = '<p class="empty">Bu filtrede kart yok.</p>'; };
 
   let onKey = null;
@@ -110,7 +119,7 @@
       $("list").innerHTML = Object.keys(SECTIONS).map(s => {
         const cs = hits.filter(c => c.section === +s).sort((a, b) => b.priority - a.priority || b.repeat - a.repeat);
         return cs.length ? `<h2>${SECTIONS[s]} (${cs.length})</h2>` + cs.map(c =>
-          `<details><summary>${c.priority === 3 ? '<span class="star">★</span> ' : ""}${doubtful(c) ? '<span class="warn">⚠</span> ' : ""}<b>${esc(c.topic)}:</b> ${esc(c.trigger.join(" + "))} → <span class="ans">${esc(answerText(c))}</span></summary><div class="body"><p>${highlight(c)}</p>${detail(c)}</div></details>`).join("") : "";
+          row(c)).join("") : "";
       }).join("") || '<p class="empty">Sonuç yok.</p>';
     };
     $("search").oninput = draw;
@@ -152,7 +161,7 @@
   }
 
   function viewTest() {
-    const qs = shuffle(filtered()).slice(0, EXAM_SIZE).map(c => ({ c, order: shuffle(c.options.map((_, i) => i)) }));
+    const qs = shuffle(filtered()).slice(0, exam.size).map(c => ({ c, order: shuffle(c.options.map((_, i) => i)) }));
     if (!qs.length) return empty();
     let i = 0, right = 0, picked = [], done = false;
     const missed = [];
@@ -193,19 +202,53 @@
     draw();
   }
 
-  const views = { "#game": viewGame, "#keys": viewKeys, "#cards": viewCards, "#test": viewTest };
+  function viewMissed() {
+    const s = $("section").value;
+    const cards = CARDS.filter(c => s === "all" || c.section === +s);
+    const group = (title, list) => list.length ? `<h2>${title} (${list.length})</h2>` + list.map(row).join("") : "";
+    const missed = cards.filter(c => state.first[c.id] === false);
+    app.innerHTML = group("İlk denemede yanlış, hâlâ bilmiyorsun", missed.filter(c => state.known[c.id] !== true)) +
+      group("İlk denemede yanlış, artık biliyorsun", missed.filter(c => state.known[c.id] === true)) +
+      group("Deneme sınavında yanlış işaretlediklerin", cards.filter(c => wasWrong(c) && !missed.includes(c))) ||
+      '<p class="empty">Henüz yanlışın yok.</p>';
+  }
+
+  function viewExams() {
+    app.innerHTML = `<h1>Sınav seç</h1><div class="exams">${EXAMS.map((e, i) => {
+      const known = loadState(e.id).known;
+      return `<button class="btn exam" data-i="${i}">${e.logo ? `<img src="${esc(e.logo)}" alt="">` : ""}<b>${esc(e.title)}</b><span class="meta">${e.cards.filter(c => known[c.id] === true).length}/${e.cards.length} biliyorum</span></button>`;
+    }).join("")}</div>`;
+    app.querySelectorAll("[data-i]").forEach(b => { b.onclick = () => {
+      openExam(EXAMS[b.dataset.i]);
+      if (location.hash === "#game") route(); else location.hash = "#game";
+    }; });
+  }
+
+  function openExam(e) {
+    exam = e; CARDS = e.cards; SECTIONS = e.sections; state = loadState(e.id);
+    write(CURRENT, e.id);
+    document.title = `${e.title} – Hızlı Tekrar`;
+    $("exam").innerHTML = `${e.logo ? `<img src="${esc(e.logo)}" alt="">` : ""}<b>${esc(e.title)}</b><span>Değiştir</span>`;
+    $("section").innerHTML = '<option value="all">Tüm bölümler</option>' + Object.entries(SECTIONS).map(([n, s]) => `<option value="${n}">${esc(s)}</option>`).join("");
+    $("scope").value = "all";
+  }
+
+  const views = { "#game": viewGame, "#keys": viewKeys, "#cards": viewCards, "#test": viewTest, "#missed": viewMissed };
   function route() {
-    const hash = views[location.hash] ? location.hash : "#game";
+    const picking = !exam || location.hash === "#exams";
+    const hash = picking ? "#exams" : views[location.hash] ? location.hash : "#game";
+    document.querySelector("header").hidden = picking;
+    $("scope").hidden = hash === "#missed"; // that page has its own scope
     document.querySelectorAll("nav a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === hash));
     onKey = null;
     clearTimeout(timer);
     document.activeElement.blur(); // a focused link or select would swallow the shortcuts
-    progress();
-    views[hash]();
+    if (picking) viewExams(); else { progress(); views[hash](); }
     scrollTo(0, 0);
   }
 
-  $("section").innerHTML = '<option value="all">Tüm bölümler</option>' + Object.entries(SECTIONS).map(([n, s]) => `<option value="${n}">${s}</option>`).join("");
+  const last = EXAMS.find(e => e.id === read(CURRENT));
+  if (last) openExam(last);
   $("section").onchange = $("scope").onchange = route;
   window.onhashchange = route;
   document.onkeydown = e => {

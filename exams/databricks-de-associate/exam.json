@@ -1,0 +1,14 @@
+{
+  "title": "Databricks Data Engineer Associate",
+  "logo": "logo.png",
+  "size": 55,
+  "sections": {
+    "1": "Platform",
+    "2": "Ingestion",
+    "3": "Transformation",
+    "4": "Lakeflow Jobs",
+    "5": "CI/CD",
+    "6": "Troubleshooting",
+    "7": "Governance"
+  }
+}
